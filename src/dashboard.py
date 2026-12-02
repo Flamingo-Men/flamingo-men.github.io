@@ -302,16 +302,18 @@ bracket=dict(seeds=seeds[:NPO],bubble=seeds[NPO:NPO+2],actual={str(k):v for k,v 
 # final: a game-day run reuses the last answer when the records and the games left are the same (src/paths.py explains the math).
 paths=None
 if REG-2<=CUR<=REG:
-    import hashlib
+    import hashlib,statistics
     from paths import compute as playoff_paths,VERSION as PATHS_VERSION
     tm={v['o']:dict(w=R[v['o']]['w'],l=R[v['o']]['l'],pf=round(R[v['o']]['pf'],2),div=v['div']) for v in T.values()}
     rem=[(m['matchupPeriodId'],OW[m['home']['teamId']],OW[m['away']['teamId']]) for m in SCHED if CUR<=m['matchupPeriodId']<=REG and 'away' in m]
-    sig=hashlib.sha1(json.dumps([sorted(tm.items()),rem,NPO,sorted(DIVS.items()),PATHS_VERSION]).encode()).hexdigest()[:12]
+    # week-to-week spread of a team's score this season, for how unlikely a points comeback is (Kyle 2026-12-02)
+    spread=round(statistics.pstdev([p-R[o]['pf']/len(R[o]['s']) for o in OWN for p in R[o]['s']]),1) if last else None
+    sig=hashlib.sha1(json.dumps([sorted(tm.items()),rem,NPO,sorted(DIVS.items()),spread,PATHS_VERSION]).encode()).hexdigest()[:12]
     try:
         old=json.load(open(D('data','dashboard.json'))).get('paths')
         if old and old.get('sig')==sig: paths=old
     except Exception: pass
-    if paths is None: paths=dict(playoff_paths(tm,rem,NPO,DIVS),sig=sig)
+    if paths is None: paths=dict(playoff_paths(tm,rem,NPO,DIVS,sd=spread),sig=sig)
 
 out=dict(updated=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),year=Y,week=CUR,last=last,reg=REG,started=started,
     live=live,awards=awards,stories=stories,trades=trades,

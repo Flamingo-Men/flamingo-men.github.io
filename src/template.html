@@ -1512,6 +1512,15 @@ dialog.stdlg{max-height:none;height:100dvh;margin:0;border-radius:0;font-size:15
 .pp-pt small{color:var(--muted);font-size:.78rem}
 .pp-more{margin-top:6px;background:none;border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-family:var(--f-data);font-size:.68rem;cursor:pointer;color:var(--muted)}
 .pp-more:hover{border-color:var(--flamingo);color:var(--ink)}
+.pp-long{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.pp-long>summary{cursor:pointer;list-style:none;font-size:.8rem;color:var(--muted);padding:2px 0}
+.pp-long>summary::-webkit-details-marker{display:none}
+.pp-long>summary::before{content:"▸ ";color:var(--flamingo)}.pp-long[open]>summary::before{content:"▾ "}
+.pp-long>summary:hover{color:var(--ink)}
+.pp-long .pp-paths{border-top:0;margin-top:4px;padding-top:2px}
+.pp-long .pp-rule{color:var(--muted)}
+.pp-odds{display:inline-block;font-family:var(--f-data);font-size:.62rem;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-left:2px;white-space:nowrap}
+.pp-row.long{border-left-color:var(--line);border-left-style:dashed}.pp-row.long .pp-v{color:var(--muted)}
 .pp-sec{margin-top:14px}
 .pp-sec>summary{cursor:pointer;font-family:var(--f-data);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:4px 0 8px;list-style:none}
 .pp-sec>summary::-webkit-details-marker{display:none}
@@ -2637,7 +2646,7 @@ function renderTradeTrack(){const T_=DASH.trades;if(!T_.length){$("#tradeTrack")
    to go which way, or clinched / eliminated. src/paths.py works it out from the remaining schedule and ESPN's seeding and puts
    it in dashboard.json. Shown only in the last three regular-season weeks. Ties on record go to total points (ESPN's
    tiebreaker, and Kyle's call), which nobody can know ahead of time, so those paths say who it comes down to. */
-let ppSel=null;const ppAll=new Set();
+let ppSel=null;const ppAll=new Set(),ppOpen=new Set();   // ppOpen: long-shot dropdowns and bye sections left open
 const ppList=(a,j="and")=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+(a.length>2?",":"")+` ${j} `+a[a.length-1];
 const ppCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const ppWins=s=>[...s].filter(c=>c==="W").length;
@@ -2691,36 +2700,47 @@ function ppRule(o,r,kind){const out=[],who=nm(o),P=DASH.paths;
 function ppRows(o,res,kind){const P=DASH.paths,t=P.teams[o];
   // who's still racing o for this: anyone alive for a playoff spot, or o's division rivals for the bye
   const live=new Set(Object.keys(P.teams).filter(x=>x!==o&&(kind==="po"?P.teams[x].po.st==="alive":P.teams[x].bye?.st==="alive"&&P.teams[x].div===t.div)));
-  const V={in:kind==="po"?"In":"Bye",out:kind==="po"?"Out":"No bye",help:"Needs help",pts:"Only on points"};
+  const V={in:kind==="po"?"In":"Bye",out:kind==="po"?"Out":"No bye",help:"Needs help",pts:"Only on points",long:"Very unlikely"};
+  const got=kind==="po"?"is in":"gets the bye";
+  const pts=x=>x.c.length?`${ppPath(x.c,live)} <span class="pp-pt">→ then ${nm(o)} ${got} with ${ppReq(o,x.r)}</span>`
+    :`<span class="pp-pt">Whatever else happens, ${nm(o)} ${got} with ${ppReq(o,x.r)}</span>`;
+  const odds=x=>`<small class="pp-odds">${x.pc<1?"under a 1%":`about a ${Math.round(x.pc)}%`} chance on points</small>`;
+  // long shots (Kyle 2026-12-02): ways that need a big points comeback sit in a closed dropdown, opened by a tap
+  const longs=(key,list,label)=>list.length?`<details class="pp-long" data-k="${esc(key)}"${ppOpen.has(key)?" open":""}><summary>${label}</summary><ul class="pp-paths">${list.map(x=>`<li class="pts"><span>${pts(x)} ${odds(x)}</span></li>`).join("")}</ul></details>`:"";
   return `<div class="pp-rows">${res.rows.map((r,i)=>{const key=`${o}|${kind}|${i}`,open=ppAll.has(key);
     const ws=r.own.map(ppWins),lo=t.w+Math.min(...ws),hi=t.w+Math.max(...ws);
     const rec=lo===hi?`${lo}-${DASH.reg-lo}`:hi===t.w+t.mine.length?`${lo}-${DASH.reg-lo} or better`:`${lo}-${DASH.reg-lo} to ${hi}-${DASH.reg-hi}`;
-    let body="";
-    if(r.st==="help"||r.st==="pts"){
-      const items=(r.p||[]).map(c=>["",ppPath(c,live)])
-        .concat((r.pp||[]).map(x=>["pts",x.c.length?`${ppPath(x.c,live)} <span class="pp-pt">→ then ${nm(o)} ${kind==="po"?"is in":"gets the bye"} with ${ppReq(o,x.r)}</span>`
-          :`<span class="pp-pt">Whatever else happens, ${nm(o)} ${kind==="po"?"is in":"gets the bye"} with ${ppReq(o,x.r)}</span>`]));
+    const st=r.u?"long":r.st;let body="";
+    if(r.u)   // every way left in this row is a long shot: the whole row folds up
+      body=`<details class="pp-long" data-k="${esc(key)}|row"${ppOpen.has(key+"|row")?" open":""}><summary>Only with a big points comeback. Show how</summary>${r.rule?ppRule(o,r.rule,kind):""}<ul class="pp-paths">${r.pp.map(x=>`<li class="pts"><span>${pts(x)} ${odds(x)}</span></li>`).join("")}</ul></details>`;
+    else if(r.st==="help"||r.st==="pts"){
+      const fair=(r.pp||[]).filter(x=>!x.u),far=(r.pp||[]).filter(x=>x.u);
+      const items=(r.p||[]).map(c=>["",ppPath(c,live)]).concat(fair.map(x=>["pts",pts(x)]));
       const more=(r.more||0)+(r.pmore||0),n=items.length+more,show=3;
       body=(r.rule?ppRule(o,r.rule,kind):"");
       if(items.length)body+=`<ul class="pp-paths"><li class="pp-cap">Every way ${r.st==="pts"?"it can still happen":kind==="po"?"in":"to the bye"}${n>1?` (${n})`:""}</li>`
         +items.map(([c,h],j)=>`<li class="${c}${j>=show?" x":""}"><span>${h}</span></li>`).join("")
         +(more?`<li class="x"><span class="muted">…and ${more} more, longer ways${r.rule?" (the sentence above covers them all)":""}</span></li>`:"")+`</ul>`;
-      if(items.length>show||more)body+=`<button type="button" class="pp-more" data-k="${esc(key)}">${open?"Show fewer":`Show all ${n} ways`}</button>`}
-    return `<div class="pp-row ${r.st}${open?" all":""}"><div class="pp-rh"><b>${ppOwn(o,r.own)}</b><span class="pp-rec">→ ${rec}</span><span class="pp-v">${V[r.st]}</span></div>${body}</div>`}).join("")}</div>`}
+      if(items.length>show||more)body+=`<button type="button" class="pp-more" data-k="${esc(key)}">${open?"Show fewer":`Show all ${n} ways`}</button>`;
+      body+=longs(`${key}|far`,far,`Very unlikely, but possible (${far.length}): needs a big points comeback`)}
+    return `<div class="pp-row ${st}${open?" all":""}"><div class="pp-rh"><b>${ppOwn(o,r.own)}</b><span class="pp-rec">→ ${rec}</span><span class="pp-v">${V[st]}</span></div>${body}</div>`}).join("")}</div>`}
 function ppTeam(o){const d=DASH,P=d.paths,t=P.teams[o],S_=(d.standings||[]).find(s=>s.o===o)||{},who=nm(o),dn=esc(t.div||"division");
   const st=t.po.st,by=t.bye;
   // the fewest more wins that get the team in whatever else happens
   const r_=t.mine.length,inSet=new Set((t.po.rows||[]).filter(r=>r.st==="in").flatMap(r=>r.own));
   const all=[...Array(1<<r_).keys()].map(m=>[...Array(r_).keys()].map(i=>m>>(r_-1-i)&1?"L":"W").join(""));
   const k=[...Array(r_).keys()].map(i=>i+1).find(k=>all.filter(s=>ppWins(s)>=k).every(s=>inSet.has(s)));
+  const onlyLong=st==="alive"&&t.po.rows.every(r=>r.st==="out"||r.u);
   let line=st==="in"?`${who} has clinched a playoff spot.`:st==="out"?`${who} can't make the playoffs anymore, whatever happens.`
+    :onlyLong?`${who} is still alive, but every way in needs a very unlikely points comeback.`
     :k?`${k===r_?(r_===1?"A win":"Win out"):k===1?"One more win":`${k} more wins`} and ${who} is in.`:inSet.size?`${who} can still get in without help, depending on which games ${who} wins.`:`${who} needs help: winning out isn't enough on its own.`;
   if(by)line+=by.st==="in"?` Clinched the ${dn} and a first-round bye.`:by.st==="alive"?` Can still win the ${dn} for a first-round bye.`:st!=="out"?` Can't win the ${dn} anymore, so no bye.`:"";
   const odds=S_.odds!=null?` · ${S_.odds>=99.5?">99":S_.odds<0.5?"<1":S_.odds.toFixed(0)}% odds`:"";
   let h=`<div class="pp-head">${av(o)}<b>${esc(S_.team||short(o))}</b><small>${who} · ${t.w}-${t.l}${S_.seed?` · ${ordinal(S_.seed)} now`:""}${odds}</small></div>
     <p class="pp-line"><span class="pp-st ${st}">${{in:"Clinched",out:"Eliminated",alive:"Alive"}[st]}</span>${line}</p>`;
   if(st==="alive")h+=ppRows(o,t.po,"po");
-  if(by&&by.st==="alive")h+=`<details class="pp-sec"${st==="alive"?"":" open"}><summary>Paths to a bye: win the ${dn}</summary>${ppRows(o,by,"bye")}</details>`;
+  if(by&&by.st==="alive"){const k=`${o}|byesec`,op=ppOpen.has(k)||(st!=="alive"&&!ppOpen.has(k+"|shut"));
+    h+=`<details class="pp-sec" data-k="${k}"${op?" open":""}><summary>Paths to a bye: win the ${dn}</summary>${ppRows(o,by,"bye")}</details>`}
   if(t.root&&t.root.g.length){const top=t.root.g[0][2],bye=t.root.k==="bye";
     h+=`<div class="pp-root"><h4>Week ${P.weeks[0]}: who ${who} should root for${bye?" (for the bye)":""}</h4><ol>${t.root.g.map(([g,side,dv])=>{const[w,a,b]=P.games[g],win=side?a:b,lose=side?b:a;
       return `<li class="${dv>=top*.5?"big":""}" title="Moves the share of ways ${bye?"to a bye":"in"} by ${dv} points">${av(win)}<span><b>${nm(win)}</b> over ${nm(lose)}</span>${win===o?"<small>own game</small>":""}</li>`}).join("")}</ol></div>`}
@@ -2739,7 +2759,11 @@ function renderPaths(){const d=DASH,P=d.paths,blk=$("#ppBlock");if(!blk)return;
   pk.onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;ppSel=b.dataset.o;try{localStorage.setItem("fm-paths",ppSel)}catch(_){};renderPaths()};
   $("#ppBody").innerHTML=ppTeam(ppSel);
   $("#ppBody").onclick=e=>{const b=e.target.closest(".pp-more");if(!b)return;const k=b.dataset.k;ppAll.has(k)?ppAll.delete(k):ppAll.add(k);renderPaths()};
-  $("#ppNote").textContent=`Every remaining game is a win or a loss, so the last ${left===1?"week":left+" weeks"} can go ${P.n.toLocaleString()} ways. Each path is the fewest results that get a team in whatever else happens: ✓ is in for sure, ≈ ends in a tie on record. Division winners are in with a bye, then the best records; ties on record go to total points, which nobody can know yet.`}
+  // remember which dropdowns are open, so the two-minute refresh on game days doesn't snap them shut
+  const pb=$("#ppBody");if(!pb.dataset.wired){pb.dataset.wired=1;pb.addEventListener("toggle",e=>{const d=e.target,k=d.dataset?.k;if(!k)return;
+    if(d.classList.contains("pp-sec")){ppOpen.delete(k+"|shut");if(d.open)ppOpen.add(k);else{ppOpen.delete(k);ppOpen.add(k+"|shut")}}
+    else d.open?ppOpen.add(k):ppOpen.delete(k)},true)}
+  $("#ppNote").textContent=`Every remaining game is a win or a loss, so the last ${left===1?"week":left+" weeks"} can go ${P.n.toLocaleString()} ways. Each path is the fewest results that get a team in whatever else happens: ✓ is in for sure, ≈ ends in a tie on record. Division winners are in with a bye, then the best records; ties on record go to total points, which nobody can know yet. Very unlikely ways need a big points comeback: under a 5% chance from each team's scoring so far.`}
 function renderHome(){
   const done=uniqT(TR.filter(t=>t.st==="completed")).length, vet=TR.filter(t=>t.st==="vetoed").length;
   {const cy=ALL_YEARS[ALL_YEARS.length-1],yn=cy-2015,nt=Object.keys(LIVE).length||12;   // always the current season

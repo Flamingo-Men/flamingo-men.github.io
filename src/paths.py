@@ -10,11 +10,16 @@
 # How it works: each remaining game is one bit, so the 2^games ways the rest of the season can go are the bits of one big Python
 # integer, and "every outcome where Kyle is in" is a set built with fast integer AND/OR (three weeks = 18 games = 262,144 ways).
 # A path is a prime implicant of that set: a shortest list of results that gets the team in whatever else happens.
-import collections, functools, itertools
+#
+# Long shots (Kyle 2026-12-02): a path that ends in a points tiebreaker against a team far ahead on points shows as "very
+# unlikely" in a closed dropdown. The chance is rough: today's points gap plus the rest of the season at each team's scoring
+# rate so far, give or take this season's week-to-week spread (never taken as less than 25 points a week).
+import collections, functools, itertools, math
 
-VERSION = 1    # bump when the output changes shape, so dashboard.py doesn't reuse an older answer
+VERSION = 2    # bump when the output changes shape, so dashboard.py doesn't reuse an older answer
 LIST = 24      # paths listed per row; the row's rule sentence still covers every case past that
 BUDGET = 2048  # outcomes per row we look at one by one to sort out who a points tiebreaker is against
+UNLIKELY = 0.05  # a points path with less than a 5% chance is "very unlikely"
 
 
 def _bit(N, g):
@@ -31,15 +36,22 @@ def _ones(x):
     return [i for i, c in enumerate(s) if c == '1']
 
 
+def _phi(z):
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+
 def _implies(R, R2):
     """Beating every team in some group of R also beats every team in some group of R2."""
     return all(any(set(m2) <= set(m) for m2 in R2) for m in R)
 
 
 class Race:
-    def __init__(s, teams, games, nplayoff, nbyes):
-        # teams: {owner: dict(w=wins, pf=points for, div=division id)}; games: [(week, a, b)] still to play
+    def __init__(s, teams, games, nplayoff, nbyes, sd=None):
+        # teams: {owner: dict(w=wins, l=losses, pf=points for, div=division id)}; games: [(week, a, b)] still to play;
+        # sd: this season's week-to-week spread of a team's score, for the long-shot chances
         s.T = teams
+        s.left = max(1, len({g[0] for g in games}))
+        s.sd = max(sd or 0, 25.0)
         s.O = sorted(teams, key=lambda o: (-teams[o]['w'], -teams[o]['pf'], o))
         s.games = sorted(games, key=lambda g: g[0])
         s.G = len(s.games); s.N = 1 << s.G; s.FULL = (1 << s.N) - 1
@@ -150,6 +162,14 @@ class Race:
             s._need[k] = tuple(R)
         return s._need[k]
 
+    def chance(s, o, R):
+        """Rough chance that o finishes with more points than every team in at least one group of R."""
+        per = lambda x: s.T[x]['pf'] / max(1, s.T[x]['w'] + s.T[x].get('l', 0))
+        def beat(t):
+            d = s.T[o]['pf'] - s.T[t]['pf'] + s.left * (per(o) - per(t))
+            return _phi(d / (s.sd * math.sqrt(2 * s.left)))
+        return max((functools.reduce(lambda a, t: a * beat(t), M, 1.0) for M in R), default=1.0)
+
     # ---- paths: prime implicants of an outcome set ----
     def dep(s, T, g):
         return (T & s.M0[g]) != ((T >> (1 << g)) & s.M0[g])
@@ -210,8 +230,14 @@ class Race:
                 row['more'] = max(0, len(P) - LIST)
                 pp, tie = s._points(o, kind, Ib, Tb, TIE & branch)
                 if pp is not None:
-                    row['pp'] = [dict(c=[[g, sd] for g, sd in s.order(c)], r=[list(m) for m in R]) for c, R in pp[:LIST]]
+                    row['pp'] = []
+                    for c, R in pp[:LIST]:
+                        p_ = s.chance(o, R)
+                        x = dict(c=[[g, sd] for g, sd in s.order(c)], r=[list(m) for m in R], pc=round(100 * p_, 1))
+                        if p_ < UNLIKELY: x['u'] = 1
+                        row['pp'].append(x)
                     row['pmore'] = max(0, len(pp) - LIST)
+                    if row['st'] == 'pts' and pp and not row['pmore'] and all(x.get('u') for x in row['pp']): row['u'] = 1
                 rule = s._rule(o, kind, mine, y, v, IN, branch, divname)
                 if rule:
                     if Tb: rule['tie'] = tie if tie is not None else rule['tie']
@@ -244,11 +270,19 @@ class Race:
             for c in s.primes(ok):
                 cm = s.cube(c)
                 if cm & mask: cand.append((c, R, cm))
+        # cover the ties o has a fair shot at with paths it has a fair shot at, so no long-shot condition stands in for an
+        # easy one, then the long shots. (Outscoring R is never likelier than outscoring a weaker R2, so a fair-shot path
+        # only ever covers fair-shot ties.)
+        ch = {R: s.chance(o, R) for R in byR}
+        fair = functools.reduce(lambda a, R: a | byR[R] if ch[R] >= UNLIKELY else a, byR, 0)
         left, out = Tb, []
-        while left:
-            c, R, cm = max(cand, key=lambda t: (_pop(t[2] & left), -len(t[0])))
-            out.append((c, R)); left &= ~cm
-        out.sort(key=lambda t: (len(t[0]), [(s.games[g][0], g) for g, _ in s.order(t[0])]))
+        for pool, aim in (([x for x in cand if ch[x[1]] >= UNLIKELY], fair), (cand, s.FULL)):
+            want = left & aim
+            while want:
+                c, R, cm = max(pool, key=lambda t: (_pop(t[2] & want), -len(t[0])))
+                if not cm & want: break   # can't happen (each tie's own group of paths covers it), but never loop forever
+                out.append((c, R)); left &= ~cm; want &= ~cm
+        out.sort(key=lambda t: (ch[t[1]] < UNLIKELY, len(t[0]), [(s.games[g][0], g) for g, _ in s.order(t[0])]))
         return out, tie
 
     def _rule(s, o, kind, mine, y, v, IN, branch, divname):
@@ -317,13 +351,14 @@ def _spread(s, m, games):
     return m
 
 
-def compute(teams, games, nplayoff, divname=None, root_week=None):
-    """teams: {owner: dict(w, l, pf, div)}; games: [(week, a, b)] still to play in the regular season.
-    Returns the paths block for dashboard.json (owners as keys; games referenced by index into 'games')."""
+def compute(teams, games, nplayoff, divname=None, root_week=None, sd=None):
+    """teams: {owner: dict(w, l, pf, div)}; games: [(week, a, b)] still to play in the regular season; sd: week-to-week
+    spread of a team's score this season. Returns the paths block for dashboard.json (owners as keys; games referenced by
+    index into 'games')."""
     divname = divname or {}
     size = 1
     while size < nplayoff: size *= 2
-    R = Race(teams, games, nplayoff, size - nplayoff)
+    R = Race(teams, games, nplayoff, size - nplayoff, sd)
     out = dict(weeks=sorted({g[0] for g in R.games}), games=[list(g) for g in R.games], n=R.N, teams={})
     wk = root_week or (out['weeks'][0] if out['weeks'] else None)
     for o in R.O:
