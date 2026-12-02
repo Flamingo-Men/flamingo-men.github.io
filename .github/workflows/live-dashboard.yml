@@ -1,4 +1,4 @@
-# Refreshes data/dashboard.json (home page scoreboard, odds, awards) from ESPN every 10 minutes during NFL game windows.
+# Refreshes data/dashboard.json (home page scoreboard, odds, awards, and playoff paths in the last three regular-season weeks) from ESPN every 10 minutes during NFL game windows.
 # Needs a repository secret named ESPN_S2 (Settings > Secrets and variables > Actions). Without it, the job skips quietly.
 name: Live dashboard
 on:

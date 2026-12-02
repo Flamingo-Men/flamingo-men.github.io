@@ -1,5 +1,6 @@
 # Builds ../data/dashboard.json for the home page: this week's live scoreboard, last week's awards,
-# season storylines, playoff odds after every completed week and the projected playoff bracket.
+# season storylines, playoff odds after every completed week, the projected playoff bracket and, in the last three
+# regular-season weeks, every team's paths to the playoffs (src/paths.py).
 # Usage: python3 dashboard.py [CACHE_DIR]   (needs ESPN_S2 for the private 2026 league; run after build.py and rankings.py)
 # Only two ESPN calls are always fresh (league + this week's box score), so it is cheap enough to run every few minutes on game days.
 import json,os,re,sys,subprocess,collections,random,statistics as st,datetime
@@ -296,11 +297,28 @@ for m in [m for m in SCHED if m.get('playoffTierType')=='LOSERS_CONSOLATION_LADD
     sacko.setdefault(m['matchupPeriodId'],[]).append(dict(a=dict(o=OW[m['home']['teamId']],pts=score(m,'home')),b=dict(o=OW[m['away']['teamId']],pts=score(m,'away')) if 'away' in m else None,win={'HOME':'a','AWAY':'b'}.get(m.get('winner'))))
 bracket=dict(seeds=seeds[:NPO],bubble=seeds[NPO:NPO+2],actual={str(k):v for k,v in sorted(actual.items())},sacko={str(k):v for k,v in sorted(sacko.items())},weeks=[REG+1,REG+2,REG+3])
 
+# ---- playoff paths (Kyle 2026-12-01): every way each team can still get in, for the last three regular-season weeks ----
+# Built from completed weeks only (a live week's games still count as left to play), so it only changes when a week goes
+# final: a game-day run reuses the last answer when the records and the games left are the same (src/paths.py explains the math).
+paths=None
+if REG-2<=CUR<=REG:
+    import hashlib
+    from paths import compute as playoff_paths,VERSION as PATHS_VERSION
+    tm={v['o']:dict(w=R[v['o']]['w'],l=R[v['o']]['l'],pf=round(R[v['o']]['pf'],2),div=v['div']) for v in T.values()}
+    rem=[(m['matchupPeriodId'],OW[m['home']['teamId']],OW[m['away']['teamId']]) for m in SCHED if CUR<=m['matchupPeriodId']<=REG and 'away' in m]
+    sig=hashlib.sha1(json.dumps([sorted(tm.items()),rem,NPO,sorted(DIVS.items()),PATHS_VERSION]).encode()).hexdigest()[:12]
+    try:
+        old=json.load(open(D('data','dashboard.json'))).get('paths')
+        if old and old.get('sig')==sig: paths=old
+    except Exception: pass
+    if paths is None: paths=dict(playoff_paths(tm,rem,NPO,DIVS),sig=sig)
+
 out=dict(updated=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),year=Y,week=CUR,last=last,reg=REG,started=started,
     live=live,awards=awards,stories=stories,trades=trades,
     odds=dict(weeks=done,series={o:[odds[k][o] for k in done] for o in OWN}),
     standings=[dict(o=o,team=TEAM[o],rec=rec(o),pf=round(R[o]['pf'],1),pa=round(R[o]['pa'],1),streak=(R[o]['res'][-1]+str(len(R[o]['res'])-len(R[o]['res'].rstrip(R[o]['res'][-1])))) if R[o]['res'] else '',odds=od.get(o),seed=next(v['seed'] for v in T.values() if v['o']==o)) for o in sorted(OWN,key=lambda o:next(v['seed'] for v in T.values() if v['o']==o))],
     bracket=bracket)
+if paths: out['paths']=paths
 try:   # keep the old timestamp when nothing changed, so the game-day refresh job only commits real updates
     old=json.load(open(D('data','dashboard.json')))
     if {k:v for k,v in old.items() if k!='updated'}=={k:v for k,v in out.items() if k!='updated'}: out['updated']=old['updated']
@@ -310,3 +328,4 @@ print('week',CUR,'last done',last,'started',started,'awards',len(awards),'storie
 for s in stories: print(' -',s['tag'],'|',s['t'])
 for a in awards: print(' *',a['k'],a['o'],a['v'],a['t'])
 print('odds',{o:out['odds']['series'][o] for o in OWN})
+if paths: print('paths',{o:(t['po']['st'],t['bye']['st'] if t['bye'] else '-') for o,t in paths['teams'].items()})
