@@ -2396,13 +2396,13 @@ function tradeHTML(t,extra=""){if(TRI_OF[t.id])return triHTML(TRI_OF[t.id],extra
 
 /* ---------- HOME ---------- */
 // Storylines for the coming week, written by hand each week (Kyle's style). a/b are owners. Each question shows under its game on the home scoreboard.
-const STORYLINES={week:12,games:[
-  {"a": "jordan", "b": "kyle", "motw": true, "q": "Jordan and Kyle are both 7-4 with 99% playoff odds, so a bye could be on the line. Kyle won the Week 6 meeting 127.84 to 86.5 and leads the regular-season series 4-3. Can Jordan get revenge after perching on Jerry by 71.7?"},
-  {"a": "dilapi", "b": "jerry", "q": "Jerry got perched on last week, 145.66 to 73.96, and his playoff odds fell to 54%. Chris is 3-8 and down to a 2% shot after a 137-point loss. Can Chris play spoiler? Jerry is 4-1 against him all-time, including Week 6."},
-  {"a": "dylan", "b": "squirm", "q": "Dylan has lost three straight, put up the week's lowest score (64.22) and is down to a 42% shot. Can Squirm, already out, play spoiler? Dylan just got Jonathan Taylor and Josh Downs from Kyle, and he beat Squirm in the 2024 final."},
-  {"a": "rod", "b": "lucas", "q": "Sal has won five straight and is a lock for the playoffs. The RodFather has won three straight but is down to a 1% shot. Rod is 4-0 against Sal all-time. Can Sal finally beat him?"},
-  {"a": "ghost", "b": "charles", "q": "Charles has won three straight and is up to a 95% shot at the playoffs. Ghost has lost three straight and is down to 9%. Ghost won their first-ever meeting in Week 6 by 0.16. Can he do it again with Kyle's Aaron Jones?"},
-  {"a": "quincy", "b": "fluff", "q": "Floof has won nine straight and is 10-1. Can Quincy, sitting in last at 2-9, be the one to stop him? Floof is 7-2 against him in the regular season, but Quincy beat him by 0.68 last year."}
+const STORYLINES={week:13,games:[
+  {"a": "fluff", "b": "ghost", "motw": true, "q": "Floof has won ten straight, and one more win locks up the Lex and a first-round bye. Ghost snuck past Charles with the week's luckiest win and is at 36%. Win out and he's in. Their only meeting was Week 7, when Floof won by 0.8. Can Ghost snap the streak?"},
+  {"a": "lucas", "b": "dylan", "q": "Dylan has lost four straight, the last one to Squirm, and is down to a 35% shot. Win out and he's in. Sal has won six straight and clinched, but a loss ends his long-shot hopes of stealing the Lex. Dylan beat Sal three years running before Sal won the Week 7 meeting 144.58 to 101.78. Can Dylan stop the slide?"},
+  {"a": "squirm", "b": "jordan", "q": "Jordan scored 139.1 and still lost to Kyle. One more win puts him in the playoffs for the first time in his career. Squirm just played spoiler on Dylan and is 9-1 against Jordan in the regular season since 2018, though Jordan won the Week 7 meeting 121.78 to 114.72. Can Squirm make him wait another week?"},
+  {"a": "charles", "b": "rod", "q": "Charles lost a nail-biter to Ghost by 10.36 but is still the 5 seed at 93%. Win out and he's in. The RodFather is barely alive: even winning out, he needs a lot of help. Charles edged him 90.92 to 87.1 in Week 7 and leads their regular-season series 3-2. Can Rod keep his season going?"},
+  {"a": "jerry", "b": "quincy", "q": "Jerry put up the week's lowest score and got perched on by Chris, 149.94 to 76.54. Even winning out, he needs help. Quincy is in last at 2-10 and has lost four straight, but he beat Jerry by 1.88 in Week 7, his only regular-season win over him since 2018. Can Quincy all but knock him out?"},
+  {"a": "kyle", "b": "dilapi", "q": "Kyle put up the week's high score, 180.5, and has clinched a playoff spot. Chris perched on Jerry by 73.4, but at 4-8 he needs to win out and then win a points tiebreaker to sneak in. Kyle won the Week 7 meeting 88.62 to 84.42 and leads their regular-season series 7-6. Can Chris keep his slim hopes alive?"}
 ]};
 /* ---------- DASHBOARD (home) ---------- */
 // data/dashboard.json comes from src/dashboard.py (ESPN, completed weeks only for odds, awards and storylines)
@@ -2435,9 +2435,11 @@ function renderScoreboard(){const d=DASH,st=(typeof STORYLINES!=="undefined"&&ST
     return `<article class="mu${s?.motw?" motw":""}${muOpen.has(i)?" open":""}" data-mu="${i}">${s?.motw?'<span class="tag motw">Matchup of the week</span>':""}${bowlTag(d.year,d.week,a.o,b.o)}${row(a,0)}
       ${wa!=null?`<div class="wp"><span>${wa}%</span><div class="bar"><i style="width:${wa}%;background:${dcol(a.o)}"></i><i style="flex:1;background:${dcol(b.o)}"></i></div><span>${100-wa}%</span></div>`:""}
       ${row(b,1)}${s?`<p class="mq">${esc(s.q)}</p>`:""}<div class="mlu">${lu(a)}${lu(b)}</div></article>`}).join("");
-  const sb=$("#storyBtn");sb.hidden=!st.length;
-  if(st.length){const lst=()=>games.filter(x=>x.s);
-    sb.innerHTML=`<button type="button" class="sb-open"><span><b>Week ${d.week} storylines</b><small>Week ${d.last} awards and this week's matchups</small></span><span class="ar" aria-hidden="true">›</span></button><button type="button" class="sb-play" aria-label="Play the Week ${d.week} story">▶</button>`;
+  // the button also carries last week's awards, so it stays up when this week's storylines aren't written yet (Kyle 2026-12-06:
+  // the Week 13 data went out before the Week 13 storylines and the awards disappeared with them)
+  const sb=$("#storyBtn"),aw=d.last&&(d.awards||[]).length;sb.hidden=!st.length&&!aw;
+  if(st.length||aw){const lst=()=>st.length?games.filter(x=>x.s):games;
+    sb.innerHTML=`<button type="button" class="sb-open"><span><b>${st.length?`Week ${d.week} storylines`:`Week ${d.last} awards`}</b><small>${st.length?`Week ${d.last} awards and this week's matchups`:`And this week's matchups`}</small></span><span class="ar" aria-hidden="true">›</span></button><button type="button" class="sb-play" aria-label="Play the Week ${d.week} story">▶</button>`;
     sb.querySelector(".sb-open").onclick=()=>openStories(lst());sb.querySelector(".sb-play").onclick=()=>openWeekStory(lst())}
   $("#scoreGrid").onclick=e=>{if(e.target.closest(".pl"))return;const m=e.target.closest("[data-mu]");if(!m)return;const i=+m.dataset.mu;
     openMatchup(i)}}
@@ -2510,10 +2512,10 @@ function wsBuild(W,list){const d=DASH,L=d.last,N=d.week,A=Object.fromEntries(d.a
   const sd=d.standings.slice().sort((a,b)=>(a.seed||99)-(b.seed||99)),ps=6,nT=sd.length;
   add(`<div class="wr-k">If the season ended today</div><ol class="ws-st">${sd.map((r,i)=>`<li class="${i===ps-1?"cut":""}${i>=nT-2?" sk":""}"><span>${r.seed||i+1}</span>${wsF(r.o)}<span>${n(r.o)}</span><small>${esc(r.rec)}</small><small>${Math.round(r.odds)}%</small></li>`).join("")}</ol><p class="wr-t" style="font-size:.82rem;opacity:.85">Top ${ps} make the playoffs. Right column is playoff odds. Bottom two are on Sacko watch.</p>`);
   // next week's matchups
-  add(`<div class="wr-k">Coming up</div><div class="wr-big">Week ${N}<br>storylines</div><p class="wr-t">${list.length} matchups. ${Math.max(0,d.reg-N+1)} regular-season weeks left, including this one.</p>`,WS_TH[0]);
-  list.sort((a,b)=>(b.s.motw?1:0)-(a.s.motw?1:0)).forEach(({g,i,s})=>{const a=g[0].o,b=g[1].o,side=o=>{const r=S[o]||{},k=+(r.streak||"").slice(1),bd=k>=3?(r.streak[0]==="W"?" 🔥":" 🧊"):"";return `<div>${wsF(o)}<b>${n(o)}${bd}</b><small>${esc(r.rec||"")}${r.streak?` · ${esc(r.streak)}`:""}</small></div>`};
+  add(`<div class="wr-k">Coming up</div><div class="wr-big">Week ${N}<br>${list.some(x=>x.s)?"storylines":"matchups"}</div><p class="wr-t">${list.length} matchups. ${Math.max(0,d.reg-N+1)} regular-season weeks left, including this one.</p>`,WS_TH[0]);
+  list.sort((a,b)=>(b.s?.motw?1:0)-(a.s?.motw?1:0)).forEach(({g,i,s})=>{const a=g[0].o,b=g[1].o,side=o=>{const r=S[o]||{},k=+(r.streak||"").slice(1),bd=k>=3?(r.streak[0]==="W"?" 🔥":" 🧊"):"";return `<div>${wsF(o)}<b>${n(o)}${bd}</b><small>${esc(r.rec||"")}${r.streak?` · ${esc(r.streak)}`:""}</small></div>`};
     const odd=o=>{const p=Math.round(S[o]?.odds||0);return `<div><span>${n(o)}</span><i><b style="width:${p}%;background:${dcol(o)}"></b></i><span>${p}%</span></div>`};
-    const bn=bowlName(d.year,N,a,b);add(`${s.motw?'<span class="ws-tag">Matchup of the week</span>':`<div class="wr-k">Week ${N}</div>`}${bn?`<span class="ws-tag ${bowlCls(bn)}">${bn}</span>`:""}<div class="ws-vs">${side(a)}<span class="x">vs</span>${side(b)}</div><div class="ws-odds"><div class="wr-k" style="grid-template-columns:1fr;font-size:.62rem">Playoff odds</div>${odd(a)}${odd(b)}</div><p class="wr-t">${esc(s.q)}</p><button type="button" class="ws-end" data-mu="${i}">See the lineups</button>`)});
+    const bn=bowlName(d.year,N,a,b);add(`${s?.motw?'<span class="ws-tag">Matchup of the week</span>':`<div class="wr-k">Week ${N}</div>`}${bn?`<span class="ws-tag ${bowlCls(bn)}">${bn}</span>`:""}<div class="ws-vs">${side(a)}<span class="x">vs</span>${side(b)}</div><div class="ws-odds"><div class="wr-k" style="grid-template-columns:1fr;font-size:.62rem">Playoff odds</div>${odd(a)}${odd(b)}</div>${s?`<p class="wr-t">${esc(s.q)}</p>`:""}<button type="button" class="ws-end" data-mu="${i}">See the lineups</button>`)});
   add(`<div class="wr-k">That's the week</div><div class="wr-big">Set your lineups.</div><p class="wr-t">Kickoff is Thursday. Don't be the bench blunder next week.</p><button type="button" class="ws-end" data-all="1">All storylines on one screen</button>`,WS_TH[0]);
   return out}
 function wsShow(){const st=$("#wsStage"),s=wsS[wsI];st.querySelector(".wr-bars").innerHTML=wsS.map((_,i)=>`<i class="${i<=wsI?"on":""}"></i>`).join("");
@@ -2537,7 +2539,7 @@ function openStories(list){const d=DASH,rec=o=>(d.standings.find(r=>r.o===o)||{}
   if(!dlg){dlg=document.createElement("dialog");dlg.id="stDlg";dlg.className="mudlg stdlg";dlg.setAttribute("aria-label","This week's storylines");document.body.appendChild(dlg);
     dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".stx")){dlg.close();return}if(e.target.closest(".play")){dlg.close();openWeekStory(dlg._list);return}const li=e.target.closest("[data-mu]");if(li){dlg.close();openMatchup(+li.dataset.mu)}})}
   dlg._list=list;
-  dlg.innerHTML=`<div class="sth"><h3>Week ${d.week}</h3><button type="button" class="play">▶ Play story</button><button type="button" class="stx" aria-label="Close">×</button></div><h4>Week ${d.last} awards</h4><div class="aw-grid">${awardsHTML()}</div><h4>Week ${d.week} storylines</h4><ol>${list.map(({g,i,s})=>`<li class="${s.motw?"motw":""}" data-mu="${i}"><div class="vs">${av(g[0].o)}${nm(g[0].o)} <small>${rec(g[0].o)}</small> <small>vs</small> ${av(g[1].o)}${nm(g[1].o)} <small>${rec(g[1].o)}</small>${s.motw?'<span class="tag">Matchup of the week</span>':""}${bowlTag(d.year,d.week,g[0].o,g[1].o)}</div><p>${esc(s.q)}</p></li>`).join("")}</ol>`;
+  dlg.innerHTML=`<div class="sth"><h3>Week ${d.week}</h3><button type="button" class="play">▶ Play story</button><button type="button" class="stx" aria-label="Close">×</button></div><h4>Week ${d.last} awards</h4><div class="aw-grid">${awardsHTML()}</div><h4>Week ${d.week} ${list.some(x=>x.s)?"storylines":"matchups"}</h4><ol>${list.map(({g,i,s})=>`<li class="${s?.motw?"motw":""}" data-mu="${i}"><div class="vs">${av(g[0].o)}${nm(g[0].o)} <small>${rec(g[0].o)}</small> <small>vs</small> ${av(g[1].o)}${nm(g[1].o)} <small>${rec(g[1].o)}</small>${s?.motw?'<span class="tag">Matchup of the week</span>':""}${bowlTag(d.year,d.week,g[0].o,g[1].o)}</div>${s?`<p>${esc(s.q)}</p>`:""}</li>`).join("")}</ol>`;
   dlg.showModal();dlg.scrollTop=0}
 // ESPN-app style matchup sheet on phones: both lineups side by side, slot by slot
 const abbr=n=>{const w=String(n).split(" ");return /D\/ST$/.test(n)||w.length<2?n:w[0][0]+". "+w.slice(1).join(" ")};
