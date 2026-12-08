@@ -77,6 +77,8 @@ EARLY=[
 # 2026-11-24 refresh: from ESPN's transaction log (both upheld)
 ('2026-11-15',('THE MONGLERS','kyle',['Josh Downs|WR','Jadarian Price|RB','Jonathan Taylor|RB']),('Sultans of Squirm','dylan',['Javonte Williams|RB'])),
 ('2026-11-17',('THE MONGLERS','kyle',['Makai Lemon|WR','Aaron Jones Sr.|RB']),("Vick's Vet Clinic",'ghost',['DK Metcalf|WR'])),
+# 2026-12-08 refresh: ESPN shows only the accept and uphold (Dec 6); players from both rosters' TRADE acquisitions
+('2026-12-06',('SQUIRMYS SLUTZS','fluff',['Rhamondre Stevenson|RB']),('New York Noses','dilapi',['T.J. Hockenson|TE'])),
 ]
 EFLAG={}
 for e in EARLY:
