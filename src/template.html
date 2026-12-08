@@ -2396,13 +2396,13 @@ function tradeHTML(t,extra=""){if(TRI_OF[t.id])return triHTML(TRI_OF[t.id],extra
 
 /* ---------- HOME ---------- */
 // Storylines for the coming week, written by hand each week (Kyle's style). a/b are owners. Each question shows under its game on the home scoreboard.
-const STORYLINES={week:13,games:[
-  {"a": "fluff", "b": "ghost", "motw": true, "q": "Floof has won ten straight, and one more win locks up the Lex and a first-round bye. Ghost snuck past Charles with the week's luckiest win and is at 36%. Win out and he's in. Their only meeting was Week 7, when Floof won by 0.8. Can Ghost snap the streak?"},
-  {"a": "lucas", "b": "dylan", "q": "Dylan has lost four straight, the last one to Squirm, and is down to a 35% shot. Win out and he's in. Sal has won six straight and clinched, but a loss ends his long-shot hopes of stealing the Lex. Dylan beat Sal three years running before Sal won the Week 7 meeting 144.58 to 101.78. Can Dylan stop the slide?"},
-  {"a": "squirm", "b": "jordan", "q": "Jordan scored 139.1 and still lost to Kyle. One more win puts him in the playoffs for the first time in his career. Squirm just played spoiler on Dylan and is 9-1 against Jordan in the regular season since 2018, though Jordan won the Week 7 meeting 121.78 to 114.72. Can Squirm make him wait another week?"},
-  {"a": "charles", "b": "rod", "q": "Charles lost a nail-biter to Ghost by 10.36 but is still the 5 seed at 93%. Win out and he's in. The RodFather is barely alive: even winning out, he needs a lot of help. Charles edged him 90.92 to 87.1 in Week 7 and leads their regular-season series 3-2. Can Rod keep his season going?"},
-  {"a": "jerry", "b": "quincy", "q": "Jerry put up the week's lowest score and got perched on by Chris, 149.94 to 76.54. Even winning out, he needs help. Quincy is in last at 2-10 and has lost four straight, but he beat Jerry by 1.88 in Week 7, his only regular-season win over him since 2018. Can Quincy all but knock him out?"},
-  {"a": "kyle", "b": "dilapi", "q": "Kyle put up the week's high score, 180.5, and has clinched a playoff spot. Chris perched on Jerry by 73.4, but at 4-8 he needs to win out and then win a points tiebreaker to sneak in. Kyle won the Week 7 meeting 88.62 to 84.42 and leads their regular-season series 7-6. Can Chris keep his slim hopes alive?"}
+const STORYLINES={week:14,games:[
+  {"a": "dylan", "b": "charles", "motw": true, "q": "It's win and in for Dylan. He snapped a four-game skid with the week's high score, 124.8, and jumped to the 6 seed at 71%. A win plus a Jordan loss would even steal the Bhavi and a bye. Charles lost to the RodFather 117.66 to 94.62 and fell to 49%. He has to beat Dylan and then win a points tiebreaker at 7-7, where he leads everyone on the bubble right now. Dylan won the Week 8 meeting 98.1 to 91.68 and leads their regular-season series 2-1. Can Charles force his way in?"},
+  {"a": "ghost", "b": "jerry", "q": "Loser goes home. The winner gets to 7-7 and is in if Charles and Rod both lose, or else it comes down to points. Jerry beat Quincy 110.78 to 89.32 and is at 61%. Ghost lost to Floof and is down to 19%, but he won their only meeting, Week 8, 114.4 to 108.26. Can Jerry get revenge?"},
+  {"a": "jordan", "b": "lucas", "q": "Jordan got perched on by Squirm with the week's lowest score, 56.1, while Jordan Love sat on his bench with 23.76. A win still puts him in the playoffs for the first time in his career, and a win plus a Dylan loss locks up the Bhavi and a bye. A loss leaves him needing help. Sal has clinched, but his six-game win streak ended against Dylan. Sal is 6-1 against Jordan in the regular season and won the Week 8 meeting 113.38 to 105.08. Can Jordan finally get over the hump?"},
+  {"a": "rod", "b": "fluff", "q": "Floof has won 11 straight, clinched the Lex and a first-round bye, and is already the first team since 2018 to win 12 regular-season games. The RodFather is barely alive at 6-7 after beating Charles: he has to beat Floof and then win a points tiebreaker where he trails everyone. Floof won the Week 8 meeting 147.6 to 88.6. Can Rod be the one to end the streak?"},
+  {"a": "quincy", "b": "kyle", "q": "Kyle has won three straight, the last one a 7.04-point squeaker over Chris. He's locked in, and a win plus a Sal loss would move him up to the 3 seed. Quincy is in last at 2-11 and has lost five straight, but he's 8-5 against Kyle in the regular season and won the Week 8 meeting 101.26 to 92.76. Can Quincy play spoiler on the defending champ?"},
+  {"a": "dilapi", "b": "squirm", "q": "Both are out at 4-9, so this one is for pride. Squirm has won two straight, the last with the week's luckiest win, 80.02 to 56.1 over Jordan. Chris lost to Kyle by 7.04 and has the fourth-most points in the league. He just traded T.J. Hockenson to Floof for Rhamondre Stevenson. Chris won the Week 8 meeting 134 to 120.38 and leads their regular-season series 7-5, but Squirm beat him in the 2024 playoffs. Who finishes 5-9?"}
 ]};
 /* ---------- DASHBOARD (home) ---------- */
 // data/dashboard.json comes from src/dashboard.py (ESPN, completed weeks only for odds, awards and storylines)
@@ -2695,14 +2695,21 @@ function ppRule(o,r,kind,st){const out=[],who=nm(o),P=DASH.paths,rec=`${r.v}-${D
   const to=(g,all)=>`${all?both(g.ns):""}${ppList(g.ns,g.or?"or":"and")} to ${g.c}`;   // "both Charles and Jerry to lose out"
   if(r.title&&r.title.m.length)
     out.push(`${kind==="po"?`In as the ${esc(r.title.div)} winner`:`Wins the ${esc(r.title.div)}`} if ${join(groups(r.title.m).map(says))}.`);
-  if(kind==="po"&&r.need>=1&&r.c.length>=r.need){
-    // o is in unless r.need of these reach r.v wins, so it needs all but r.need-1 of them to fall short
-    const n=r.c.length,m=n-r.need+1,gs=groups(r.c),pre=out.length?"Otherwise needs":"Needs";let t;
+  // two rivals who each need their last game and play each other: exactly one of them gets there, so say that
+  // instead of "Jerry to lose to Ghost, Ghost to lose to Jerry" (Kyle's Week 14 rows)
+  let rc=r.c,rneed=r.need;const h2h=[];
+  if(kind==="po"&&!(r.free||[]).length)for(const[w,a,b]of P.games){
+    const x=rc.find(q=>q[0]===a),y=rc.find(q=>q[0]===b);
+    if(a!==o&&b!==o&&x&&y&&x[1]===1&&x[2]===1&&y[1]===1&&y[2]===1){rc=rc.filter(q=>q!==x&&q!==y);rneed--;h2h.push([a,b])}}
+  // with the head-to-head winner counted, a row that can't be won outright says only its points tie (below)
+  if(kind==="po"&&rneed>=1&&rc.length>=rneed){
+    // o is in unless rneed of these reach r.v wins, so it needs all but rneed-1 of them to fall short
+    const n=rc.length,m=n-rneed+1,gs=groups(rc),pre=out.length?"Otherwise needs":"Needs";let t;
     if(m===n)t=`${pre} ${join(gs.map(g=>to(g,true)))}`;
     else if(m===1)t=`${pre} ${join(gs.map(g=>to({...g,or:true})),"or")}`;
     else if(gs.length===1)t=`${pre} ${ppNum(m)} of ${ppList(gs[0].ns)} to ${gs[0].c}`;
     else t=`${pre} ${ppNum(m)} of these ${ppNum(n)}: ${join(gs.map(g=>to(g)))}`;
-    out.push(`${t}.${r.free.length?` Whoever wins the ${r.free.map(esc).join(" or ")} doesn't count.`:""}`)}
+    out.push(`${t}.${r.free.length?` Whoever wins the ${r.free.map(esc).join(" or ")} doesn't count.`:""}${h2h.map(([a,b])=>` ${nm(a)} or ${nm(b)} gets to ${rec} either way, since they play each other.`).join("")}`)}
   if(r.tie&&r.tie.length)out.push(st==="pts"?`Only gets in through a tie at ${rec} that goes to total points, where ${who} is ${ppList(r.tie.map(t=>ppGap(o,t)))} right now.`
     :`A tie at ${rec} goes to total points, where ${who} is ${ppList(r.tie.map(t=>ppGap(o,t)))} right now.`);
   return out.map(s=>`<p class="pp-rule">${s}</p>`).join("")}
