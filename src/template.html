@@ -1829,9 +1829,9 @@ button.plaque:hover .pl-frame,button.plaque:focus-visible .pl-frame{box-shadow:0
 @keyframes flSpin{to{transform:rotate(-360deg)}}
 @keyframes flDown{0%,12%{transform:rotate(0) scale(1);opacity:1}78%{transform:rotate(-720deg) scale(.18);opacity:1}88%,100%{transform:rotate(-800deg) scale(.05);opacity:0}}
 .fl-ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.fl-vid{position:relative;align-self:center;height:min(50vh,440px);aspect-ratio:886/1920;max-width:100%;border-radius:10px;overflow:hidden;border:3px solid #eaf3f4;box-shadow:0 10px 24px rgba(0,0,0,.5);background:#000}
+.fl-vid{position:relative;align-self:center;height:min(50vh,440px);aspect-ratio:886/1400;max-width:100%;border-radius:10px;overflow:hidden;border:3px solid #eaf3f4;box-shadow:0 10px 24px rgba(0,0,0,.5);background:#000}
 .fl-vid video{display:block;width:100%;height:100%;object-fit:cover}
-.fl-vid .got-cap{top:30px;bottom:auto;white-space:nowrap;font-size:.52rem;pointer-events:none}
+.fl-vid .got-cap{top:8px;bottom:auto;white-space:nowrap;font-size:.52rem;pointer-events:none}
 /* the slide sits over the tap-to-advance buttons but lets taps through, except on the video and its controls */
 .wr-slide:has(.fl-vid){z-index:3;pointer-events:none}.fl-vid{pointer-events:auto}
 .fl-ph figure{margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:10px;border:3px solid #eaf3f4;box-shadow:0 10px 24px rgba(0,0,0,.5)}
@@ -4529,7 +4529,9 @@ function csKicker(o,k){if(typeof k==="string")return `<div class="wr-k">${esc(k)
 let csS=[],csI=0;
 function csShow(){const st=$("#csStage"),s=csS[csI];st.querySelector(".wr-bars").innerHTML=csS.map((_,i)=>`<i class="${i<=csI?"on":""}"></i>`).join("");
   st.querySelector(".wr-body").innerHTML=`<div class="wr-slide cs ${s.c} wr-in${s.seen?" cs-seen":""}"${s.st?` style="${s.st}"`:""}>${s.html}</div>`;s.seen=1;
-  st.querySelector(".wr-hint").textContent=csI<csS.length-1?"Tap to continue":"Tap to close"}
+  st.querySelector(".wr-hint").textContent=csI<csS.length-1?"Tap to continue":"Tap to close";
+  // a slide with a clip plays it as soon as it opens: with sound when the browser allows it, muted when it doesn't (Kyle 2026-12-12)
+  const v=st.querySelector(".fl-vid video");if(v)v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
 function csStep(k){const n=csI+k;if(n<0)return;if(n>=csS.length){$("#csDlg").close();return}csI=n;csShow()}
 function openCareer(o,slides){let dlg=$("#csDlg");
   if(!dlg){dlg=document.createElement("dialog");dlg.id="csDlg";dlg.className="wrdlg";dlg.setAttribute("aria-label","Career story");
@@ -4537,6 +4539,7 @@ function openCareer(o,slides){let dlg=$("#csDlg");
     document.body.appendChild(dlg);
     dlg.querySelector(".wr-x").onclick=()=>dlg.close();dlg.querySelector(".prev").onclick=()=>csStep(-1);dlg.querySelector(".next").onclick=()=>csStep(1);
     dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+    dlg.addEventListener("close",()=>dlg.querySelectorAll("video").forEach(v=>v.pause()));
     dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();csStep(1)}else if(e.key==="ArrowLeft"){e.preventDefault();csStep(-1)}});
     let x0=null;dlg.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
     dlg.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){e.preventDefault();csStep(dx<0?1:-1)}})}
@@ -6004,7 +6007,7 @@ function flush(y){const k=SACKOS[y];if(!k)return [];const o=k.o,nm=short(o),team
   out.push(fsl("#1f5560",`<div class="wr-k">The Flamingo Men · ${y} Sacko</div><div class="cs-art fl-loo">${art(()=>LOO(o,y)+FLY(20,46)+FLY(142,30,1.1)+FLY(140,100,.9)+STINK(14,104,.8)+STINK(148,156,.8),"0 0 160 210",0)}</div>${ftl(`${nm} Gets Flushed`)}<div class="fl-sub">${esc(OWNERS[o].name)} · ${esc(team)}</div>${txt(`Every season one Flamingo Man loses the Sacko. In ${y}, it was ${nm}${yrs.length>1?", again":""}.`)}`,"fl-open"));
   out.push(fsl("#3f5226",fk(y,"The smell")+pic(()=>STANK(o,r?`${r.w}-${r.l}`:"?"))+ftl("Last Place Stinks")+txt(`${nm} went ${r?`${r.w}-${r.l}`:"?"}${r?.est?", or about that,":""} as ${team}${g?`, then lost the Sacko game to ${short(g[1])}, ${f1(g[2])} to ${f1(g[3])}`:""}. Nobody wanted to stand downwind.`)));
   const cl=SACKO_CLIP[y];
-  if(cl?.vid)out.push(fsl("#3a2a4a",fk(y,cl.k)+`<div class="fl-vid"><video src="${cl.vid}" poster="${cl.poster}" controls playsinline preload="metadata" aria-label="${esc(cl.cap)}"></video><span class="got-cap">${esc(cl.cap)}</span></div>`+ftl(cl.t)+txt(cl.x)));
+  if(cl?.vid)out.push(fsl("#3a2a4a",fk(y,cl.k)+`<div class="fl-vid"><video src="${cl.vid}" poster="${cl.poster}" controls playsinline preload="auto" aria-label="${esc(cl.cap)}"></video><span class="got-cap">${esc(cl.cap)}</span></div>`+ftl(cl.t)+txt(cl.x)));
   out.push(fsl("#2a5a8a",fk(y,"The flyover")+pic(()=>POOPED(o))+ftl("Pooped On")+txt("Then the flamingos flew over. They had been saving it up all season.")));
   out.push(fsl("#1f5560",fk(y,"The flush")+pic(()=>FLUSH(o))+ftl("Flushed")+txt(`Somebody pulled the handle. ${nm} went around twice and was gone.`)));
   out.push(fsl("#4a3a2c",fk(y,"The pipes")+pic(()=>PIPES(o))+ftl("Down the Pipes")+txt("Down through the plumbing with the rest of the league's waste.")));
