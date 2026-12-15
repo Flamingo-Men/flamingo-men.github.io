@@ -1421,6 +1421,33 @@ dialog.stdlg{max-height:none;height:100dvh;margin:0;border-radius:0;font-size:15
 .odds-leg b{font-family:var(--f-data);font-weight:500;font-size:.78rem;text-align:right}
 /* bracket */
 .bracket-live{display:block}
+.br-main>summary h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+.br-main .brl-tree{grid-template-columns:minmax(210px,1fr) minmax(210px,1fr) minmax(190px,1fr);gap:0 30px}
+.br-main .brl-col.j-str .brl-m::after{width:30px}
+.br-main .brl-col.j-pair .brl-m::after{width:15px}
+.br-main .brl-col.j-pair .brl-games::after{left:calc(100% + 15px);width:15px}
+.br-main .brl-games{gap:22px}
+.br-main .brl-col h4{font-size:.7rem}
+.brl-s.big{grid-template-columns:18px 32px minmax(0,1fr) auto;gap:8px;padding:9px 10px;font-size:.95rem}
+.brl-s.big .av{width:32px;height:32px;font-size:.66rem}
+.brl-s.big .nmb{display:grid;min-width:0;line-height:1.2}
+.brl-s.big .nmb b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brl-s.big .nmb i{font-style:normal;font-size:.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brl-s.big small{font-size:.78rem}
+.brl-s.big.w .nmb b{color:var(--ink)}
+.brl-s.big.l{opacity:.6}
+.brl-fin{position:relative}
+.brl-sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 18px;margin-top:34px}
+.brl-slg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start}
+.brl-slg .av:nth-child(2){margin-left:-14px}
+.brl-slg{grid-template-columns:auto auto minmax(0,1fr)}
+.brl-slg p{margin:0;font-size:.86rem;line-height:1.45}
+.brl-slg p b{display:block;font-size:.8rem;font-family:var(--f-data);letter-spacing:.04em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.brl-fin .brl-champ{position:absolute;left:0;right:0;top:calc(100% + 16px)}
+.brl-champ{border:1px solid var(--gold);border-radius:var(--r);background:var(--marble);padding:10px 12px;display:grid;justify-items:center;gap:4px;text-align:center}
+.brl-champ .eyebrow{color:var(--gold)}
+.brl-champ b{font-family:var(--f-display);font-weight:400;font-size:1.1rem;line-height:1.2}
+.brl-champ .av{width:44px;height:44px}
 .brl-scroll{overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding-bottom:4px}
 .brl-tree{display:grid;grid-template-columns:minmax(132px,1fr) minmax(170px,1.3fr) minmax(132px,1fr);gap:0 22px;min-width:0}
 .brl-col{display:grid;grid-template-rows:auto 1fr;gap:6px}
@@ -1940,11 +1967,11 @@ button.plaque:hover .pl-frame,button.plaque:focus-visible .pl-frame{box-shadow:0
       <p class="dnote" id="ppNote"></p></details>
     <div class="wr-pick" id="wrPick" hidden><div class="wr-pick-h"><span class="wr-play" aria-hidden="true">▶</span><div><b>Season Wrapped</b><small>Pick a team and a year to replay it</small></div></div>
       <div class="wr-pick-f"><label>Team<select id="wrPickO"></select></label><label>Season<select id="wrPickY"></select></label><button type="button" id="wrPickGo">Play</button></div></div>
-    <div class="dgrid2">
-      <details class="dblock" data-k="odds" open><summary><h2>Playoff odds</h2><span class="dsub">After each completed week</span></summary>
+    <div class="dgrid2" id="oddsRow">
+      <details class="dblock" data-k="odds" id="oddsBlock" open><summary><h2>Playoff odds</h2><span class="dsub">After each completed week</span></summary>
         <div class="odds-wrap"><div class="odds-chart" id="oddsChart"></div><ol class="odds-leg" id="oddsLeg"></ol></div>
         <p class="dnote">20,000 simulations of the rest of the regular season after every week. Two division winners plus the next four by record, then points, make it. The latest week also weighs current roster strength, same as the Rankings tab. Hover or tap a team to isolate its line.</p></details>
-      <details class="dblock" data-k="bracket" open><summary><h2>Playoff bracket</h2><span class="dsub" id="brSub">If the season ended today</span></summary>
+      <details class="dblock" data-k="pobracket" id="brBlock" open><summary><h2 id="brHead">Playoff bracket</h2><span class="dsub" id="brSub">If the season ended today</span></summary>
         <div class="bracket-live" id="bracketLive"></div></details>
     </div>
     <div class="dgrid2">
@@ -2397,13 +2424,9 @@ function tradeHTML(t,extra=""){if(TRI_OF[t.id])return triHTML(TRI_OF[t.id],extra
 
 /* ---------- HOME ---------- */
 // Storylines for the coming week, written by hand each week (Kyle's style). a/b are owners. Each question shows under its game on the home scoreboard.
-const STORYLINES={week:14,games:[
-  {"a": "dylan", "b": "charles", "motw": true, "q": "It's win and in for Dylan. He snapped a four-game skid with the week's high score, 124.8, and jumped to the 6 seed at 71%. A win plus a Jordan loss would even steal the Bhavi and a bye. Charles lost to the RodFather 117.66 to 94.62 and fell to 49%. He has to beat Dylan and then win a points tiebreaker at 7-7, where he leads everyone on the bubble right now. Dylan won the Week 8 meeting 98.1 to 91.68 and leads their regular-season series 2-1. Can Charles force his way in?"},
-  {"a": "ghost", "b": "jerry", "q": "Loser goes home. The winner gets to 7-7 and is in if Charles and Rod both lose, or else it comes down to points. Jerry beat Quincy 110.78 to 89.32 and is at 61%. Ghost lost to Floof and is down to 19%, but he won their only meeting, Week 8, 114.4 to 108.26. Can Jerry get revenge?"},
-  {"a": "jordan", "b": "lucas", "q": "Jordan got perched on by Squirm with the week's lowest score, 56.1, while Jordan Love sat on his bench with 23.76. A win still puts him in the playoffs for the first time in his career, and a win plus a Dylan loss locks up the Bhavi and a bye. A loss leaves him needing help. Sal has clinched, but his six-game win streak ended against Dylan. Sal is 6-1 against Jordan in the regular season and won the Week 8 meeting 113.38 to 105.08. Can Jordan finally get over the hump?"},
-  {"a": "rod", "b": "fluff", "q": "Floof has won 11 straight, clinched the Lex and a first-round bye, and is already the first team since 2018 to win 12 regular-season games. The RodFather is barely alive at 6-7 after beating Charles: he has to beat Floof and then win a points tiebreaker where he trails everyone. Floof won the Week 8 meeting 147.6 to 88.6. Can Rod be the one to end the streak?"},
-  {"a": "quincy", "b": "kyle", "q": "Kyle has won three straight, the last one a 7.04-point squeaker over Chris. He's locked in, and a win plus a Sal loss would move him up to the 3 seed. Quincy is in last at 2-11 and has lost five straight, but he's 8-5 against Kyle in the regular season and won the Week 8 meeting 101.26 to 92.76. Can Quincy play spoiler on the defending champ?"},
-  {"a": "dilapi", "b": "squirm", "q": "Both are out at 4-9, so this one is for pride. Squirm has won two straight, the last with the week's luckiest win, 80.02 to 56.1 over Jordan. Chris lost to Kyle by 7.04 and has the fourth-most points in the league. He just traded T.J. Hockenson to Floof for Rhamondre Stevenson. Chris won the Week 8 meeting 134 to 120.38 and leads their regular-season series 7-5, but Squirm beat him in the 2024 playoffs. Who finishes 5-9?"}
+const STORYLINES={week:15,games:[
+  {"a": "kyle", "b": "jerry", "motw": true, "q": "A rematch of the 2023 final, which Kyle won over two weeks, 265.7 to 245.98. Kyle is the defending champ, has won four straight and goes in as the 3 seed at 10-4. Jerry snuck in as the 6 seed at 7-7 behind the week's high score, 169.44 over Ghost, and he won the Week 2 meeting 137.72 to 123.72. Kyle leads their regular-season series 4-2. The winner gets Jordan in the semis. Can Jerry get his revenge?"},
+  {"a": "lucas", "b": "dylan", "q": "Sal scored the second-most points in the league, 1,726.3, but he's lost two straight, the last a 6.78-point heartbreaker to Jordan. Dylan, the 2024 champ, ended Sal's six-game win streak two weeks ago, 124.8 to 109.34, then got past Charles with the week's luckiest win. Dylan is 4-1 against Sal in the regular season. The winner gets Floof, who has won 12 straight. Can Sal finally solve Dylan?"}
 ]};
 /* ---------- DASHBOARD (home) ---------- */
 // data/dashboard.json comes from src/dashboard.py (ESPN, completed weeks only for odds, awards and storylines)
@@ -2419,9 +2442,14 @@ function dashPrefs(){let p={};try{p=JSON.parse(localStorage.getItem("fm-dash")||
     d.ontoggle=()=>{p[d.dataset.k]=d.open;try{localStorage.setItem("fm-dash",JSON.stringify(p))}catch(e){}}})}
 function renderDash(){const d=DASH;if(!d)return;
   const up=new Date(d.updated),when=up.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"});
-  const po=d.week>d.reg;
+  const po=d.week>d.reg&&d.last>=d.reg;
   $("#dashStatus").innerHTML=`${d.started?'<span class="livedot" aria-hidden="true"></span>Week '+d.week+' in progress':`Week ${d.week} ${po?"(playoffs) ":""}hasn't kicked off`} · Updated ${esc(when)}`;
-  renderScoreboard();if($("#muDlg")?.open&&muCur!=null)openMatchup(muCur);renderPaths();renderOdds();renderBracketLive();renderSeason();renderTradeTrack()}
+  // Kyle 2026-12-14: once the regular season is over the playoff bracket is the main display, right under the status line,
+  // and the playoff odds chart and playoff paths go away (they're settled)
+  const br=$("#brBlock");br.classList.toggle("br-main",po);$("#oddsRow").hidden=po;
+  if(po&&br.parentElement.id==="oddsRow")$("#dashStatus").after(br);
+  if(po){$("#ppBlock").hidden=true;$("#oddsBlock").hidden=true;$("#heroLine").textContent=$("#heroLine").textContent.replace("season underway","playoffs")}
+  renderScoreboard();if($("#muDlg")?.open&&muCur!=null)openMatchup(muCur);if(!po){renderPaths();renderOdds()}renderBracketLive();renderSeason();renderTradeTrack()}
 function renderScoreboard(){const d=DASH,st=(typeof STORYLINES!=="undefined"&&STORYLINES.week===d.week)?STORYLINES.games:[];
   $("#scoreHead").textContent=d.week>d.reg?`Week ${d.week} playoffs`:`Week ${d.week} scoreboard`;
   const tap=matchMedia("(hover:none)").matches?"tap":"click",sw=matchMedia("(max-width:640px)").matches?" · swipe for more":"";
@@ -2435,12 +2463,17 @@ function renderScoreboard(){const d=DASH,st=(typeof STORYLINES!=="undefined"&&ST
     const lu=x=>`<table><tbody>${x.r.map(r=>`<tr${r[2]==="BE"?' class="be"':""}><td class="s">${esc(r[2])}</td><td>${pn(r[0])}</td><td class="p">${d.started?fmt(r[3]):fmt(r[4])}</td></tr>`).join("")}</tbody></table>`;
     return `<article class="mu${s?.motw?" motw":""}${muOpen.has(i)?" open":""}" data-mu="${i}">${s?.motw?'<span class="tag motw">Matchup of the week</span>':""}${bowlTag(d.year,d.week,a.o,b.o)}${row(a,0)}
       ${wa!=null?`<div class="wp"><span>${wa}%</span><div class="bar"><i style="width:${wa}%;background:${dcol(a.o)}"></i><i style="flex:1;background:${dcol(b.o)}"></i></div><span>${100-wa}%</span></div>`:""}
-      ${row(b,1)}${s?`<p class="mq">${esc(s.q)}</p>`:""}<div class="mlu">${lu(a)}${lu(b)}</div></article>`}).join("");
+      ${row(b,1)}${s?`<p class="mq">${esc(s.q)}</p>`:""}<div class="mlu">${lu(a)}${lu(b)}</div></article>`}).join("")
+    // ESPN sets each playoff week's games when the week before rolls over (Tuesday), so a refresh right after the last regular-season game has none yet
+    ||`<p class="muted" style="margin:4px 0 0">ESPN posts the Week ${d.week} games when it rolls over on Tuesday. The playoff matchups are already set in the bracket.</p>`;
+  if(!games.length)$("#scoreSub").textContent="";
   // the button also carries last week's awards, so it stays up when this week's storylines aren't written yet (Kyle 2026-12-06:
   // the Week 13 data went out before the Week 13 storylines and the awards disappeared with them)
-  const sb=$("#storyBtn"),aw=d.last&&(d.awards||[]).length;sb.hidden=!st.length&&!aw;
-  if(st.length||aw){const lst=()=>st.length?games.filter(x=>x.s):games;
-    sb.innerHTML=`<button type="button" class="sb-open"><span><b>${st.length?`Week ${d.week} storylines`:`Week ${d.last} awards`}</b><small>${st.length?`Week ${d.last} awards and this week's matchups`:`And this week's matchups`}</small></span><span class="ar" aria-hidden="true">›</span></button><button type="button" class="sb-play" aria-label="Play the Week ${d.week} story">▶</button>`;
+  // storylines only count once their games are on the scoreboard (a playoff week's games come after ESPN's Tuesday rollover)
+  const hs=games.some(x=>x.s);
+  const sb=$("#storyBtn"),aw=d.last&&(d.awards||[]).length;sb.hidden=!hs&&!aw;
+  if(hs||aw){const lst=()=>hs?games.filter(x=>x.s):games;
+    sb.innerHTML=`<button type="button" class="sb-open"><span><b>${hs?`Week ${d.week} storylines`:`Week ${d.last} awards`}</b><small>${hs?`Week ${d.last} awards and this week's matchups`:games.length?`And this week's matchups`:`And the Week ${d.last} recap`}</small></span><span class="ar" aria-hidden="true">›</span></button><button type="button" class="sb-play" aria-label="Play the Week ${d.week} story">▶</button>`;
     sb.querySelector(".sb-open").onclick=()=>openStories(lst());sb.querySelector(".sb-play").onclick=()=>openWeekStory(lst())}
   $("#scoreGrid").onclick=e=>{if(e.target.closest(".pl"))return;const m=e.target.closest("[data-mu]");if(!m)return;const i=+m.dataset.mu;
     openMatchup(i)}}
@@ -2475,7 +2508,7 @@ const WS_ART={
   heart:o=>`<div class="ws-art ws-heart"><svg viewBox="0 0 200 200"><path class="l" d="M100 170L28 96Q4 64 30 40q30-24 70 10l-12 30 16 20-10 26z" fill="#e0517a"/><path class="r" d="M100 170l72-74q24-32-2-56-30-24-70 10l-12 30 16 20-10 26z" fill="#c31432"/></svg>${wsF(o)}</div>`,
   bench:(o,pl,pts)=>`<div class="ws-art ws-bench"><svg viewBox="0 0 300 180"><rect x="40" y="96" width="220" height="14" rx="3" fill="#8a5a2b"/><rect x="40" y="66" width="220" height="12" rx="3" fill="#8a5a2b"/><path d="M60 110v52M240 110v52M54 162h14M234 162h14" stroke="#3b3b3b" stroke-width="6"/><rect x="96" y="120" width="108" height="40" rx="4" fill="#fff"/><text x="150" y="137" text-anchor="middle" font-size="12" font-weight="800" fill="#191414" font-family="sans-serif">${esc(pl.length>16?pl.split(" ").slice(-1)[0]:pl)}</text><text x="150" y="153" text-anchor="middle" font-size="12" fill="#c31432" font-weight="800" font-family="sans-serif">${esc(pts)} on the pine</text></svg>${wsF(o)}</div>`
 };
-function wsBuild(W,list){const d=DASH,L=d.last,N=d.week,A=Object.fromEntries(d.awards.map(a=>[a.k,a])),S=Object.fromEntries(d.standings.map(r=>[r.o,r]));
+function wsBuild(W,list){const d=DASH,L=d.last,N=d.week,post=d.last>=d.reg,A=Object.fromEntries(d.awards.map(a=>[a.k,a])),S=Object.fromEntries(d.standings.map(r=>[r.o,r]));
   const n=o=>esc(short(o)),out=[];let ti=N*5;const add=(html,th)=>out.push({html,th:th||WS_TH[ti++%WS_TH.length]});
   const rec=o=>S[o]?.rec||"";
   add(`<div class="wr-k">Flamingo Men · ${d.year}</div><div class="wr-big">Week ${L}<br>is in the books.</div><p class="wr-t">Here's what happened, who's hot, who's falling down a mountain, and what to watch in Week ${N}.</p><p class="wr-t" style="opacity:.75">Tap to start →</p>`,WS_TH[0]);
@@ -2503,20 +2536,20 @@ function wsBuild(W,list){const d=DASH,L=d.last,N=d.week,A=Object.fromEntries(d.a
   if(hot){const v=wsV("hot",3),art=[WS_ART.herc,WS_ART.fire,WS_ART.rocket][v],cap=[`${n(hot.o)} has been carved into marble and placed among the Flamingo gods.`,`Somebody call the fire department. ${n(hot.o)} hasn't lost since Week ${L-hot.k}.`,`${n(hot.o)} has left the atmosphere and is still climbing.`][v];
     add(`<div class="wr-k">Hottest team in the league</div>${art(hot.o)}<div class="wr-big">${hot.k} straight W's</div><p class="wr-t">${cap} Now ${rec(hot.o)}.</p>`,WS_TH[4])}
   if(cold){const v=wsV("cold",3),art=[WS_ART.mtn,WS_ART.ship,WS_ART.ice][v],cap=[`${n(cold.o)}'s season is tumbling down the mountain.`,`Abandon ship. ${n(cold.o)} is taking on water.`,`${n(cold.o)} is ice cold. Somebody grab a blanket.`][v];
-    add(`<div class="wr-k">Ice cold</div>${art(cold.o)}<div class="wr-big">${cold.k} straight L's</div><p class="wr-t">${cap} Now ${rec(cold.o)} with a ${Math.round(S[cold.o].odds)}% shot at the playoffs.</p>`,WS_TH[3])}
+    add(`<div class="wr-k">Ice cold</div>${art(cold.o)}<div class="wr-big">${cold.k} straight L's</div><p class="wr-t">${cap} ${post?`Finished ${rec(cold.o)}.`:`Now ${rec(cold.o)} with a ${Math.round(S[cold.o].odds)}% shot at the playoffs.`}</p>`,WS_TH[3])}
   // biggest playoff odds swings from last week's result
   const ser=d.odds?.series||{},mv=Object.entries(ser).filter(([,v])=>v.length>1).map(([o,v])=>({o,a:v[v.length-2],b:v[v.length-1],dl:v[v.length-1]-v[v.length-2]}));
   const up=mv.slice().sort((a,b)=>b.dl-a.dl)[0],dn=mv.slice().sort((a,b)=>a.dl-b.dl)[0];
-  if(up&&dn&&(up.dl>=5||dn.dl<=-5)){const row=(x,u)=>`<div>${wsF(x.o)}<b>${n(x.o)} ${u?"📈":"📉"}</b><span class="ar">${Math.round(x.a)}% → <b>${Math.round(x.b)}%</b> (${u?"+":""}${Math.round(x.dl)})</span></div>`;
+  if(!post&&up&&dn&&(up.dl>=5||dn.dl<=-5)){const row=(x,u)=>`<div>${wsF(x.o)}<b>${n(x.o)} ${u?"📈":"📉"}</b><span class="ar">${Math.round(x.a)}% → <b>${Math.round(x.b)}%</b> (${u?"+":""}${Math.round(x.dl)})</span></div>`;
     add(`<div class="wr-k">Playoff odds movers</div><div class="wr-big long">Stock market report</div><div class="ws-move">${up.dl>=5?row(up,1):""}${dn.dl<=-5?row(dn,0):""}</div><p class="wr-t" style="opacity:.85">From 20,000 simulations of the rest of the season.</p>`)}
   // standings if the season ended today
   const sd=d.standings.slice().sort((a,b)=>(a.seed||99)-(b.seed||99)),ps=6,nT=sd.length;
-  add(`<div class="wr-k">If the season ended today</div><ol class="ws-st">${sd.map((r,i)=>`<li class="${i===ps-1?"cut":""}${i>=nT-2?" sk":""}"><span>${r.seed||i+1}</span>${wsF(r.o)}<span>${n(r.o)}</span><small>${esc(r.rec)}</small><small>${Math.round(r.odds)}%</small></li>`).join("")}</ol><p class="wr-t" style="font-size:.82rem;opacity:.85">Top ${ps} make the playoffs. Right column is playoff odds. Bottom two are on Sacko watch.</p>`);
+  add(`<div class="wr-k">${post?"Final standings":"If the season ended today"}</div><ol class="ws-st">${sd.map((r,i)=>`<li class="${i===ps-1?"cut":""}${i>=nT-(post?4:2)?" sk":""}"><span>${r.seed||i+1}</span>${wsF(r.o)}<span>${n(r.o)}</span><small>${esc(r.rec)}</small><small>${post?(i<2?"Bye":i<ps?"In":i>=nT-4?"Sacko":""):Math.round(r.odds)+"%"}</small></li>`).join("")}</ol><p class="wr-t" style="font-size:.82rem;opacity:.85">${post?`Top ${ps} are in, and the two division winners get byes. The bottom four play the Sacko bracket.`:`Top ${ps} make the playoffs. Right column is playoff odds. Bottom two are on Sacko watch.`}</p>`);
   // next week's matchups
-  add(`<div class="wr-k">Coming up</div><div class="wr-big">Week ${N}<br>${list.some(x=>x.s)?"storylines":"matchups"}</div><p class="wr-t">${list.length} matchups. ${Math.max(0,d.reg-N+1)} regular-season weeks left, including this one.</p>`,WS_TH[0]);
+  add(`<div class="wr-k">Coming up</div><div class="wr-big">Week ${N}<br>${list.some(x=>x.s)?"storylines":"matchups"}</div><p class="wr-t">${post?`${N===d.bracket.weeks[0]?"Round 1 of the playoffs":N===d.bracket.weeks[1]?"The semifinals":"The championship"}. ${list.length?`${list.length} games.`:(()=>{const q=k=>d.bracket.seeds.find(x=>x.seed===k)?.o,v=(x,y)=>`${n(q(x))} (${x}) vs ${n(q(y))} (${y})`;return N===d.bracket.weeks[0]&&q(6)?`${v(3,6)} and ${v(4,5)}. ${n(q(1))} and ${n(q(2))} have byes.`:""})()}`:`${list.length} matchups. ${Math.max(0,d.reg-N+1)} regular-season weeks left, including this one.`}</p>`,WS_TH[0]);
   list.sort((a,b)=>(b.s?.motw?1:0)-(a.s?.motw?1:0)).forEach(({g,i,s})=>{const a=g[0].o,b=g[1].o,side=o=>{const r=S[o]||{},k=+(r.streak||"").slice(1),bd=k>=3?(r.streak[0]==="W"?" 🔥":" 🧊"):"";return `<div>${wsF(o)}<b>${n(o)}${bd}</b><small>${esc(r.rec||"")}${r.streak?` · ${esc(r.streak)}`:""}</small></div>`};
     const odd=o=>{const p=Math.round(S[o]?.odds||0);return `<div><span>${n(o)}</span><i><b style="width:${p}%;background:${dcol(o)}"></b></i><span>${p}%</span></div>`};
-    const bn=bowlName(d.year,N,a,b);add(`${s?.motw?'<span class="ws-tag">Matchup of the week</span>':`<div class="wr-k">Week ${N}</div>`}${bn?`<span class="ws-tag ${bowlCls(bn)}">${bn}</span>`:""}<div class="ws-vs">${side(a)}<span class="x">vs</span>${side(b)}</div><div class="ws-odds"><div class="wr-k" style="grid-template-columns:1fr;font-size:.62rem">Playoff odds</div>${odd(a)}${odd(b)}</div>${s?`<p class="wr-t">${esc(s.q)}</p>`:""}<button type="button" class="ws-end" data-mu="${i}">See the lineups</button>`)});
+    const bn=bowlName(d.year,N,a,b);add(`${s?.motw?'<span class="ws-tag">Matchup of the week</span>':`<div class="wr-k">Week ${N}</div>`}${bn?`<span class="ws-tag ${bowlCls(bn)}">${bn}</span>`:""}<div class="ws-vs">${side(a)}<span class="x">vs</span>${side(b)}</div>${post?"":`<div class="ws-odds"><div class="wr-k" style="grid-template-columns:1fr;font-size:.62rem">Playoff odds</div>${odd(a)}${odd(b)}</div>`}${s?`<p class="wr-t">${esc(s.q)}</p>`:""}<button type="button" class="ws-end" data-mu="${i}">See the lineups</button>`)});
   add(`<div class="wr-k">That's the week</div><div class="wr-big">Set your lineups.</div><p class="wr-t">Kickoff is Thursday. Don't be the bench blunder next week.</p><button type="button" class="ws-end" data-all="1">All storylines on one screen</button>`,WS_TH[0]);
   return out}
 function wsShow(){const st=$("#wsStage"),s=wsS[wsI];st.querySelector(".wr-bars").innerHTML=wsS.map((_,i)=>`<i class="${i<=wsI?"on":""}"></i>`).join("");
@@ -2597,32 +2630,56 @@ function renderOdds(){const d=DASH,W=d.odds.weeks,S_=d.odds.series;if(!W.length)
   $("#oddsHit").onpointermove=move;$("#oddsHit").onpointerdown=move;$("#oddsHit").onpointerleave=ev=>{if(ev.pointerType!=="mouse")return;tip.hidden=true;xh.setAttribute("x1",-10);xh.setAttribute("x2",-10)}}
 function renderBracketLive(){const d=DASH,B_=d.bracket,sd={};(d.standings||[]).forEach(s=>{if(s.seed)sd[s.seed]=s});B_.seeds.forEach(s=>sd[s.seed]={...sd[s.seed],...s});
   const act=B_.actual||{},real=Object.keys(act).length>0,sact=B_.sacko||{};
-  $("#brSub").textContent=real?"Live playoff bracket":`If the season ended today · ${d.reg-d.last} weeks left`;
+  // post: the regular season is over and the seeds are final (Kyle 2026-12-14: the bracket is the main display, no odds)
+  const post=d.last>=d.reg;
+  $("#brHead").textContent=post?`${d.year} playoffs`:"Playoff bracket";
+  $("#brSub").textContent=post?(real?"Live playoff bracket":`Final seeds · Round 1 is Week ${B_.weeks[0]}`):real?"Live playoff bracket":`If the season ended today · ${d.reg-d.last} weeks left`;
   const pct=s=>s.odds==null?"":s.odds>=99.5?">99%":`${s.odds.toFixed(0)}%`;
-  const side=(s,extra="",win=false,lose=false)=>s?`<div class="brl-s${win?" w":""}${lose?" l":""}"><span class="sd">${s.seed||""}</span>${tav(s.o,d.year)}<span title="${esc(s.team||"")} ${s.rec||""}">${nm(s.o)}</span><small>${extra}</small></div>`:`<div class="brl-s tbd"><span class="sd"></span><span></span><span>${esc(extra)}</span><small></small></div>`;
+  // this week's game for an owner, from the live scoreboard: the score once it starts, ESPN's projection before
+  const lg=o=>(d.live||[]).find(g=>g.some(x=>x.o===o)),lv=o=>{const g=lg(o),x=g&&g.find(x=>x.o===o);return !x?"":d.started?fmt(x.p):`proj ${fmt(x.proj)}`};
+  const side=(s,extra="",win=false,lose=false)=>s?(post
+      ?`<div class="brl-s big${win?" w":""}${lose?" l":""}"><span class="sd">${s.seed||""}</span>${tav(s.o,d.year)}<span class="nmb"><b>${nm(s.o)}</b><i>${esc(s.rec||"")} · ${esc(s.team||"")}</i></span><small>${extra}</small></div>`
+      :`<div class="brl-s${win?" w":""}${lose?" l":""}"><span class="sd">${s.seed||""}</span>${tav(s.o,d.year)}<span title="${esc(s.team||"")} ${s.rec||""}">${nm(s.o)}</span><small>${extra}</small></div>`)
+    :`<div class="brl-s tbd"><span class="sd"></span><span></span><span>${esc(extra)}</span><small></small></div>`;
   const m=(a,b,ea,eb,wa,wb,lab="",cls="")=>`<div class="brl-m${cls}">${lab?`<div class="brl-lab">${esc(lab)}</div>`:""}${side(a,ea,wa,wb&&cls)}${side(b,eb,wb,wa&&cls)}</div>`;
   const bySeed=o=>Object.values(sd).find(s=>s.o===o)||{o,seed:""};
-  const realCols=(A,sacko)=>Object.keys(A).sort((a,b)=>a-b).map(k=>(A[k]||[]).map(g=>m(bySeed(g.a.o),g.b?bySeed(g.b.o):null,fmt(g.a.pts),g.b?fmt(g.b.pts):"Bye",g.win==="a",g.win==="b","",sacko?" sk":"")));
+  const realCols=(A,sacko)=>Object.keys(A).sort((a,b)=>a-b).map(k=>(A[k]||[]).map(g=>m(bySeed(g.a.o),g.b?bySeed(g.b.o):null,g.a.pts==null?lv(g.a.o):fmt(g.a.pts),g.b?(g.b.pts==null?lv(g.b.o):fmt(g.b.pts)):"Bye",g.win==="a",g.win==="b","",sacko?" sk":"")));
   const tree=(cols,heads)=>`<div class="brl-scroll"><div class="brl-tree">${cols.map((c,i)=>{const nx=cols[i+1],j=!nx?"":nx.length===c.length?" j-str":nx.length*2===c.length?" j-pair":"";
     return `<div class="brl-col${j}"><h4>${heads[i]||""}</h4><div class="brl-games">${c.join("")}</div></div>`}).join("")}</div></div>`;
   const[w1,w2,w3]=B_.weeks,H=[`Round 1 · Wk ${w1}`,`Semifinals · Wk ${w2}`,`Final · Wk ${w3}`];
+  // the title game: the champion once ESPN has a winner, otherwise who's left
+  const fin=(act[w3]||[])[0],champ=fin&&fin.win?fin[fin.win].o:null;
+  const trophy=post?`<div class="brl-champ">${champ?`<span class="eyebrow">${d.year} champion</span>${tav(champ,d.year)}<b>${nm(champ)}</b>`:`<span class="eyebrow">Champion</span><b>To be crowned Week ${w3}</b>`}</div>`:"";
   let cols;
   if(real){cols=realCols(act);if(cols.length<2)cols.push([m(sd[1],null,"Bye","Winner of 4 v 5"),m(sd[2],null,"Bye","Winner of 3 v 6")]);if(cols.length<3)cols.push([m(null,null,"","Semi winners")])}
+  else if(post)cols=[[m(sd[4],sd[5],lv(sd[4]?.o),lv(sd[5]?.o)),m(sd[3],sd[6],lv(sd[3]?.o),lv(sd[6]?.o))],
+    [m(sd[1],null,"Bye","Winner of 4 v 5"),m(sd[2],null,"Bye","Winner of 3 v 6")],
+    [m(null,null,"","Semi winners","","","Championship")]];
   else cols=[[m(sd[4],sd[5],pct(sd[4]),pct(sd[5])),m(sd[3],sd[6],pct(sd[3]),pct(sd[6]))],
     [m(sd[1],null,`Bye ${sd[1]?.bye!=null?sd[1].bye.toFixed(0)+"%":""}`,"Winner of 4 v 5"),m(sd[2],null,`Bye ${sd[2]?.bye!=null?sd[2].bye.toFixed(0)+"%":""}`,"Winner of 3 v 6")],
     [m(null,null,"","Semi winners","","","Championship")]];
+  // the trophy hangs under the title game, outside the flow, so the final stays centered between the semis
+  if(trophy)cols[2]=[`<div class="brl-fin">${cols[2][0]}${trophy}</div>`];
   // Sacko bracket (Kyle 2026-11-19): just the bottom four over two rounds, lined up with the semifinals and the final.
   // Semis are 12 v 9 and 11 v 10, the LOSER advances, and the Sacko game loser takes the Sacko. Real games are ESPN's losers ladder
   // games in those two weeks (an earlier ESPN round, if the league's ladder still has one, is left off).
-  const n=Object.keys(sd).length,S=k=>sd[k],r=s=>s?.rec||"",skW=[w2,w3].map(String);
+  const n=Object.keys(sd).length,S=k=>sd[k],r=s=>post?"":s?.rec||"",skW=[w2,w3].map(String);
   const sact2=Object.fromEntries(Object.entries(sact).filter(([k])=>skW.includes(k))),sreal=Object.keys(sact2).length>0;
   let scols;
   if(sreal){scols=realCols(sact2,true);if(scols.length<2)scols.push([m(null,null,"","Semi losers",0,0,"Loser takes the Sacko"," sk")])}
   else scols=n>=8?[[m(S(n),S(n-3),r(S(n)),r(S(n-3)),0,0,"Loser advances"," sk"),m(S(n-1),S(n-2),r(S(n-1)),r(S(n-2)),0,0,"Loser advances"," sk")],
     [m(null,null,"","Semi losers",0,0,"Loser takes the Sacko"," sk")]]:null;
-  $("#bracketLive").innerHTML=tree(cols,H)
-    +(!real&&B_.bubble.length?`<p class="brl-bub">First ones out: ${B_.bubble.map(s=>`${nm(s.o)} (${s.rec}, ${pct(s)})`).join(", ")}. Percentages are playoff odds; byes go to the two division winners${sd[1]?.div&&sd[2]?.div?` (${esc(sd[1].div)} and ${esc(sd[2].div)})`:""}.</p>`:"")
-    +(scols?`<div class="brl-sk-h"><img class="sk-ic" src="img/sacko.png" alt=""><h3>Sacko bracket</h3><span class="dsub">${sreal?"Bottom four · loser advances":"Bottom four · loser advances · if the season ended today"}</span></div>${tree(scols,[`Semifinals · Wk ${w2}`,`Sacko game · Wk ${w3}`])}`:"")
+  // how the seeds were settled: byes for the division winners, and any tie on record that points broke
+  let how="";
+  if(post){const ties=[];for(let k=1;k<n;k++){const a=sd[k],b=sd[k+1];if(a&&b&&a.rec===b.rec&&(k===2||k===6))ties.push(`${nm(a.o)} over ${nm(b.o)} at ${esc(a.rec)} on points, ${fmt(a.pf)} to ${fmt(b.pf)}`)}
+    const dw=[sd[1],sd[2]].filter(Boolean),r5=Object.values(sd).find(s=>s.seed>2&&s.rec===sd[2]?.rec&&s.div===sd[2]?.div);
+    how=`<p class="brl-bub">Byes go to the division winners: ${dw.map(s=>`${nm(s.o)} won the ${esc(s.div||"division")} at ${esc(s.rec)}${s===sd[2]&&r5?`, over ${nm(r5.o)} on points (${fmt(s.pf)} to ${fmt(r5.pf)})`:""}`).join(" and ")}. The next four by record get in${ties.length?`; ${ties.join("; ")}`:""}. No reseeding: the 1 seed gets the 4 v 5 winner. First ones out: ${(B_.bubble||[]).map(s=>`${nm(s.o)} (${esc(s.rec)})`).join(", ")}.</p>`}
+  // this round's storylines under the bracket (the scoreboard shows them too, once ESPN posts the week's games)
+  const sl=post&&typeof STORYLINES!=="undefined"&&STORYLINES.week===d.week?STORYLINES.games.filter(g=>sd[1]&&[1,2,3,4,5,6].some(k=>sd[k]?.o===g.a)):[];
+  const slH=sl.length?`<div class="brl-sl">${sl.map(g=>{const A=bySeed(g.a),B=bySeed(g.b);return `<div class="brl-slg">${tav(g.a,d.year)}${tav(g.b,d.year)}<p><b>${A.seed} ${nm(g.a)} vs ${B.seed} ${nm(g.b)}</b> ${esc(g.q)}</p></div>`}).join("")}</div>`:"";
+  $("#bracketLive").innerHTML=tree(cols,H)+slH+how
+    +(!post&&!real&&B_.bubble.length?`<p class="brl-bub">First ones out: ${B_.bubble.map(s=>`${nm(s.o)} (${s.rec}, ${pct(s)})`).join(", ")}. Percentages are playoff odds; byes go to the two division winners${sd[1]?.div&&sd[2]?.div?` (${esc(sd[1].div)} and ${esc(sd[2].div)})`:""}.</p>`:"")
+    +(scols?`<div class="brl-sk-h"><img class="sk-ic" src="img/sacko.png" alt=""><h3>Sacko bracket</h3><span class="dsub">${sreal||post?"Bottom four · loser advances":"Bottom four · loser advances · if the season ended today"}</span></div>${tree(scols,[`Semifinals · Wk ${w2}`,`Sacko game · Wk ${w3}`])}`:"")
     +'<p class="brl-bub brl-swipe">Swipe sideways to see every round.</p>'}
 let ssAll=false;
 function renderSeason(){const L_=DASH.stories,n=ssAll?L_.length:Math.min(6,L_.length);
