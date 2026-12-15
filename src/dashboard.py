@@ -148,6 +148,32 @@ if CUR<=17:
         live.append([dict(o=s['o'],team=TEAM[s['o']],p=s['p'],proj=s['proj'],wp=s['wp'],r=[x for x in s['r'] if x[2]!='IR']) for s in g])
 started=any(s['p'] for g in live for s in g)
 
+# ---- lineups behind the bracket pop-ups (Kyle 2026-12-14: tap a bracket matchup to see it) ----
+# Per playoff week, every team's lineup: finished weeks from ESPN's box scores, this week from the live scoreboard, or,
+# before ESPN posts a playoff week's games (its Tuesday rollover), from each roster with ESPN's projections for the week.
+blu={}
+if CUR>REG:
+    for w in range(REG+1,min(CUR,REG+3)+1):
+        wk={}
+        if w<CUR:
+            for g in parse_box(get(f'?view=mBoxscore&view=mMatchupScore&scoringPeriodId={w}',f'box_{Y}_{w}.json',fresh=(w==CUR-1)),w):
+                for x in g: wk[x['o']]=dict(p=x['p'],proj=x['proj'],r=[r for r in x['r'] if r[2]!='IR'])
+        elif live:
+            for g in live:
+                for x in g: wk[x['o']]=dict(p=x['p'],proj=x['proj'],r=x['r'])
+        else:
+            RS=get(f'?view=mRoster&scoringPeriodId={w}',f'dash_roster_{w}.json',fresh=True)
+            for t in RS['teams']:
+                ro=[]
+                for e in t.get('roster',{}).get('entries',[]):
+                    pl=e['playerPoolEntry']['player'];sl=SLOT.get(e['lineupSlotId'],'FLX')
+                    if sl=='IR': continue
+                    prj=[x for x in pl.get('stats',[]) if x.get('scoringPeriodId')==w and x.get('statSourceId')==1]
+                    ro.append([pl['fullName'],POS.get(pl.get('defaultPositionId'),''),sl,0,round(prj[0]['appliedTotal'],1) if prj else 0])
+                ro.sort(key=lambda r:ORDER.index(r[2]) if r[2] in ORDER else 9)
+                wk[OW[t['id']]]=dict(p=0,proj=round(sum(r[4] for r in ro if r[2] not in('BE','IR')),1),r=ro)
+        if wk: blu[str(w)]=wk
+
 # ---- weekly awards for the last completed week ----
 FLEXOK={'RB','WR','TE'}
 def optimal(ro):
@@ -335,6 +361,7 @@ out=dict(updated=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d
     standings=[dict(o=o,team=TEAM[o],rec=rec(o),pf=round(R[o]['pf'],1),pa=round(R[o]['pa'],1),streak=(R[o]['res'][-1]+str(len(R[o]['res'])-len(R[o]['res'].rstrip(R[o]['res'][-1])))) if R[o]['res'] else '',odds=od.get(o),seed=next(v['seed'] for v in T.values() if v['o']==o)) for o in sorted(OWN,key=lambda o:next(v['seed'] for v in T.values() if v['o']==o))],
     bracket=bracket)
 if paths: out['paths']=paths
+if blu: out['lineups']=blu
 try:   # keep the old timestamp when nothing changed, so the game-day refresh job only commits real updates
     old=json.load(open(D('data','dashboard.json')))
     if {k:v for k,v in old.items() if k!='updated'}=={k:v for k,v in out.items() if k!='updated'}: out['updated']=old['updated']
