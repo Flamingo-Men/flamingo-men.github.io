@@ -3149,15 +3149,17 @@ function apSacko(st){const {q,R,P,C,E,L,T,TL,G,CAR}=CS.kit,fy=316,xs=[124,222,31
       +`<g transform="translate(89 90)"><g class="an a-coin" style="animation-delay:-${q(i*1.3)}s">${C(0,0,2.8,"#f2c230",'stroke="#a67c00" stroke-width=".7"')}</g></g>`;
     const sign=G(R(-21,-12,42,23,"#c9a36a",'stroke="#7a5a2e" stroke-width="1"')+R(-21,-12,42,3,"rgba(0,0,0,.08)")+TL(0,-2.4,AP_SIGNS[i%4],6.6,"#2a1c0c",1.12,AP_FONT),`transform="translate(17 133) rotate(${i%2?6:-7})"`);
     return podFig(o,{fit:"rags",pose:"beg",sit:1,hat:"cap",hc:"#5d5448",d:i*.7+.2})+cup+sign};
-  const paci=(o,H)=>{const {C}=CS.kit;return C(0,H*.36,3,"none",'stroke="#ff5c93" stroke-width="1.3"')+C(0,H*.29,4.4,"#ff8fb1",'stroke="#d94a7b" stroke-width=".8"')+C(0,H*.29,1.9,"#fff3f7")};
-  const baby=(o,i)=>{const k=i%4,oc=AP_BABY[k];let toy,pose="play";
+  // binkies (Kyle 2026-12-15): two babies have one in the mouth, the other two hold theirs and say goo goo gah gah
+  const paci=(o,H)=>C(0,H*.415,2.7,"none",'stroke="#ff5c93" stroke-width="1.2"')+E(0,H*.345,5,3.3,"#ff8fb1",'stroke="#d94a7b" stroke-width=".8"')+E(0,H*.345,2,1.5,"#fff3f7");
+  const binky=(x,y)=>G(E(0,-6.5,2.2,3,"#ffe6c4",'stroke="#d9a86a" stroke-width=".6"')+E(0,-3,5.2,2.4,"#ff8fb1",'stroke="#d94a7b" stroke-width=".8"')+C(0,1.6,3,"none",'stroke="#ff5c93" stroke-width="1.3"'),`transform="translate(${x} ${y}) rotate(18)"`);
+  const baby=(o,i)=>{const k=i%4,oc=AP_BABY[k],held=k%2===1;let toy,pose=held?"binky":"play";
     if(k===0)toy=`<g class="an a-toycar">${CAR(52,143,.24,"#e0312b")}</g>`;
     else if(k===1){const bk=(x,y,c,ch)=>R(x-6,y-6,12,12,c,'rx="1.5" stroke="rgba(0,0,0,.35)" stroke-width=".8"')+T(x,y+3.4,ch,9,"#fff",AP_FONT);
       toy=bk(84,141,"#e0312b","F")+bk(97,141,"#1f8fe0","M")+acPiv(90,135,"a-topple",bk(90.5,129,"#2a8a4b","L"),i)}
     else if(k===2){pose="rattle";toy=acPiv(87,66,"a-shake",L(87,66,91,52,"#fbf8f0",2.4)+C(92,47,6,"#4bd5ee",'stroke="#1c7f95" stroke-width="1"')+C(92,47,2,"#fff")+C(87,66,2.6,"#ff8fb1"))}
     else toy=acPiv(52,146,"a-rant",E(52,139,9,6.5,"#ffd23f",'stroke="#b8860b" stroke-width=".8"')+C(59,131,5,"#ffd23f",'stroke="#b8860b" stroke-width=".8"')+P("M63 131l5 1.4-5 1.8z","#f5821f")+C(60.4,129.8,.9,"#191414"),i*.3);
-    const cry=i===n-1?acSay(52,24,"WAAH!",11,"a-cry",i):"";
-    return podFig(o,{fit:"onesie",oc,pose,sit:1,d:i*.6+.3,headx:paci})+toy+cry};
+    const goo=held?acPiv(86,77,"a-rattle",binky(86,74),i*.3)+acSay(52,24,"GOO GOO",10,"a-say3",i*.75)+acSay(52,24,"GAH GAH",10,"a-say3",i*.75+3):"";
+    return podFig(o,{fit:"onesie",oc,pose,sit:1,d:i*.6+.3,headx:held?null:paci})+toy+goo};
   return st.sacko.map((o,i)=>apWho(o,st.sk==="baby"?"In the Sacko bracket, so it's back to the playpen.":"In the Sacko bracket, asking for spare change on the bottom step.",apAt(xs[i],fy,(st.sk==="baby"?baby:beg)(o,i)))).join("")}
 // ROUND 2: the four teams left box in a ring on the top step
 function apBox(st){const {R,P,L,T,BURST,HAT}=CS.kit,ry=226,k=1.14,per=1.7,rope=["#c8102e","#f4f1ea","#1f5bc4"];
@@ -3593,7 +3595,7 @@ const POD_POSE={down:s=>[[s*22,99],[s*23,115]],hips:s=>[[s*31,97],[s*15,110]],up
   // playoff scenes (Kyle 2026-12-15)
   dine:s=>s>0?[[26,98],[16,104]]:[[-28,99],[-27,90]],dineJ:s=>s<0?[[-26,98],[-16,104]]:[[28,99],[27,90]],forkup:s=>[[s*28,93],[s*13,78]],sipup:s=>[[s*30,91],[s*17,76]],
   rush:s=>[[s*29,93],[s*31,78]],guard:s=>[[s*27,95],[s*17,68]],jab:s=>[[s*33,77],[s*50,70]],
-  beg:s=>s>0?[[30,94],[37,100]]:[[-24,102],[-18,114]],play:s=>[[s*25,104],[s*20,122]],rattle:s=>s>0?[[30,84],[35,66]]:[[-25,104],[-20,122]],
+  beg:s=>s>0?[[30,94],[37,100]]:[[-24,102],[-18,114]],play:s=>[[s*25,104],[s*20,122]],rattle:s=>s>0?[[30,84],[35,66]]:[[-25,104],[-20,122]],binky:s=>s>0?[[31,91],[34,77]]:[[-25,104],[-20,122]],
   shoveR:s=>s>0?[[29,85],[46,83]]:[[-4,89],[31,88]],shoveL:s=>s<0?[[-29,85],[-46,83]]:[[4,89],[-31,88]]};
 const podShade=(h,k)=>{const n=parseInt(h.slice(1),16);return "#"+[16,8,0].map(b=>{const v=n>>b&255;return Math.round(k<0?v*(1+k):v+(255-v)*k).toString(16).padStart(2,"0")}).join("")};
 const podLum=h=>{const n=parseInt(h.slice(1),16);return (.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255))/255};
