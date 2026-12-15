@@ -2653,7 +2653,8 @@ function renderBracketLive(){const d=DASH,B_=d.bracket,sd={};(d.standings||[]).f
   const[w1,w2,w3]=B_.weeks,H=[`Round 1 · Wk ${w1}`,`Semifinals · Wk ${w2}`,`Final · Wk ${w3}`];
   // the title game: the champion once ESPN has a winner, otherwise who's left
   const fin=(act[w3]||[])[0],champ=fin&&fin.win?fin[fin.win].o:null;
-  const trophy=post?`<div class="brl-champ">${champ?`<span class="eyebrow">${d.year} champion</span>${tav(champ,d.year)}<b>${nm(champ)}</b>`:`<span class="eyebrow">Champion</span><b>To be crowned Week ${w3}</b>`}</div>`:"";
+  // Kyle 2026-12-14: no "to be crowned" placeholder; the box shows up only once there's a champion
+  const trophy=post&&champ?`<div class="brl-champ">${champ?`<span class="eyebrow">${d.year} champion</span>${tav(champ,d.year)}<b>${nm(champ)}</b>`:`<span class="eyebrow">Champion</span><b>To be crowned Week ${w3}</b>`}</div>`:"";
   let cols;
   if(real){cols=realCols(act);if(cols.length<2)cols.push([m(sd[1],null,"Bye","Winner of 4 v 5"),m(sd[2],null,"Bye","Winner of 3 v 6")]);if(cols.length<3)cols.push([m(null,null,"","Semi winners")])}
   else if(post)cols=[[m(sd[4],sd[5],lv(sd[4]?.o),lv(sd[5]?.o),0,0,"","",w1),m(sd[3],sd[6],lv(sd[3]?.o),lv(sd[6]?.o),0,0,"","",w1)],
