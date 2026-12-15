@@ -1259,6 +1259,33 @@ dialog.wrpdlg::backdrop{background:rgba(10,14,28,.6)}
 .acro .a-kernel{animation:aKernel 2.2s ease-in-out infinite}
 .acro .a-float{animation:aFloat 4s ease-in-out infinite}
 .acro .a-look{animation:aLook 6s step-end infinite}
+/* playoff scenes (Kyle 2026-12-15) */
+.acro{aspect-ratio:538/336}
+.acro .a-altA{animation:aAltA 3s step-end infinite}.acro .a-altB{animation:aAltB 3s step-end infinite}@keyframes aAltA{0%{opacity:1}50%{opacity:0}}@keyframes aAltB{0%{opacity:0}50%{opacity:1}}
+.acro .a-jabA{animation:aJabA 1.7s step-end infinite}.acro .a-jabB{animation:aJabB 1.7s step-end infinite}@keyframes aJabA{0%{opacity:1}60%{opacity:0}82%{opacity:1}}@keyframes aJabB{0%{opacity:0}60%{opacity:1}82%{opacity:0}}
+.acro .a-lungeL{animation:aLungeL 1.7s ease-in-out infinite}.acro .a-lungeR{animation:aLungeR 1.7s ease-in-out infinite}
+@keyframes aLungeL{0%,56%,88%,100%{transform:none}63%,80%{transform:translateX(6px)}}@keyframes aLungeR{0%,56%,88%,100%{transform:none}63%,80%{transform:translateX(-6px)}}
+.acro .a-hitL{animation:aHitL 1.7s ease-out infinite}.acro .a-hitR{animation:aHitR 1.7s ease-out infinite}
+@keyframes aHitL{0%,61%,90%,100%{transform:none}68%{transform:translateX(-4px) rotate(-6deg)}}@keyframes aHitR{0%,61%,90%,100%{transform:none}68%{transform:translateX(4px) rotate(6deg)}}
+.acro .a-pow{animation:aPow 1.7s ease-out infinite}@keyframes aPow{0%,61%{opacity:0;transform:scale(.3)}66%{opacity:1;transform:scale(1.15)}78%{opacity:1;transform:scale(1)}86%,100%{opacity:0;transform:scale(1.2)}}
+.acro .a-ramL{animation:aRamL 2.6s cubic-bezier(.5,0,.6,1) infinite}.acro .a-ramR{animation:aRamR 2.6s cubic-bezier(.5,0,.6,1) infinite}
+@keyframes aRamL{0%,10%{transform:translateX(-10px)}38%{transform:translateX(14px)}41%{transform:translateX(15px) rotate(-2deg)}52%{transform:translateX(-14px) rotate(-15deg)}66%{transform:translateX(-12px) rotate(-3deg)}80%,100%{transform:translateX(-10px)}}
+@keyframes aRamR{0%,10%{transform:translateX(10px)}38%{transform:translateX(-14px)}41%{transform:translateX(-15px) rotate(2deg)}52%{transform:translateX(14px) rotate(15deg)}66%{transform:translateX(12px) rotate(3deg)}80%,100%{transform:translateX(10px)}}
+.acro .a-bonk{animation:aBonk 2.6s ease-out infinite}@keyframes aBonk{0%,37%{opacity:0;transform:scale(.3)}41%{opacity:1;transform:scale(1.2)}52%{opacity:1;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.3)}}
+.acro .a-dizzy{animation:aDizzy 2.6s linear infinite}@keyframes aDizzy{0%,41%{opacity:0;transform:rotate(0)}45%{opacity:1}72%{opacity:1}80%,100%{opacity:0;transform:rotate(300deg)}}
+.acro .a-dream{animation:aDream 9s ease-in-out infinite}@keyframes aDream{0%,52%{opacity:0;transform:scale(.3)}58%{opacity:1;transform:scale(1.06)}61%,90%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(.5)}}
+.acro .a-coin{animation:aCoin 5s ease-in infinite}@keyframes aCoin{0%{transform:translateY(-52px);opacity:0}6%{opacity:1}26%{transform:none;opacity:1}30%,100%{transform:none;opacity:0}}
+.acro .a-rattle{animation:aRattle .5s ease-in-out infinite alternate}@keyframes aRattle{from{transform:rotate(-7deg)}to{transform:rotate(8deg) translateY(-1.5px)}}
+.acro .a-toycar{animation:aToycar 2.4s ease-in-out infinite alternate}@keyframes aToycar{from{transform:translateX(-13px)}to{transform:translateX(13px)}}
+.acro .a-topple{animation:aTopple 3.6s ease-in-out infinite}@keyframes aTopple{0%,55%,100%{transform:none}65%{transform:rotate(-9deg)}75%{transform:rotate(12deg)}85%{transform:rotate(-5deg)}}
+.acro .a-cry{animation:aOrder 6s infinite}
+.acro .a-twirl{animation:aRattle .7s ease-in-out infinite alternate}
+.acro .a-spin{animation:aSpin .5s linear infinite}@keyframes aSpin{to{transform:rotate(360deg)}}
+.acro .a-idle{animation:aIdle .16s linear infinite alternate}@keyframes aIdle{to{transform:translateY(1px)}}
+.acro .a-rev{animation:aRev 3.4s ease-in-out infinite}@keyframes aRev{0%,60%,100%{transform:none}70%{transform:translateX(var(--rx,5px))}80%{transform:translateX(calc(var(--rx,5px) * -.4))}}
+.acro .a-poof{animation:aPoof 5s ease-out infinite}@keyframes aPoof{0%{opacity:1;transform:scale(.5)}7%{opacity:.95;transform:scale(1.25)}13%,100%{opacity:0;transform:scale(1.6)}}
+.acro .a-push{animation:aPush .38s ease-in-out infinite alternate}@keyframes aPush{to{transform:translateX(var(--px,4px))}}
+.acro .a-wob{animation:aWob .38s ease-in-out infinite alternate}@keyframes aWob{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @keyframes aTw{50%{opacity:.15}}
 @keyframes aHop{0%,52%,100%{transform:none}62%{transform:translateY(-16px)}72%{transform:scale(1.06,.92)}80%{transform:none}}
 @keyframes aChick{0%{transform:none}45%{transform:translateX(14px)}50%{transform:translateX(14px) scaleX(-1)}95%{transform:scaleX(-1)}100%{transform:none}}
@@ -1279,7 +1306,7 @@ dialog.wrpdlg::backdrop{background:rgba(10,14,28,.6)}
 @media (max-width:860px){.hero-txt{grid-template-columns:minmax(0,1fr)}.hero-txt p{margin-top:12px}}
 /* phones: just the title over the scene, no intro line or counts */
 @media (max-width:640px){.acro-box{max-width:none;width:auto;margin-inline:-16px;border-radius:0;box-shadow:none}.hero-txt>div:last-child{display:none}.hero .wrap{padding-block:18px 0;gap:12px}}
-@media (prefers-reduced-motion:reduce){.acro *{animation:none!important}.acro .a-order,.acro .a-ping,.acro .a-say3{display:none}}
+@media (prefers-reduced-motion:reduce){.acro *{animation:none!important}.acro .a-order,.acro .a-ping,.acro .a-say3,.acro .a-altB,.acro .a-jabB,.acro .a-bonk,.acro .a-pow,.acro .a-dizzy,.acro .a-dream,.acro .a-coin,.acro .a-poof,.acro .a-cry{display:none}}
 .dash-status{font-family:var(--f-data);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dash-status .livedot{width:8px;height:8px;border-radius:50%;background:var(--bad);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.25}}
@@ -2436,8 +2463,8 @@ let DASH=null,dashTimer=null;const muOpen=new Set();
 const DCOL={kyle:"#2a78d6",charles:"#eb6834",fluff:"#1baf7a",squirm:"#eda100",dilapi:"#e87ba4",quincy:"#008300",lucas:"#6250d6",rod:"#e34948",jerry:"#8a5a2b",dylan:"#0f8a9e",jordan:"#5f6b7a",ghost:"#a3a300"};
 const dcol=o=>DCOL[o]||"#888";
 const nm=o=>esc(short(o));
-function loadDash(){fetch("data/dashboard.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DASH=d;renderDash()})
-  .catch(()=>{$("#dashStatus").textContent="The weekly dashboard could not be loaded."})}
+function loadDash(){fetch("data/dashboard.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DASH=d;renderDash();acroRender()})
+  .catch(()=>{$("#dashStatus").textContent="The weekly dashboard could not be loaded.";acroGo=true;acroRender()})}
 function dashPrefs(){let p={};try{p=JSON.parse(localStorage.getItem("fm-dash")||"{}")}catch(e){}
   const phone=matchMedia("(max-width:640px)").matches,PHONE_SHUT=["odds","bracket","season","trades"];
   document.querySelectorAll(".dblock[data-k]").forEach(d=>{if(p[d.dataset.k]!=null)d.open=p[d.dataset.k];else if(phone&&PHONE_SHUT.includes(d.dataset.k))d.open=false;
@@ -3018,7 +3045,189 @@ function acroScene(){const {W,H,rows,at}=ACRO;
     const who=Object.keys(at).sort((a,b)=>rows[at[a][1]]-rows[at[b][1]]||at[a][0]-at[b][0]);
     s+=who.map(o=>{const [x,r]=at[o];return `<g class="ac" data-o="${o}"><title>${esc(short(o)+": "+ACRO_LORE[o])}</title><g transform="translate(${x-52} ${rows[r]-147})">${ACRO_ACT[o]()}</g></g>`}).join("");
     return s},`0 0 ${W} ${H}`).replace("<svg ",`<svg class="acro-svg" role="img" aria-label="The Flamingo Men on the Parthenon steps: every league member acting out a bit of league lore" `).replace(' aria-hidden="true"',"")}
-function acroRender(){const box=$("#acro");if(box&&!box.firstChild)box.innerHTML=acroScene()}
+/* ---------- ACROPOLIS, PLAYOFF EDITION (Kyle 2026-12-15) ----------
+   The scene above is the default for most of the year. While the playoffs are on, the steps show only the teams still in the
+   playoff bracket and the Sacko bracket (bottom four), from dashboard.json's bracket:
+   Round 1: the two bye teams eat spaghetti and drink wine on the top step, dreaming now and then of their best player, while the
+     two matchups run into each other head first on the middle step (football gear, no helmets). The Sacko four sit on the bottom
+     step as beggars or as babies with toys; it flips every visit.
+   Round 2: the four teams left box, semifinal against semifinal. The Sacko four stay as they are.
+   Round 3: the two finalists pull up in sports cars across the top steps, and the two Sacko finalists fight over a golden toilet.
+   The round is the week after the last finished one. ?acro=r1, r2, r3 or default on the address shows a scene on demand (rounds
+   not played yet are filled in with the higher seeds), and ?sk=beg or ?sk=baby picks the Sacko look. A few Christmas trees stand
+   at the sides in December (Kyle 2026-12-15: some, not too many). */
+const AP_FONT='font-weight="900" font-family="Bebas Neue,Impact,sans-serif"';
+const AP_SIGNS=[["SPARE","CHANGE?"],["WILL TRADE","FOR FOOD"],["ANYTHING","HELPS"],["NEED A","WR1"]];
+const AP_BABY=["#9fd3f0","#f7b6cf","#ffe08a","#b5e8c3"];
+let acroSkLook=null;
+// beggars or babies: flips on every visit (kept in localStorage), so the Sacko row changes each time the site is opened
+function acroSk(){if(acroSkLook)return acroSkLook;const q=new URLSearchParams(location.search).get("sk");
+  if(q==="beg"||q==="baby")return acroSkLook=q;
+  let v=Math.random()<.5?"beg":"baby";try{const o=localStorage.getItem("fm-acro-sk");if(o)v=o==="beg"?"baby":"beg";localStorage.setItem("fm-acro-sk",v)}catch(e){}
+  return acroSkLook=v}
+// who is on the steps this round, from the live bracket; null means the default scene
+function acroPO(){const d=DASH,B=d&&d.bracket;if(!B||!B.weeks||!B.seeds)return null;
+  const qs=new URLSearchParams(location.search).get("acro")||"",fm=qs.match(/^r([123])$/),force=fm?+fm[1]:0;
+  if(qs==="default")return null;
+  const sd={},seed={};(d.standings||[]).forEach(s=>{if(s.seed)sd[s.seed]=s.o});B.seeds.forEach(s=>sd[s.seed]=s.o);
+  Object.keys(sd).forEach(k=>seed[sd[k]]=+k);
+  const n=Object.keys(sd).length;if(n<10||[1,2,3,4,5,6,n-3,n-2,n-1,n].some(k=>!sd[k]||!OWNERS[sd[k]]))return null;
+  let r=force||(d.last>=d.reg&&d.last<d.reg+3?d.last-d.reg+1:0);if(!r)return null;
+  const [w1,w2]=B.weeks,act=B.actual||{},sk=B.sacko||{};
+  const gm=(A,w,o)=>(A[w]||[]).find(g=>g.b&&(g.a.o===o||g.b.o===o)),W=g=>g&&g.win?g[g.win].o:null,Lo=g=>g&&g.b&&g.win?g[g.win==="a"?"b":"a"].o:null;
+  const sacko=[n-3,n-2,n-1,n].map(k=>sd[k]);
+  const s1=W(gm(act,w1,sd[4]))||(force?sd[4]:null),s2=W(gm(act,w1,sd[3]))||(force?sd[3]:null);
+  if(r>1&&!(s1&&s2))r=1;
+  const f1=W(gm(act,w2,sd[1]))||(force?sd[1]:null),f2=W(gm(act,w2,sd[2]))||(force?sd[2]:null);
+  if(r>2&&!(f1&&f2))r=2;
+  let skf=null;
+  if(r===3){const L=[...new Set((sk[w2]||[]).map(Lo).filter(o=>sacko.includes(o)))];skf=L.length===2?L:force?[sd[n],sd[n-1]]:null}
+  return {r,seed,byes:[sd[1],sd[2]],r1:[[sd[4],sd[5]],[sd[3],sd[6]]],semis:[[sd[1],s1],[sd[2],s2]],fin:[f1,f2],sacko,skf,sk:acroSk(),
+    key:["po",r,sd[1],sd[2],s1,s2,f1,f2,sacko.join(),skf&&skf.join()].join("|")}}
+const apAt=(x,y,inner,k=1)=>`<g transform="translate(${x-52*k} ${y-147*k})${k!==1?` scale(${k})`:""}">${inner}</g>`;
+const apWho=(o,tip,inner)=>`<g class="ac" data-o="${o}"><title>${esc(short(o)+": "+tip)}</title>${inner}</g>`;
+const apDur=(per,d)=>` style="animation-duration:${per}s;animation-delay:-${d||0}s"`;
+// a Christmas tree standing on (x, b), h tall: three tiers, a few lights that twinkle and a star
+function apTree(x,b,h,seed){const {q,R,P,C,STAR,rng}=CS.kit,r=rng(seed),w=h*.27;let s=R(x-h*.035,b-h*.1,h*.07,h*.1,"#5b3a1e");
+  [0,1,2].forEach(i=>{const y=b-h*(.08+.26*i),k=w*(1-.24*i);s+=P(`M${q(x-k)} ${q(y)}L${q(x)} ${q(y-h*.42)}L${q(x+k)} ${q(y)}Z`,["#1b5e34","#217541","#2a8a4b"][i],'stroke="rgba(0,0,0,.25)" stroke-width=".7"')
+    +P(`M${q(x-k*.5)} ${q(y-h*.2)}L${q(x)} ${q(y-h*.42)}L${q(x+k*.3)} ${q(y-h*.27)}Q${q(x)} ${q(y-h*.2)} ${q(x-k*.5)} ${q(y-h*.2)}Z`,"rgba(255,255,255,.55)")});
+  const cols=["#ffd23f","#e0312b","#4bd5ee","#ff8fb1","#fff"];
+  for(let i=0;i<9;i++){const t=.08+r()*.62,k=w*(1-t*.95)*.8,lx=x+(r()*2-1)*k,ly=b-h*(.1+t*.8);s+=C(lx,ly,h*.022,cols[i%5],`class="tw" style="animation-delay:-${q(r()*3)}s"`)}
+  return s+`<g class="tw">${STAR(x,b-h*.98,h*.07,"#ffd23f",'stroke="#a67c00" stroke-width=".6"')}</g>`}
+const apXmas=()=>{const t=new Date(),m=t.getMonth();return m===11||(m===0&&t.getDate()<=6)};
+// a thought bubble centred on (x, y) with dots trailing to the dreamer at side s; the best player's face goes in later (apDreams)
+function apDream(o,x,y,s,d){const {C,E,BALL}=CS.kit,ol='stroke="rgba(0,0,0,.3)" stroke-width="1.6"',bl=[[0,0,24,19],[-15,-8,12,10],[13,-10,14,11],[-17,9,11,9],[16,9,12,9]];
+  const cloud=bl.map(([a,b,rx,ry])=>E(a,b,rx,ry,"#fff",ol)).join("")+bl.map(([a,b,rx,ry])=>E(a,b,rx,ry,"#fff")).join("");
+  const dots=C(s*27,22,4.4,"#fff",ol)+C(s*35,31,2.8,"#fff",ol);
+  return `<g transform="translate(${x} ${y})"><g class="an a-dream" style="animation-delay:-${d}s">${dots+cloud}<g class="ap-dream" data-o="${o}">${BALL(0,0,1.1,-20)}</g></g></g>`}
+// the best player on an owner's roster by this season's points (players.json), for the thought bubble
+function apBest(o){if(!PLAYERS||!DASH)return null;const y=String(DASH.year),L=DASH.lineups||{},wk=Object.keys(L).map(Number).sort((a,b)=>b-a).find(w=>L[w][o]);
+  const ros=wk?new Set(L[wk][o].r.map(r=>pnorm(r[0]))):null;let best=null,bp=-1;
+  for(const id in PLAYERS.p){const p=PLAYERS.p[id],s=p.y&&p.y[y];if(!s||s.pts==null||!s.own)continue;
+    if(ros){if(!ros.has(pnorm(p.n)))continue}else{const k=Math.max(...Object.keys(s.own).map(Number));if((s.own[k]||[])[0]!==o)continue}
+    if(s.pts>bp){bp=s.pts;best=p.n}}
+  return best}
+function apDreams(){const gs=[...document.querySelectorAll("#acro .ap-dream")];if(!gs.length)return;
+  loadPlayers().then(()=>{const {T}=CS.kit;gs.forEach(g=>{const n=apBest(g.dataset.o);if(!n||!g.isConnected)return;
+    const last=n.replace(/ (jr|sr|ii|iii|iv|v)\.?$/i,"").split(" ").slice(-1)[0].toUpperCase();
+    g.innerHTML=svgHead(n,0,-3,27,"#e8c574")+T(0,17.5,last,6.4,"#191414",AP_FONT+' letter-spacing=".3"');
+    const t=g.closest(".ac")?.querySelector("title");if(t&&!t.textContent.includes(n))t.textContent+=` Dreaming of ${n}.`})})}
+// ROUND 1, top step: the two bye teams at dinner
+function apFeast(st){const {q,R,P,C,E,L,G}=CS.kit,[a,b]=st.byes,by=224,xa=226,xb=312,xc=269,ty=197;
+  const glass=(x,y,rot=0)=>G(P("M-5.5 -14h11q0 10-5.5 10t-5.5-10z","rgba(235,245,255,.6)",'stroke="#eef4f9" stroke-width=".8"')+P("M-4.6 -10h9.2q-.6 5-4.6 5t-4.6-5z","#8e1b3a")+L(0,-4,0,3,"#eef4f9",1.1)+L(-3.6,3,3.6,3,"#eef4f9",1.3),`transform="translate(${q(x)} ${q(y)}) rotate(${rot})"`);
+  const fork=(x1,y1,x2,y2)=>L(x1,y1,x2,y2,"#c9ced6",1.6)+L(x2-1.6,y2,x2+1.6,y2,"#c9ced6",1.2);
+  const noodle=(x,y)=>P(`M${x} ${y}q-3 3 0 6t0 6M${x+2} ${y}q3 3 0 5t1 5M${x-2} ${y}q-3 2-1 5`,"none",'stroke="#f2cf63" stroke-width="1.3" stroke-linecap="round"');
+  const nap=P("M44 74L52 96L60 74Z","#fff",'stroke="#d9d4c8" stroke-width=".6"');
+  // Fluff's side: the fork hand goes plate to mouth, the other holds the wine
+  const A=podFig(a,{fit:"suit",pose:"dine",sit:1,armTop:1,armAlt:{side:1,pose:"forkup",per:3.2},d:.4})+nap
+    +`<g class="an a-altA"${apDur(3.2)}>${acPiv(68,103,"a-twirl",fork(68,102,66,117))}</g><g class="an a-altB"${apDur(3.2)}>${fork(65,77,57,69)+noodle(57,69)}</g>`+glass(25,87);
+  // Jordan's side, mirrored: he twirls with the left and sips with the right
+  const Bf=podFig(b,{fit:"suit",pose:"dineJ",sit:1,armTop:1,armAlt:{side:1,pose:"sipup",per:4.6,d:1.3},d:1.6})+nap
+    +acPiv(36,103,"a-twirl",fork(36,102,38,117))+`<g class="an a-altA"${apDur(4.6,1.3)}>${glass(79,87)}</g><g class="an a-altB"${apDur(4.6,1.3)}>${glass(70,74,-38)}</g>`;
+  const tip=o=>`The ${st.seed[o]} seed, on a bye. Spaghetti, wine and a front-row seat for Round 1.`;
+  let s=apWho(a,tip(a),apAt(xa,by,A)+apDream(a,xa-44,by-147+16,1,0))+apWho(b,tip(b),apAt(xb,by,Bf)+apDream(b,xb+44,by-147+16,-1,4.5));
+  // the table: checked cloth, two plates of spaghetti and meatballs, the bottle and a candle
+  let cloth=R(xc-96,ty,192,7,"#fbf8f0",'rx="2" stroke="rgba(0,0,0,.2)" stroke-width=".8"')+R(xc-92,ty+7,184,20,"#fbf8f0");
+  for(let i=0;i<23;i++)for(let j=0;j<3;j++)if((i+j)%2===0)cloth+=R(xc-92+i*8,ty+7+j*7,8,j===2?6:7,"#c8102e",'opacity=".85"');
+  const plate=x=>E(x,ty,17,4.4,"#fff",'stroke="#c9c0a8" stroke-width=".8"')+P(`M${x-11} ${ty-1}q2-9 11-9t11 9q-11 3-22 0z`,"#f2cf63",'stroke="#c99a2e" stroke-width=".7"')
+    +P(`M${x-7} ${ty-4}q4-4 8 0t7-1M${x-9} ${ty-2}q5-3 9 0t8 0`,"none",'stroke="#c99a2e" stroke-width=".8"')+P(`M${x-6} ${ty-8}q6-3 12 0q-6 3-12 0z`,"#b3121f")+C(x-2,ty-9.5,2.6,"#6b3a1e")+C(x+4,ty-8.6,2.2,"#6b3a1e");
+  const bottle=R(xc-4.5,ty-27,9,27,"#1f5a34",'rx="2.5" stroke="rgba(0,0,0,.35)" stroke-width=".7"')+R(xc-2,ty-37,4,11,"#1f5a34",'stroke="rgba(0,0,0,.35)" stroke-width=".7"')+R(xc-4.5,ty-18,9,9,"#f4efe4")+R(xc-2,ty-38,4,3,"#8e1b3a");
+  const candle=x=>R(x-1.6,ty-13,3.2,13,"#fff7e0",'stroke="#c9c0a8" stroke-width=".5"')+`<g class="tw">${E(x,ty-16.5,2.2,3.6,"#ffb703")}</g>`;
+  return s+cloth+plate(xa+15)+plate(xb-15)+bottle+candle(xc-20)+candle(xc+20)}
+// ROUND 1, middle step: each matchup runs at each other, cracks heads and bounces back
+function apRam(st){const {BURST,T,STAR}=CS.kit,my=270;
+  return st.r1.map(([a,b],i)=>{const cx=[124,414][i],d=i*1.2,hy=my-147+50;
+    const one=(o,opp,side)=>apWho(o,`The ${st.seed[o]} seed, banging heads with ${short(opp)} in Round 1.`,
+      apAt(cx+side*44,my,acPiv(52,147,side<0?"a-ramL":"a-ramR",`<g transform="rotate(${-side*5} 52 147)">${podFig(o,{fit:"football",num:st.seed[o],pose:"rush",d:i+side*.4+.5})}</g>`,d)));
+    const stars=[0,120,240].map(t=>`<g transform="rotate(${t})">${STAR(0,-13,3.4,"#ffd23f",'stroke="#a67c00" stroke-width=".5"')}</g>`).join("");
+    const bonk=`<g transform="translate(${cx} ${hy-4})"><g class="an a-bonk" style="animation-delay:-${d}s">${BURST(0,0,17)+T(0,3.2,i?"CLONK!":"BONK!",8.4,"#191414",AP_FONT)}</g></g>`
+      +[-1,1].map(sd=>`<g transform="translate(${cx+sd*40} ${hy-32})"><g class="an a-dizzy" style="animation-delay:-${d}s">${stars}</g></g>`).join("");
+    return one(a,b,-1)+one(b,a,1)+bonk}).join("")}
+// the Sacko bracket on the bottom step: beggars one visit, babies the next
+function apSacko(st){const {q,R,P,C,E,L,T,TL,G,CAR}=CS.kit,fy=316,xs=[124,222,316,414],n=st.sacko.length;   // between the matchups on the step behind
+  const beg=(o,i)=>{const cup=acPiv(89,100,"a-rattle",P("M83 92h12l-1.5 13h-9z","#aab2bb",'stroke="#59616b" stroke-width=".9"')+E(89,92,6,1.8,"#59616b"),i*.2)
+      +`<g transform="translate(89 90)"><g class="an a-coin" style="animation-delay:-${q(i*1.3)}s">${C(0,0,2.8,"#f2c230",'stroke="#a67c00" stroke-width=".7"')}</g></g>`;
+    const sign=G(R(-21,-12,42,23,"#c9a36a",'stroke="#7a5a2e" stroke-width="1"')+R(-21,-12,42,3,"rgba(0,0,0,.08)")+TL(0,-2.4,AP_SIGNS[i%4],6.6,"#2a1c0c",1.12,AP_FONT),`transform="translate(17 133) rotate(${i%2?6:-7})"`);
+    return podFig(o,{fit:"rags",pose:"beg",sit:1,hat:"cap",hc:"#5d5448",d:i*.7+.2})+cup+sign};
+  const paci=(o,H)=>{const {C}=CS.kit;return C(0,H*.36,3,"none",'stroke="#ff5c93" stroke-width="1.3"')+C(0,H*.29,4.4,"#ff8fb1",'stroke="#d94a7b" stroke-width=".8"')+C(0,H*.29,1.9,"#fff3f7")};
+  const baby=(o,i)=>{const k=i%4,oc=AP_BABY[k];let toy,pose="play";
+    if(k===0)toy=`<g class="an a-toycar">${CAR(52,143,.24,"#e0312b")}</g>`;
+    else if(k===1){const bk=(x,y,c,ch)=>R(x-6,y-6,12,12,c,'rx="1.5" stroke="rgba(0,0,0,.35)" stroke-width=".8"')+T(x,y+3.4,ch,9,"#fff",AP_FONT);
+      toy=bk(84,141,"#e0312b","F")+bk(97,141,"#1f8fe0","M")+acPiv(90,135,"a-topple",bk(90.5,129,"#2a8a4b","L"),i)}
+    else if(k===2){pose="rattle";toy=acPiv(87,66,"a-shake",L(87,66,91,52,"#fbf8f0",2.4)+C(92,47,6,"#4bd5ee",'stroke="#1c7f95" stroke-width="1"')+C(92,47,2,"#fff")+C(87,66,2.6,"#ff8fb1"))}
+    else toy=acPiv(52,146,"a-rant",E(52,139,9,6.5,"#ffd23f",'stroke="#b8860b" stroke-width=".8"')+C(59,131,5,"#ffd23f",'stroke="#b8860b" stroke-width=".8"')+P("M63 131l5 1.4-5 1.8z","#f5821f")+C(60.4,129.8,.9,"#191414"),i*.3);
+    const cry=i===n-1?acSay(52,24,"WAAH!",11,"a-cry",i):"";
+    return podFig(o,{fit:"onesie",oc,pose,sit:1,d:i*.6+.3,headx:paci})+toy+cry};
+  return st.sacko.map((o,i)=>apWho(o,st.sk==="baby"?"In the Sacko bracket, so it's back to the playpen.":"In the Sacko bracket, asking for spare change on the bottom step.",apAt(xs[i],fy,(st.sk==="baby"?baby:beg)(o,i)))).join("")}
+// ROUND 2: the four teams left box in a ring on the top step
+function apBox(st){const {R,P,L,T,BURST,HAT}=CS.kit,ry=226,k=1.14,per=1.7,rope=["#c8102e","#f4f1ea","#1f5bc4"];
+  const back=R(88,128,6,98,"#c9ced6",'rx="2"')+R(444,128,6,98,"#c9ced6",'rx="2"')+R(86,128,10,12,"#c8102e",'rx="2"')+R(442,128,10,12,"#1f5bc4",'rx="2"')
+    +rope.map((c,i)=>L(94,141+i*19,444,141+i*19,c,2.2)).join("")
+    +R(219,100,100,18,"#191414",'rx="3" stroke="#e8c574" stroke-width="1.2"')+T(269,113.4,"SEMIFINALS",11.5,"#e8c574",AP_FONT+' letter-spacing="1.5"');
+  const floor=P("M70 226H468L480 246H58Z","#e3e9ef",'stroke="#9aa4ae" stroke-width="1"')+R(58,246,422,9,"#1d3566")+T(269,253.4,"FLAMINGO MEN PLAYOFFS",6.4,"#e8c574",AP_FONT+' letter-spacing="2"');
+  const front=R(62,166,8,82,"#aeb6bf",'rx="2"')+R(468,166,8,82,"#aeb6bf",'rx="2"')+R(60,166,12,13,"#1f5bc4",'rx="2"')+R(466,166,12,13,"#c8102e",'rx="2"')
+    +rope.slice(0,2).map((c,i)=>L(70,205+i*15,468,205+i*15,c,2.2)).join("");
+  const bouts=st.semis.map(([a,b],j)=>{const cx=[170,368][j],d0=j*.45;
+    const one=(o,opp,side,d,dOpp)=>{const lead=-side,col=side<0?"#c8102e":"#1f5bc4",band=(oo,H)=>HAT(oo,"headband",0,0,H,col);
+      const fig=podFig(o,{pose:"guard",glove:col,armTop:1,armAlt:{side:lead,pose:"jab",cls:"a-jab",per,d},d:j+side*.3+.6,headx:band});
+      return apWho(o,`The ${st.seed[o]} seed, trading punches with ${short(opp)} in the semifinals.`,
+        apAt(cx+side*46,ry,acPiv(52,147,side<0?"a-hitL":"a-hitR",`<g class="an ${side<0?"a-lungeL":"a-lungeR"}" style="animation-delay:-${d}s">${fig}</g>`,dOpp),k))};
+    const pow=(side,d,txt)=>`<g transform="translate(${cx+side*30} ${ry-(147-56)*k})"><g class="an a-pow" style="animation-delay:-${d}s">${BURST(0,0,14)+T(0,3,txt,7.4,"#191414",AP_FONT)}</g></g>`;
+    return one(a,b,-1,d0,d0+per/2)+one(b,a,1,d0+per/2,d0)+pow(1,d0,"POW!")+pow(-1,d0+per/2,"BAM!")}).join("");
+  return back+floor+bouts+front}
+// ROUND 3, top steps: the two finalists in sports cars, nose to nose
+function apCars(st){const {q,R,P,C,E,L,T,G,LG,TROPHY,RG}=CS.kit,by=225;
+  const car=(o,x,dir,i)=>{const c=POD_COL[o]||"#c8102e",dk=podShade(c,-.35),lt=podShade(c,.35),ol=`stroke="${podShade(c,-.6)}" stroke-width="1.2" stroke-linejoin="round"`;
+    const wheel=wx=>C(wx,-13,14.5,"#15161a",'stroke="#000" stroke-width="1"')+C(wx,-13,8.6,"#c9ced6",'stroke="#7a828c" stroke-width="1"')
+      +acPiv(wx,-13,"a-spin",[0,60,120].map(t=>`<g transform="rotate(${t} ${wx} -13)">${L(wx-8,-13,wx+8,-13,"#59616b",1.8)}</g>`).join("")+C(wx,-13,2.6,"#2b2f36"),i*.2);
+    const body=P("M34 -37L20 -58L25 -59.5L46 -37Z","rgba(190,228,245,.75)",'stroke="#e9eef3" stroke-width="1"')
+      +P("M-104 -44h20l4 7h-22z",dk,ol)+R(-97,-39,4,7,dk)
+      +P("M-103 -14L-101 -30Q-99 -37 -86 -38L40 -38Q76 -37 97 -27Q105 -23 105 -14Q105 -8 98 -8L-98 -8Q-104 -8 -103 -14Z",c,ol)
+      +P("M-96 -33Q-93 -35.5 -84 -36L38 -36Q70 -35 90 -27",'none',`stroke="${lt}" stroke-width="2" stroke-linecap="round" opacity=".8"`)
+      +P("M-103 -17H104",'none','stroke="#fff" stroke-width="2.4" opacity=".9"')+P("M-103 -13H105",'none',`stroke="${dk}" stroke-width="1.4"`)
+      +P("M-30 -37V-10M22 -37Q26 -24 22 -10",'none',`stroke="${dk}" stroke-width="1"`)
+      +P("M97 -27Q104 -24 104.5 -19L96 -20Z","#fff7c2",'stroke="#c9a52e" stroke-width=".6"')+R(-104,-27,4,7,"#e0312b",'rx="1"')
+      +R(-108,-12,8,3.4,"#7a828c",'rx="1.5"')
+      +P("M-80 -8Q-80 -30 -62 -30Q-44 -30 -44 -8ZM46 -8Q46 -30 64 -30Q82 -30 82 -8Z","#191414")+wheel(-62)+wheel(64);
+    const beam=P("M104 -22L150 -30V-8Z",RG(["#fff7c2@.5","#fff7c2@0"]));
+    const smoke=[0,1,2].map(j=>`<g transform="translate(${-dir*110} -10)"><g class="an a-smoke" style="animation-delay:-${j*.9+i*.4}s">${C(0,0,4.5,"rgba(225,225,232,.8)")}</g></g>`).join("")
+      +[0,1].map(j=>`<g transform="translate(${-dir*70} -3)"><g class="an a-smoke" style="animation-delay:-${j*1.3+.5}s">${C(0,0,5.5,"rgba(225,225,232,.55)")}</g></g>`).join("");
+    const drv=`<g transform="translate(${-52-dir*8} -134)">${podFig(o,{pose:"wheel",bust:1,armTop:1,d:i*1.1+.3})}</g>`;
+    const wheelS=acPiv(-dir*8,-44,"a-steer",C(-dir*8,-44,9,"none",'stroke="#1c1f24" stroke-width="3"')+L(-dir*8-8,-44,-dir*8+8,-44,"#1c1f24",2.2),i*.5);
+    const num=C(-dir*4,-23,8.5,"#fff",'stroke="#191414" stroke-width="1"')+T(-dir*4,-19,String(st.seed[o]||""),11.5,"#191414",AP_FONT);
+    return apWho(o,`In the championship game. The ${st.seed[o]} seed pulled up in the sports car.`,
+      `<g transform="translate(${x} ${by}) scale(1.1)">${E(0,-1,104,4.5,"rgba(0,0,0,.3)")}<g class="an a-rev" style="animation-delay:-${i*1.7}s;--rx:${dir*5}px"><g class="an a-idle">${smoke+`<g transform="scale(${dir} 1)">${R(-44,-57,9,22,"#2b2f36",'rx="3"')}</g>`+drv+wheelS+`<g transform="scale(${dir} 1)">${beam+body}</g>`+num}</g></g></g>`)};
+  // the trophy waits on a pedestal between them
+  const cup=E(269,160,50,44,RG(["#ffe27a@.55","#ffe27a@0"]))+R(253,196,32,74,LG(["#f7f2e8","#cfc5b1"]),'stroke="#b9ae99" stroke-width="1"')+R(249,194,40,6,"#f7f2e8",'rx="1.5" stroke="#b9ae99" stroke-width="1"')+T(269,212,String(DASH?.year||""),8.5,"#a8823a",AP_FONT+' letter-spacing="1"')
+    +TROPHY(269,177,2.1)+[[246,150,0],[293,160,.9],[262,122,1.7]].map(([x,y,d])=>`<g transform="translate(${x} ${y})"><path class="pf-spark" style="animation-delay:-${d}s" d="M0-6L1.4-1.4L6 0L1.4 1.4L0 6L-1.4 1.4L-6 0L-1.4-1.4Z" fill="#fff3b0"/></g>`).join("");
+  return cup+car(st.fin[0],139,1,0)+car(st.fin[1],399,-1,1)}
+// ROUND 3, bottom step: the two Sacko finalists take turns shoving each other off a golden toilet
+function apThrone(st){const {R,P,E,C,G,tr,BURST}=CS.kit,[a,b]=st.skf,fy=316,tx=269,per=5,g='stroke="#a67c00" stroke-width=".8"';
+  const toilet=G(R(-11,-33,22,15,"#f2c230",'rx="2.5" '+g)+R(-9,-31,5,11,"rgba(255,255,255,.4)",'rx="2"')+R(6,-30,5,2.4,"#fff3b0",'rx="1" '+g)
+    +P("M-14 -14q0 12 9 14v6h10v-6q9-2 9-14z","#f2c230",g)+P("M-11 -11q1 8 7 10","none",'stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round"')
+    +E(0,-14,15.5,5.2,"#ffe27a",g)+E(0,-14,10,3,"#cfe6f5")+R(-8,6,16,2.4,"#d4a017",'rx="1"'),tr(tx,fy-10,0,3));
+  const glow=E(tx,fy-48,76,60,CS.kit.RG(["#ffe27a@.45","#ffe27a@0"]))+[[tx-30,fy-70,0],[tx+31,fy-58,1.1]].map(([x,y,d])=>`<g transform="translate(${x} ${y})"><path class="pf-spark" style="animation-delay:-${d}s" d="M0-6L1.4-1.4L6 0L1.4 1.4L0 6L-1.4 1.4L-6 0L-1.4-1.4Z" fill="#fff3b0"/></g>`).join("");
+  const sit=(o,cls,d)=>`<g class="an ${cls}"${apDur(per)}>${apAt(tx,fy-15,acPiv(52,125,"a-wob",podFig(o,{pose:"flex",sit:1,d}),d))}</g>`;
+  const stand=(o,side,cls,say,d)=>`<g class="an ${cls}"${apDur(per)}>${apAt(tx+side*80,fy,`<g class="an a-push" style="--px:${-side*5}px">${podFig(o,{pose:side<0?"shoveR":"shoveL",d})}</g>`+acSay(52,22,say,11,"a-rant"))}</g>`;
+  const poof=d=>`<g transform="translate(${tx} ${fy-70})"><g class="an a-poof" style="animation-delay:-${d}s">${BURST(0,0,24,"#efe9dc","#d8ccb0",9)}</g></g>`;
+  const tip=(o,opp)=>`One loss from the Sacko, fighting ${short(opp)} for a seat on the golden toilet.`;
+  return glow+toilet+apWho(a,tip(a,b),sit(a,"a-altA",.3)+stand(a,-1,"a-altB","MOVE!",.9))+apWho(b,tip(b,a),sit(b,"a-altB",1.4)+stand(b,1,"a-altA","MINE!",.5))+poof(0)+poof(per/2)}
+function acroPOScene(st){const {W,H}=ACRO,lab={1:"Round 1 of the playoffs: the two bye teams eat spaghetti on the top step while the matchups bang heads below, and the Sacko bracket sits on the bottom step",
+    2:"The playoff semifinals: the four teams left box in a ring, and the Sacko bracket sits on the bottom step",3:"The championship: the two finalists in sports cars, and the Sacko finalists fighting over a golden toilet"}[st.r];
+  return CS.svg(()=>{let s=acroBg();
+    if(apXmas())s+=apTree(21,ACRO.rows.b+1,104,3)+apTree(517,ACRO.rows.b+1,104,8)+(st.r===1?apTree(56,ACRO.rows.b+1,66,5)+apTree(482,ACRO.rows.b+1,66,11):"");
+    s+=st.r===1?apFeast(st)+apRam(st):st.r===2?apBox(st):apCars(st);
+    s+=st.r===3&&st.skf?apThrone(st):apSacko(st);
+    return s},`0 0 ${W} ${H}`).replace("<svg ",`<svg class="acro-svg" role="img" aria-label="${esc(lab)}" `).replace(' aria-hidden="true"',"")}
+// Draws the hero once the weekly dashboard has said whether the playoffs are on (or has failed to load, or 2.5 seconds have
+// passed); redraws only when the cast changes, so the two-minute live refresh never restarts the animation.
+let acroWait=null,acroGo=false;
+function acroRender(){const box=$("#acro");if(!box)return;
+  if(!DASH&&!acroGo){acroWait??=setTimeout(()=>{acroGo=true;acroRender()},2500);return}
+  let st=null;try{st=acroPO()}catch(e){}
+  const k=st?st.key+"|"+st.sk:"default";if(box.dataset.k===k)return;
+  let html;try{html=st?acroPOScene(st):acroScene()}catch(e){if(!st)throw e;html=acroScene();box.dataset.k="default";box.innerHTML=html;return}
+  box.dataset.k=k;box.innerHTML=html;if(st&&st.r===1)apDreams()}
 
 /* ---------- HISTORY ---------- */
 const ERAS=[["The Wu-Tang Prequel","2015, unofficial",[2015],0],["The Founding Era","2016 to 2018",[2016,2017,2018],1],["The Sal's 12 Chickens Dynasty Era","2019 to 2022",[2019,2020,2021,2022],2],["The Monglers Era","2023 to 2025",[2023,2024,2025],3],["The Second Pace Administration","2026",[2026],4]];
@@ -3380,7 +3589,12 @@ const POD_POSE={down:s=>[[s*22,99],[s*23,115]],hips:s=>[[s*31,97],[s*15,110]],up
   pushL:s=>s>0?[[14,96],[-34,100]]:[[-28,92],[-40,96]],lap:s=>[[s*26,100],[s*8,110]],
   sitPhone:s=>s>0?[[s*28,93],[s*21,61]]:[[s*31,100],[s*27,113]],
   drink:s=>s<0?[[-30,98],[-16,84]]:[[s*22,99],[s*23,115]],
-  fish:s=>s>0?[[s*31,97],[s*15,110]]:[[-30,92],[-22,80]],wheel:s=>[[s*27,98],[s*13,90]],shake:s=>s<0?[[-30,68],[-33,47]]:[[s*26,100],[s*8,110]],feed:s=>s>0?[[s*36,80],[s*56,70]]:[[s*31,97],[s*15,110]]};
+  fish:s=>s>0?[[s*31,97],[s*15,110]]:[[-30,92],[-22,80]],wheel:s=>[[s*27,98],[s*13,90]],shake:s=>s<0?[[-30,68],[-33,47]]:[[s*26,100],[s*8,110]],feed:s=>s>0?[[s*36,80],[s*56,70]]:[[s*31,97],[s*15,110]],
+  // playoff scenes (Kyle 2026-12-15)
+  dine:s=>s>0?[[26,98],[16,104]]:[[-28,99],[-27,90]],dineJ:s=>s<0?[[-26,98],[-16,104]]:[[28,99],[27,90]],forkup:s=>[[s*28,93],[s*13,78]],sipup:s=>[[s*30,91],[s*17,76]],
+  rush:s=>[[s*29,93],[s*31,78]],guard:s=>[[s*27,95],[s*17,68]],jab:s=>[[s*33,77],[s*50,70]],
+  beg:s=>s>0?[[30,94],[37,100]]:[[-24,102],[-18,114]],play:s=>[[s*25,104],[s*20,122]],rattle:s=>s>0?[[30,84],[35,66]]:[[-25,104],[-20,122]],
+  shoveR:s=>s>0?[[29,85],[46,83]]:[[-4,89],[31,88]],shoveL:s=>s<0?[[-29,85],[-46,83]]:[[4,89],[-31,88]]};
 const podShade=(h,k)=>{const n=parseInt(h.slice(1),16);return "#"+[16,8,0].map(b=>{const v=n>>b&255;return Math.round(k<0?v*(1+k):v+(255-v)*k).toString(16).padStart(2,"0")}).join("")};
 const podLum=h=>{const n=parseInt(h.slice(1),16);return (.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255))/255};
 // a gold laurel around the top of a head of height h, centred on (0,0)
@@ -3393,14 +3607,18 @@ function podLaurel(o,h){const {q,E,P,HW,HOFF}=CS.kit,w=HW(o,h)*.52,hh=h*.5,cy=h*
 // one owner on his podium: p = {fit, pose, prop, medal, laurel, party, cloud, d (head-bob delay)}; drawn in a 104 x 150 box, feet on the bottom
 function podFig(o,p){const {q,R,C,E,P,L,T,G,F,HAT,TROPHY,BALL}=CS.kit,X=52,H=50,c=POD_COL[o]||"#5b6178",fit=p.fit||"jersey",pz=POD_POSE[p.pose]||POD_POSE.down;
   // extra outfits for the home page Acropolis (Kyle 2026-11-23): toga, lab coat, police uniform, armour
-  const sl={suit:"#262935",toga:"#f4efe2",lab:"#f7f7f5",cop:"#1d2b4a",armor:"#4d535e"}[fit]||c,dk=podShade(sl,-.38),ol='stroke="rgba(0,0,0,.22)" stroke-width=".8"';
+  const sl={suit:"#262935",toga:"#f4efe2",lab:"#f7f7f5",cop:"#1d2b4a",armor:"#4d535e",rags:"#8a7458",onesie:p.oc||"#9fd3f0"}[fit]||c,dk=podShade(sl,-.38),ol='stroke="rgba(0,0,0,.22)" stroke-width=".8"';
   const JER=`M${X-22} 84Q${X-23} 75 ${X-12} 73H${X+12}Q${X+23} 75 ${X+22} 84L${X+16} 116H${X-16}Z`,SUIT=`M${X-19} 82Q${X-21} 75 ${X-12} 73H${X+12}Q${X+21} 75 ${X+19} 82L${X+16} 116H${X-16}Z`;
   // a sleeve with a darker edge (so arms crossed over the chest still show) ending in a cartoon glove
-  const arm=(s,fore)=>{const [e,h]=pz(s),d=`${fore?"":`M${q(X+s*17)} 80L`}${fore?"M":""}${q(X+e[0])} ${q(e[1])}L${q(X+h[0])} ${q(h[1])}`,j='stroke-linecap="round" stroke-linejoin="round"';
-    return P(d,"none",`stroke="${fit==="suit"?"#0b0c10":dk}" stroke-width="10.2" ${j}`)+P(d,"none",`stroke="${sl}" stroke-width="8" ${j}`)+C(X+h[0],h[1],5.2,"#f4f1ea",'stroke="rgba(0,0,0,.3)" stroke-width="1"')};
+  const arm=(s,fore,z=pz)=>{const [e,h]=z(s),d=`${fore?"":`M${q(X+s*17)} 80L`}${fore?"M":""}${q(X+e[0])} ${q(e[1])}L${q(X+h[0])} ${q(h[1])}`,j='stroke-linecap="round" stroke-linejoin="round"';
+    return P(d,"none",`stroke="${fit==="suit"?"#0b0c10":dk}" stroke-width="10.2" ${j}`)+P(d,"none",`stroke="${sl}" stroke-width="8" ${j}`)+(p.glove?C(X+h[0],h[1],7.8,p.glove,'stroke="rgba(0,0,0,.45)" stroke-width="1"')+C(X+h[0]-2.4,h[1]-2.6,2.2,"rgba(255,255,255,.45)"):C(X+h[0],h[1],5.2,"#f4f1ea",'stroke="rgba(0,0,0,.3)" stroke-width="1"'))};
+  // playoff scenes (Kyle 2026-12-15): p.armAlt = {side, pose, cls, per, d} draws that arm twice and CSS swaps the two (a jab, a forkful);
+  // p.armTop draws the arms over the head (gloves up, fork at the mouth); p.bust leaves the legs off (a driver in a car)
+  const AA=p.armAlt,ast=AA?` style="animation-duration:${AA.per||3}s;animation-delay:-${AA.d||0}s"`:"";
+  const armA=(s,fore)=>AA&&AA.side===s?`<g class="an ${AA.cls||"a-alt"}A"${ast}>${arm(s,fore)}</g><g class="an ${AA.cls||"a-alt"}B"${ast}>${arm(s,fore,POD_POSE[AA.pose])}</g>`:arm(s,fore);
   // a waving arm swings from the shoulder: CSS rotates .pf-wave about its own origin, which the outer group puts on the shoulder
-  const armR=p.pose==="wave"?`<g transform="translate(${X+17} 80)"><g class="pf-wave"><g transform="translate(${-X-17} -80)">${arm(1)}</g></g></g>`:arm(1);
-  let LC;const legs=(pc,sc,sh)=>(LC=[pc,sc,sh],p.sit?"":[-1,1].map(d=>R(X+d*8.5-5.5,111,11,17,pc,`rx="3" ${ol}`)+R(X+d*8.5-4.5,126,9,15,sc,'rx="2"')+E(X+d*9.5,143,8.5,4.6,sh,'stroke="rgba(0,0,0,.35)" stroke-width=".8"')).join(""));
+  const armR=p.pose==="wave"?`<g transform="translate(${X+17} 80)"><g class="pf-wave"><g transform="translate(${-X-17} -80)">${arm(1)}</g></g></g>`:armA(1);
+  let LC;const legs=(pc,sc,sh)=>(LC=[pc,sc,sh],p.sit||p.bust?"":[-1,1].map(d=>R(X+d*8.5-5.5,111,11,17,pc,`rx="3" ${ol}`)+R(X+d*8.5-4.5,126,9,15,sc,'rx="2"')+E(X+d*9.5,143,8.5,4.6,sh,'stroke="rgba(0,0,0,.35)" stroke-width=".8"')).join(""));
   // p.sit (Kyle on the loveseat, 2026-11-23): seen from the front, the thighs come toward the viewer, so they are short and wide
   // and cover the bottom of the shirt; the knees spread a little and the shins hang straight down to feet flat on the floor
   const sitLegs=([pc,sc,sh])=>[-1,1].map(d=>R(X+d*14-5,118,10,22,sc,`rx="3" ${ol}`)+E(X+d*15,143,8.5,4.6,sh,'stroke="rgba(0,0,0,.35)" stroke-width=".8"')).join("")
@@ -3413,6 +3631,13 @@ function podFig(o,p){const {q,R,C,E,P,L,T,G,F,HAT,TROPHY,BALL}=CS.kit,X=52,H=50,
   else if(fit==="toga")body=legs("#e6c3a0","#e6c3a0","#8a5a2b")+P(JER,"#f4efe2",ol)+P(`M${X-15} 74L${X+19} 112L${X+11} 116L${X-21} 84Z`,c)+P(`M${X-9} 73Q${X} 80 ${X+9} 73`,"none",'stroke="#d8cfbd" stroke-width="2"');
   else if(fit==="lab")body=legs("#3a4150","#3a4150","#16161a")+P(SUIT,"#f7f7f5",ol)+P(`M${X-7} 73L${X} 90L${X+7} 73Z`,c)+L(X,90,X,116,"#d6d6d2",1)+P(`M${X-8} 76Q${X-10} 96 ${X} 98Q${X+8} 96 ${X+6} 76`,"none",'stroke="#2b2f3a" stroke-width="1.6"')+C(X,99,2.6,"#9aa4ae");
   else if(fit==="cop")body=legs("#1d2b4a","#1d2b4a","#111")+P(SUIT,"#1d2b4a",ol)+P(`M${X-6} 73L${X} 84L${X+6} 73Z`,"#8fa6c9")+P(`M${X+7} 86l4-2 4 2v5l-4 2-4-2z`,"#e8c574")+R(X-16,107,32,4,"#111");
+  else if(fit==="football")body=legs("#e9e4d2",c,"#16161a")+[-1,1].map(d=>R(X+d*8.5-.9,111,1.8,15,c)).join("")+P(JER,c,ol)
+    +[-1,1].map(d=>E(X+d*17,77,11,6.5,podShade(c,.18),ol)+E(X+d*17,76,7.5,3.6,"rgba(255,255,255,.18)")).join("")+P(`M${X-8} 73Q${X} 81 ${X+8} 73`,"none",'stroke="#f4f1ea" stroke-width="2.4"')
+    +T(X,107,String(p.num||""),17,podLum(c)>.55?"#191414":"#fff",'font-weight="900" font-family="Bebas Neue,Impact,sans-serif"');
+  else if(fit==="rags")body=legs("#5a4a3a","#5a4a3a","#3a2d22")+P(`M${X-21} 84Q${X-22} 75 ${X-12} 73H${X+12}Q${X+22} 75 ${X+21} 84L${X+17} 114l-4 5-4-5-4 6-5-6-4 5-4-5-5 6-4-6Z`,"#8a7458",ol)
+    +R(X-13,88,9,9,"#6d8a5a",'stroke="#2a1c0c" stroke-width=".6" stroke-dasharray="1.5 1.2"')+R(X+4,99,10,8,"#a35a4a",'stroke="#2a1c0c" stroke-width=".6" stroke-dasharray="1.5 1.2"')+P(`M${X-8} 73L${X} 82L${X+8} 73`,"none",'stroke="#5e4d38" stroke-width="2"');
+  else if(fit==="onesie")body=legs(sl,sl,"#fff")+P(`M${X-20} 84Q${X-21} 75 ${X-12} 73H${X+12}Q${X+21} 75 ${X+20} 84L${X+18} 116H${X-18}Z`,sl,ol)
+    +P(`M${X-10} 74Q${X-11} 91 ${X} 93Q${X+11} 91 ${X+10} 74Z`,"#fff",'stroke="rgba(0,0,0,.2)" stroke-width=".8"')+C(X,84,2.6,"#ff8fb1")+[-5,0,5].map(d=>C(X+d,112,1.1,"rgba(0,0,0,.3)")).join("");
   else if(fit==="armor")body=legs("#6c7380","#555c68","#2a2d33")+P(JER,"#3b4049",ol)+P(`M${X-14} 78H${X+14}L${X+12} 104H${X-12}Z`,"#4d535e")+R(X-2,80,4,22,"#b3121f")+R(X-9,86,18,4,"#b3121f");
   else body=legs("#ecebe6",c,"#16161a")+(p.sit?"":[-1,1].map(d=>R(X+d*8.5-.9,111,1.8,15,c)).join(""))+P(`M${X-22} 84Q${X-23} 75 ${X-12} 73H${X+12}Q${X+23} 75 ${X+22} 84L${X+16} 116H${X-16}Z`,c,ol)
     +P(`M${X-9} 73Q${X} 82 ${X+9} 73`,"none",'stroke="#f4f1ea" stroke-width="2.6"')+T(X,p.sit?98:111,(short(o)||"?")[0],14,podLum(c)>.55?"#191414":"#fff",'font-weight="900" font-family="Bebas Neue,Impact,sans-serif"');
@@ -3428,11 +3653,11 @@ function podFig(o,p){const {q,R,C,E,P,L,T,G,F,HAT,TROPHY,BALL}=CS.kit,X=52,H=50,
   else if(p.prop==="ball")prop=BALL(hx,hy-8,1.15,-35);
   else if(p.pose==="ball")prop=BALL(X+25,104,1.05,-15);
   const cross=p.pose==="cross";
-  let s=E(X,147,23,3.2,"rgba(0,0,0,.2)");
-  s+=cross?body+medal+arm(-1)+armR:arm(-1)+armR+body+medal;
+  let s=p.bust?"":E(X,147,23,3.2,"rgba(0,0,0,.2)");const top=p.armTop;
+  s+=cross?body+medal+arm(-1)+armR:(top?"":armA(-1)+armR)+body+medal;
   // seated: the lap goes over the shirt, and a hand resting on it is drawn again on top
-  if(p.sit)s+=sitLegs(LC)+[-1,1].filter(d=>pz(d)[1][1]>100).map(d=>arm(d,1)).join("");
-  s+=head+prop;
+  if(p.sit&&!p.bust)s+=sitLegs(LC)+(top?"":[-1,1].filter(d=>pz(d)[1][1]>100).map(d=>armA(d,1)).join(""));
+  s+=head+prop;if(top)s+=armA(-1)+armR;
   if(p.cloud)s+=`<g transform="translate(${X} 12)">${E(0,0,15,7.5,"#8a95a5")+C(-8,-3,7,"#8a95a5")+C(5,-5.5,8.5,"#97a2b1")}<g class="pf-rain">${[-9,-1,7].map((d,i)=>L(d,9+(i%2)*3,d-1.5,14+(i%2)*3,"#5b9bd5",1.6)).join("")}</g></g>`;
   if(p.party){const cols=["#f2c230","#e0517a","#4bd5ee","#7ad67a","#ffffff"];
     for(let i=0;i<14;i++)s+=`<g transform="translate(${4+(i*37)%96} ${-10+(i*23)%34})"><g class="pf-conf" style="animation-delay:-${((i*.61)%3.6).toFixed(2)}s">${R(-1.6,-2.6,3.2,5.2,cols[i%5])}</g></g>`;
