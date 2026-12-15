@@ -153,12 +153,12 @@ started=any(s['p'] for g in live for s in g)
 # before ESPN posts a playoff week's games (its Tuesday rollover), from each roster with ESPN's projections for the week.
 blu={}
 if CUR>REG:
-    for w in range(REG+1,min(CUR,REG+3)+1):
+    for w in range(REG+1,REG+4):  # finished rounds, this week, and later weeks from projections (the Sacko semis are set already)
         wk={}
         if w<CUR:
             for g in parse_box(get(f'?view=mBoxscore&view=mMatchupScore&scoringPeriodId={w}',f'box_{Y}_{w}.json',fresh=(w==CUR-1)),w):
                 for x in g: wk[x['o']]=dict(p=x['p'],proj=x['proj'],r=[r for r in x['r'] if r[2]!='IR'])
-        elif live:
+        elif w==CUR and live:
             for g in live:
                 for x in g: wk[x['o']]=dict(p=x['p'],proj=x['proj'],r=x['r'])
         else:
