@@ -37,7 +37,8 @@ SS=L['settings']['scheduleSettings'];REG=SS.get('matchupPeriodCount',14);NPO=SS.
 DIVS={d['id']:d['name'] for d in SS.get('divisions',[])}
 # FM_CUR lets a refresh move on once every game of the week is final, before ESPN rolls over on Tuesday
 CUR=max(L['status']['currentMatchupPeriod'],int(os.environ.get('FM_CUR') or 0));SCHED=L['schedule']
-def score(m,k):return m[k].get('totalPoints') if k in m else None
+# a playoff game in progress has its points in totalPointsLive; a game not started has 0 in both (shown as no score)
+def score(m,k):return (m[k].get('totalPoints') or m[k].get('totalPointsLive') or None) if k in m else None
 # a week counts as completed only once ESPN has moved on to the next matchup period (never an in-progress week)
 done=sorted({m['matchupPeriodId'] for m in SCHED if m['matchupPeriodId']<CUR and m['matchupPeriodId']<=REG})
 # a just-finished week (FM_CUR) still has its points in totalPointsLive until ESPN rolls over
@@ -104,6 +105,17 @@ try:
     if RC['weeks']==last: odds[last]={**odds[last],**{x['o']:x['odds'] for x in RC['rows']}}
 except Exception: pass
 R=record(last)
+# Final seeds once the regular season is done (Kyle 2026-12-14: the bracket is the main display now). ESPN's playoffSeed lags
+# until its Tuesday rollover, so seed from the final records: the two division winners get the byes (1 and 2 by record), then
+# the next four by record; every tie on record goes to total points.
+if last>=REG:
+    key=lambda o:(R[o]['w'],R[o]['pf'])
+    divw=[max((v['o'] for v in T.values() if v['div']==dv),key=key) for dv in {v['div'] for v in T.values()}]
+    order=sorted(divw,key=key,reverse=True)+sorted([o for o in OWN if o not in divw],key=key,reverse=True)
+    for v in T.values():
+        s=order.index(v['o'])+1
+        if v['seed']!=s: print('seed',v['o'],'ESPN',v['seed'],'->',s)
+        v['seed']=s
 
 # ---- lineups for completed weeks (data/weeks/2026.json when it has the week, otherwise ESPN) ----
 WK=json.load(open(D('data','weeks',f'{Y}.json'))) if os.path.exists(D('data','weeks',f'{Y}.json')) else {'weeks':{}}
@@ -195,7 +207,7 @@ RK=json.load(open(D('data','rankings.json'))) if os.path.exists(D('data','rankin
 PLO=RK.get('playoffs',{})
 stories=[]
 def story(tag,os_,t,pri):stories.append(dict(tag=tag,o=os_,t=t,p=pri))
-od=odds.get(last,{});left_w=REG-last
+od=odds.get(last,{});left_w=REG-last;post=left_w<=0  # post: the regular season is over, so no odds talk (Kyle 2026-12-14)
 rec=lambda o:f"{R[o]['w']}-{R[o]['l']}"
 if last:
     # best/worst starts through this many weeks since 2018 (regular season only)
@@ -215,15 +227,17 @@ if last:
     else:
         who=[h for h in hist if h[0]==hb]
         same=', '.join(f"his own {y} start" if o==top else f"{nk(o)} in {y}" for _,y,o in who[:3])
-        if R[top]['w']>=hb: story('Hot start',[top],f"{nk(top)} is {rec(top)}, the best start through {last} weeks since the league moved to ESPN in 2018"+(f" (matching {same})" if R[top]['w']==hb else "")+". "+("Is this the year Floof finally gets ring number two?" if top=='fluff' else "Can anyone catch him?"),95)
-        else: story('Top seed',[top],f"{nk(top)} leads the league at {rec(top)}.",60)
+        if post and R[top]['w']>=hb: story('Top seed',[top],f"{nk(top)} finished {rec(top)}, the best regular season since the league moved to ESPN in 2018"+(f" (matching {same})" if R[top]['w']==hb else "")+". He has the 1 seed and a bye. "+("Is this the year Floof finally gets ring number two?" if top=='fluff' else "Can anyone stop him now?"),95)
+        elif R[top]['w']>=hb: story('Hot start',[top],f"{nk(top)} is {rec(top)}, the best start through {last} weeks since the league moved to ESPN in 2018"+(f" (matching {same})" if R[top]['w']==hb else "")+". "+("Is this the year Floof finally gets ring number two?" if top=='fluff' else "Can anyone catch him?"),95)
+        else: story('Top seed',[top],f"{nk(top)} "+("finished first" if post else "leads the league")+f" at {rec(top)}.",60)
     bot=min(OWN,key=lambda o:(R[o]['w'],R[o]['pf']))
     if R[bot]['w']==0: story('Winless watch',[bot],f"{nk(bot)} is {rec(bot)}. Is the first winless season in league history on the table?",98)
+    elif post: story('Sacko watch',[bot],f"{nk(bot)} finished last at {rec(bot)}, so he's the 12 seed in the Sacko bracket, where the loser moves on. "+("Can Quincy dodge back-to-back Sackos?" if bot=='quincy' else "Can he win two games to dodge the Sacko?"),70)
     else: story('Sacko watch',[bot],f"{nk(bot)} sits in last at {rec(bot)}"+(f", with {od.get(bot,0):.0f}% playoff odds" if od else "")+". "+("Can Quincy dodge back-to-back Sackos?" if bot=='quincy' else "Can he climb out before the Sacko comes for him?"),70)
     # streaks of three or more
     for o in OWN:
         s=R[o]['res'];c=len(s)-len(s.rstrip(s[-1])) if s else 0
-        if c>=4: story('Hot streak' if s[-1]=='W' else 'Cold streak',[o],f"{nk(o)} has {'won' if s[-1]=='W' else 'lost'} {c} straight. "+("Who stops him?" if s[-1]=='W' else "Does he snap it this week?"),55+c)
+        if c>=4: story('Hot streak' if s[-1]=='W' else 'Cold streak',[o],f"{nk(o)} has {'won' if s[-1]=='W' else 'lost'} {c} straight. "+("Who stops him?" if s[-1]=='W' else ("Can he snap it in the Sacko bracket?" if post else "Does he snap it this week?")),55+c)
     # points: unlucky (top-4 points, outside the playoff spots) and the points leader
     pf=sorted(OWN,key=lambda o:-R[o]['pf'])
     lead=pf[0];story('Points leader',[lead],f"{nk(lead)} leads the league with {R[lead]['pf']:,.1f} points"+(f" but is only {rec(lead)}" if lead!=top else "")+".",50)
@@ -233,15 +247,17 @@ if last:
     if bub: story('On the bubble',bub[:4],"Still sweating: "+", ".join(f"{nk(o)} {od[o]:.0f}%" for o in bub[:4])+f" to make the playoffs with {left_w} weeks left.",80)
     for o in OWN:
         p=PLO.get(o)
-        if p and p['cur']>=2 and od.get(o,0)>=40: story('Drought',[o],f"{nk(o)} hasn't made the playoffs in {p['cur']} straight seasons. At {od[o]:.0f}%, is this the year it ends?",75+p['cur'])
+        if post and p and p['cur']>=2 and od.get(o,0)>=99.5: story('Drought over',[o],(f"{nk(o)} is in the playoffs for the first time in his career, in his {p['seasons']+1}{'th' if 10<=(p['seasons']+1)%100<=20 else {1:'st',2:'nd',3:'rd'}.get((p['seasons']+1)%10,'th')} season" if not p['years'] else f"{nk(o)} is back in the playoffs after missing {p['cur']} straight seasons")+(f", and he won the {DIVS.get(next(v['div'] for v in T.values() if v['o']==o),'division')} for a bye." if next(v['seed'] for v in T.values() if v['o']==o)<=2 else "."),75+p['cur'])
+        elif not post and p and p['cur']>=2 and od.get(o,0)>=40: story('Drought',[o],f"{nk(o)} hasn't made the playoffs in {p['cur']} straight seasons. At {od[o]:.0f}%, is this the year it ends?",75+p['cur'])
         if p and p['last']==Y-1 and p['cur']==0 and od.get(o,100)<=25:
             run=0
             for y in range(Y-1,2015,-1):
                 if y in p['years']: run+=1
                 else: break
-            if run>=3: story('Streak in danger',[o],f"{nk(o)} has made {run} straight playoffs. At {od[o]:.0f}%, that run is in trouble.",74)
+            if run>=3: story('Streak over' if post else 'Streak in danger',[o],f"{nk(o)}'s run of {run} straight playoffs is over." if post else f"{nk(o)} has made {run} straight playoffs. At {od[o]:.0f}%, that run is in trouble.",74)
     champ='kyle'
-    if od.get(champ,0)>=50: story('Repeat?',[champ],f"Kyle is the defending champ at {rec(champ)} with {od[champ]:.0f}% odds. Nobody but Charles (2019, 2020) has ever gone back-to-back.",65)
+    if post and od.get(champ,0)>=99.5: story('Repeat?',[champ],f"Kyle is the defending champ and made it back in at {rec(champ)}, the {next(v['seed'] for v in T.values() if v['o']==champ)} seed. Nobody but Charles (2019, 2020) has ever gone back-to-back.",65)
+    elif not post and od.get(champ,0)>=50: story('Repeat?',[champ],f"Kyle is the defending champ at {rec(champ)} with {od[champ]:.0f}% odds. Nobody but Charles (2019, 2020) has ever gone back-to-back.",65)
     # all-time wins chase
     tot={o:CW.get(o,0)+R[o]['w'] for o in OWN}
     allt=sorted(((CW.get(o,0)+(R[o]['w'] if o in R else 0),o) for o in set(CW)|set(OWN)),reverse=True)
