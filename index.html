@@ -2700,7 +2700,7 @@ function renderBracketLive(){const d=DASH,B_=d.bracket,sd={};(d.standings||[]).f
   const sact2=Object.fromEntries(Object.entries(sact).filter(([k])=>skW.includes(k))),sreal=Object.keys(sact2).length>0;
   let scols;
   if(sreal){scols=realCols(sact2,true);if(scols.length<2)scols.push([m(null,null,"","Semi losers",0,0,"Loser takes the Sacko"," sk")])}
-  else scols=n>=8?[[m(S(n),S(n-3),r(S(n)),r(S(n-3)),0,0,"Loser advances"," sk"),m(S(n-1),S(n-2),r(S(n-1)),r(S(n-2)),0,0,"Loser advances"," sk")],
+  else scols=n>=8?[[m(S(n),S(n-3),r(S(n)),r(S(n-3)),0,0,"Loser advances"," sk",post?w2:""),m(S(n-1),S(n-2),r(S(n-1)),r(S(n-2)),0,0,"Loser advances"," sk",post?w2:"")],
     [m(null,null,"","Semi losers",0,0,"Loser takes the Sacko"," sk")]]:null;
   // how the seeds were settled: byes for the division winners, and any tie on record that points broke
   let how="";
@@ -2725,7 +2725,7 @@ function openBracketGame(a,b,w){const d=DASH,i=w===d.week?(d.live||[]).findIndex
   const rd=w===d.bracket.weeks[0]?"Round 1":w===d.bracket.weeks[1]?"Semifinal":"Final",sk=sd(a).seed>6;
   const hd=(o,k)=>({o,y:d.year,team:sd(o).team||short(o),sub:`${sd(o).seed||""} seed · ${nm(o)} · ${sd(o).rec||""}`,score:fmt(tot(L[o])),ssub:done?"final":"proj",win:done&&lead===k});
   muShow({k:`Week ${w} · ${sk?"Sacko bracket":"Playoffs"} · ${sk&&rd==="Final"?"Sacko game":rd}${done?"":" · Projected"}`,A:hd(a,0),B:hd(b,1),a:L[a].r,b:L[b].r,bench:r=>r[2]==="BE",
-    pts:r=>done?r[3]:r[4],psub:null,note:done?"Final scores. ":"ESPN's projections from today's rosters, until ESPN posts the week's games on Tuesday. "})}
+    pts:r=>done?r[3]:r[4],psub:null,note:done?"Final scores. ":"ESPN's projections from today's rosters, until ESPN posts the week's games. "})}
 let ssAll=false;
 function renderSeason(){const L_=DASH.stories,n=ssAll?L_.length:Math.min(6,L_.length);
   $("#seasonSub").textContent=`Through week ${DASH.last}`;
