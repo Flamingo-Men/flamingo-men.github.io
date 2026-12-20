@@ -37,9 +37,16 @@ for y in range(2018,2027):
                     ro.append([p['fullName'],POS.get(p.get('defaultPositionId'),''),sl,round(st[0]['appliedTotal'],2) if st else 0])
                 ro.sort(key=lambda r:(ORDER.index(r[2]) if r[2] in ORDER else 9))
                 if pts is None and ro: pts=round(sum(r[3] for r in ro if r[2] not in('BE','IR')),2)
-                sides.append(dict(t=s['teamId'],p=pts,r=ro))
+                # ESPN has the two weekly scores of the 2018 finals round swapped; the lineups are right
+                if ro and pts is not None and len(MP[m['matchupPeriodId']])>1:
+                    tl=round(sum(r[3] for r in ro if r[2] not in('BE','IR')),2)
+                    if abs(tl-pts)>.05: pts=tl
+                # a commissioner's score adjustment (2022 week 9: Charles -7.6, which gave Kyle the win) isn't in the weekly points
+                adj=s.get('adjustment') or 0
+                if adj and pts is not None and len(MP[m['matchupPeriodId']])==1: sides.append(dict(t=s['teamId'],p=round(pts+adj,2),r=ro,adj=adj))
+                else: sides.append(dict(t=s['teamId'],p=pts,r=ro))
             if sides[0]['p'] is None and sides[1]['p'] is None: continue
-            per=MP[m['matchupPeriodId']]
+            per=sorted(MP[m['matchupPeriodId']])   # ESPN lists the 2018 to 2020 finals as [16,15]
             tier=TIER.get(m.get('playoffTierType'),'')
             out.append(dict(a=sides[0],b=sides[1],tier=tier,leg=f"{per.index(w)+1} of {len(per)}" if len(per)>1 else "",mp=m['matchupPeriodId'],tot=[m['home'].get('totalPoints'),m['away'].get('totalPoints')] if len(per)>1 else None))
         if out and any((x['a']['p'] or 0)+(x['b']['p'] or 0)>0 for x in out): weeks[w]=out
