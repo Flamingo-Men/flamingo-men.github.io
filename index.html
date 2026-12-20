@@ -275,12 +275,12 @@ img.tl{display:inline-block;width:1.35em;height:1.35em;object-fit:cover;border-r
 .pl-team img.tl{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .stint .tav-f{border-color:var(--marble)}.plown .tav{--s:22px}.plown .tav-f{display:none}
 /* a timeline that scrolls across (Kyle 2026-12-20): logo, name and record above the line, a dot on it, the year below; a season sat out is a hollow dot */
-.lgwall{display:flex;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:4px 0 10px}
-.lg-gap{box-sizing:border-box;flex:0 0 72px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 7px 4px;text-align:center}
-.lg{all:unset;box-sizing:border-box;flex:0 0 124px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 7px 4px;text-align:center;cursor:pointer;border-radius:var(--r)}
+.lgwall{display:flex;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:2px 0 6px}
+.lg-gap{box-sizing:border-box;flex:0 0 72px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 7px 2px;text-align:center}
+.lg{all:unset;box-sizing:border-box;flex:0 0 124px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 7px 2px;text-align:center;cursor:pointer;border-radius:var(--r)}
 .lg-gap{color:var(--muted);font-size:.7rem;line-height:1.2;justify-content:flex-end}
 .lg:focus-visible{outline:2px solid var(--flamingo);outline-offset:-2px}
-.lg-s{flex:1 0 12px;width:0;margin-top:5px;border-left:2px dotted var(--line)}
+.lg-s{flex:1 0 4px;width:0;margin-top:3px;border-left:2px dotted var(--line)}
 .lg-d{position:relative;align-self:stretch;margin:0 -7px;height:18px;flex:none}
 .lg-d::before{content:"";position:absolute;left:0;right:0;top:8px;height:3px;background:var(--gold)}
 .lgwall>:first-child .lg-d::before{left:50%}.lgwall>:last-child .lg-d::before{right:50%}
@@ -289,14 +289,14 @@ img.tl{display:inline-block;width:1.35em;height:1.35em;object-fit:cover;border-r
 .lg:hover .lg-d::after,.lg[aria-pressed="true"] .lg-d::after{width:18px;height:18px;background:var(--flamingo)}
 .lg:hover .lg-i,.lg[aria-pressed="true"] .lg-i{box-shadow:0 0 0 2px var(--flamingo),0 0 0 5px var(--flamingo-soft)}
 .lg[aria-pressed="true"] small{color:var(--flamingo)}
-.lg-i{width:64px;height:64px;margin-bottom:5px;border-radius:24%;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(0,0,0,.08)}
-.lg-i.ph{display:grid;place-items:center;box-sizing:border-box;background:var(--stone);color:var(--muted);font-family:var(--f-display);font-size:1.35rem;box-shadow:none;border:1px dashed var(--line)}
+.lg-i{width:46px;height:46px;margin-bottom:3px;border-radius:24%;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(0,0,0,.08)}
+.lg-i.ph{display:grid;place-items:center;box-sizing:border-box;background:var(--stone);color:var(--muted);font-family:var(--f-display);font-size:1.05rem;box-shadow:none;border:1px dashed var(--line)}
 .lg small,.lg-gap small{line-height:1.4;font-family:var(--f-data);font-size:1rem;font-weight:600;color:var(--ink)}.lg-gap small{font-weight:400;color:var(--muted)}
-.lg b{font-size:.84rem;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lg-x{font-size:.7rem;line-height:1.2;color:var(--muted);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lg-h{margin:18px 0 10px;font-family:var(--f-display);font-weight:400;font-size:1.6rem;line-height:1.15}
-.lg-r{font-family:var(--f-data);font-size:.95rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:3px}.lg-r i{font-style:normal;font-weight:400;font-size:.72rem;color:var(--muted)}
-.lg .sch-mk,.st-t .sch-mk{font-size:.84rem;font-weight:600;white-space:nowrap}.lg .sch-mk.crown,.st-t .sch-mk.crown{line-height:1.5;letter-spacing:0}.st-t .sch-mk.crown{font-size:.95rem}.lg .sk-ic,.st-t .sk-ic{height:20px;margin:0}
+.lg b{font-size:.8rem;line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lg-x{font-size:.68rem;line-height:1.2;color:var(--muted);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.lg-h{margin:16px 0 6px;font-family:var(--f-display);font-weight:400;font-size:1.6rem;line-height:1.15}
+.lg-r{display:flex;align-items:center;justify-content:center;gap:5px;font-family:var(--f-data);font-size:.86rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.35;margin-top:1px}.lg-r i{font-style:normal;font-weight:400;font-size:.72rem;color:var(--muted)}
+.lg .sch-mk,.st-t .sch-mk{font-size:.84rem;font-weight:600;white-space:nowrap}.lg .sch-mk.crown{font-size:1.05rem;line-height:1;color:var(--gold)}.lg-r .sk-ic{height:18px}.lg .sch-mk.crown,.st-t .sch-mk.crown{line-height:1.5;letter-spacing:0}.st-t .sch-mk.crown{font-size:.95rem}.lg .sk-ic,.st-t .sk-ic{height:20px;margin:0}
 .st-t th[scope="row"]{position:sticky;left:0;z-index:1;top:auto;font-size:.9rem;letter-spacing:0;color:var(--ink);background:var(--slab)}.st-t thead th:first-child{left:0;z-index:2}
 #statsOut{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}.st-t{font-size:.9rem}.st-t th,.st-t td{padding:9px 8px}.st-t thead th{letter-spacing:.04em}
 .st-t td,.st-t tbody th,.st-t tfoot th{font-variant-numeric:tabular-nums}.st-t tbody tr:last-child>*{border-bottom:1px solid var(--line)}.st-t tr.on>*{background:var(--flamingo-soft)}.st-t tfoot>tr>*,.st-t tfoot th[scope="row"]{font-weight:700;border-bottom:0;background:var(--stone)}
@@ -439,7 +439,9 @@ select{font:inherit;font-family:var(--f-body);font-size:1rem;padding:8px 10px;bo
 .season-panel{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.lgwall+.season-panel{margin-top:8px}
 /* the season's title with its numbers beside it in a smaller font, and its story right under (Kyle 2026-12-20) */
 .sh-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}.sh-row .lg-h{margin:0}
-.sh-st{font-family:var(--f-data);font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.5}.sh-st>span{white-space:nowrap}
+.sh-y{font-size:1.85rem;text-decoration:underline;text-decoration-color:var(--flamingo);text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
+.sh-row .sh-mk{margin-left:-6px;align-self:center}.sh-mk .sch-mk.crown{font-size:1.7rem;line-height:1;color:var(--gold)}.sh-mk .sk-ic{height:30px;margin:0;vertical-align:middle}
+.sh-st{font-family:var(--f-data);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5}.sh-st>span{white-space:nowrap}
 .sh-dot,.sh-x{color:var(--muted)}.sh-x{font-size:.8em}
 .sh-st .sch-mk{font-size:inherit;font-weight:600;letter-spacing:0;line-height:inherit}.sh-st .sk-ic{height:18px;margin:0;vertical-align:-3px}
 .sh-story{margin:0 0 14px;max-width:75ch;line-height:1.55}
@@ -448,11 +450,12 @@ select{font:inherit;font-family:var(--f-body);font-size:1rem;padding:8px 10px;bo
 .sh-i.ph{display:inline-grid;place-items:center;box-sizing:border-box;background:var(--stone);color:var(--muted);font-family:var(--f-display);font-size:1rem;font-weight:400;box-shadow:none;border:1px dashed var(--line)}
 /* the owner header (Kyle 2026-12-20): photo, titles and Sackos as icons, the record and the rivals down the left; name, favorite players' faces and bullets on the right */
 .pf-side{display:grid;gap:14px;align-content:start;min-width:0}.pf-main{min-width:0}
-.pf-stats{display:grid;gap:6px}
+.pf-nrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}.pf-nrow h2{margin:0}
+.pf-stats{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 .pf-ic{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;line-height:1}
-.pf-cup{font-size:1.75rem;color:var(--gold);cursor:default}
-.pf-sk{display:inline-flex;cursor:default}.pf-sk .sk-ic{height:28px;margin:0}
-.pf-rec{font-family:var(--f-display);font-size:1.6rem;line-height:1.1}
+.pf-cup{font-size:1.6rem;color:var(--gold);cursor:default}
+.pf-sk{display:inline-flex;cursor:default}.pf-sk .sk-ic{height:26px;margin:0}
+.pf-rec{font-family:var(--f-display);font-size:1.5rem;line-height:1.1;white-space:nowrap}
 .pf-rec small{font-family:var(--f-data);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:2px}
 .pf-name .eyebrow{display:block}
 .pf-favs{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:10px 0 14px;padding:2px;overflow:hidden}
@@ -463,7 +466,8 @@ select{font:inherit;font-family:var(--f-body);font-size:1rem;padding:8px 10px;bo
 .pf-more{flex:none;width:36px;height:36px;border-radius:50%;border:1px dashed var(--line);background:none;color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer}
 .pf-more svg{fill:currentColor}.pf-more:hover,.pf-more:focus-visible{border-color:var(--flamingo);color:var(--flamingo)}
 .pf-bio{margin:0 0 14px;padding-left:1.15em;max-width:65ch;display:grid;gap:5px;line-height:1.45}
-.pf-bio li::marker{color:var(--flamingo)}
+.pf-bio li::marker{color:var(--flamingo)}.pf-y{font-weight:700}
+.pf-fl{flex:none;margin-right:2px;font-family:var(--f-data);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .pf-side .rv-sec{margin:0}
 .pf-side .rv-row{flex-direction:column;flex-wrap:nowrap;gap:8px}
 .pf-side .rv-card{flex:none;max-width:none;gap:10px;padding:10px 12px;border-radius:14px}
@@ -481,12 +485,14 @@ select{font:inherit;font-family:var(--f-body);font-size:1rem;padding:8px 10px;bo
 .pf-row>.pface,.pf-row>.pf-ini{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background-color:var(--slab)}
 .pf-row b{display:block;font-size:.95rem;line-height:1.2}.pf-row small{display:block;font-size:.76rem;color:var(--muted);line-height:1.3}
 .pfdlg .rv-games{max-height:none}
+@media (max-width:420px){.pf-favs .pf-face:nth-child(n+6){display:none}}
+@media (max-width:360px){.pf-favs .pf-face:nth-child(n+5){display:none}}
 @media (max-width:860px){
-  /* one column: photo, name, faces, titles and record, bullets, rivals, then the seasons */
+  /* one column: photo, name with titles and record, faces, bullets, rivals, then the seasons */
   #profile>.profile{row-gap:0}
   .pf-side,.pf-main{display:contents}
-  .pf-photo{order:1}.pf-name{order:2;margin-top:14px}.pf-favs{order:3}.pf-stats{order:4;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
-  .pf-bio{order:5;margin-top:12px}.pf-side>.rv-sec{order:6;margin-top:2px}.pf-main>.lg-h,.pf-main>.lgwall{order:7}.pf-main>.season-panel{order:8}
+  .pf-photo{order:1}.pf-name{order:2;margin-top:14px}.pf-favs{order:3}
+  .pf-bio{order:4;margin-top:4px}.pf-side>.rv-sec{order:5;margin-top:2px}.pf-main>.lg-h,.pf-main>.lgwall{order:6}.pf-main>.season-panel{order:7}
   .pf-side .rv-row{flex-direction:row;flex-wrap:wrap}.pf-side .rv-card{flex:1 1 100%}.pf-side .rv-mini{width:auto;flex:1 1 auto}
 }
 
@@ -2268,24 +2274,24 @@ const IMG = {"wutang-2015-trade": "img/wutang-2015-trade.jpg", "dilapi": "img/di
 const CUT = {"jerry": "img/cut/jerry.webp", "kyle": "img/cut/kyle.webp", "rod": "img/cut/rod.webp", "squirm": "img/cut/squirm.webp", "ghost": "img/cut/ghost.webp", "duane": "img/cut/duane.webp", "jordan": "img/cut/jordan.webp", "fluff": "img/cut/fluff.webp", "peanut": "img/cut/peanut.webp", "quincy": "img/cut/quincy.webp", "dylan": "img/cut/dylan.webp", "keeves": "img/cut/keeves.webp", "skelly": "img/cut/skelly.webp", "vicente": "img/cut/vicente.webp", "dilapi": "img/cut/dilapi.webp", "lucas": "img/cut/lucas.webp", "mateus": "img/cut/mateus.webp", "charles": "img/cut/charles.webp"};
 
 const OWNERS = {
-  kyle:{name:"Kyle Klugewicz",nick:"",favs:["De'Von Achane","Mike Evans","Julio Jones"],bio:["Three titles, tied for the most in league history", "Won at 10-2 as the NYC Klugeys in 2017, and at 11-2 in 2023 after trading all autumn", "Won again in 2025 from a 7-6 record, after landing De'Von Achane in week one and Jaylen Waddle in November", "Right around .500 between titles, so it is usually title or bust", "The second-busiest trader in league history, and the owner most likely to rebuild his roster mid-season", "Commissioner from 2018 to 2024, the first five years alongside Charles", "Has played every season"]},
-  charles:{name:"Charles Lorenzo",nick:"",favs:["Alvin Kamara","Tyreek Hill","Jalen Hurts","Kareem Hunt"],bio:["Three titles: back-to-back in 2019 and 2020, then 2022", "Traded his way to all three: 15 deals in 2019, and 15 more in 2022, the year he landed Justin Jefferson", "The busiest trader in league history", "One of the best win rates in the league, with no Sackos and a top-two regular season in five of his seven ESPN years", "Went 12-1 in 2016 and lost the final to Duane", "His teams almost always go by some version of Sal's Chickens", "Co-commissioner from 2018 to 2022, then sat out 2023"]},
-  fluff:{name:"Jack Duffy",nick:"Floof / Fluff",favs:["James Robinson","George Pickens"],bio:["The best career win rate in the league", "The only owner to go from Sacko to champion: he took the first Sacko in 2016, then won the 2018 title", "Went a league-best 9-3 in 2018 with 1,806.76 points, still the highest regular-season total on record", "Has finished first in the regular season three times, but has only the one ring", "Famous for not trading", "Sat out 2024, still angry that the league vetoed his 2023 trade with Kad", "Also known for sexualizing Squirm too much"]},
-  squirm:{name:"Sean Woram",nick:"Squirm / Old Hickory",favs:["Christian McCaffrey","Derrick Henry","Amon-Ra St. Brown"],bio:["The 2021 champion, as #dicksoutfor Dolan", "That year he made a five-player blockbuster, sending Aaron Jones and Tyreek Hill to Kyle for Nick Chubb, Stefon Diggs and Mike Evans", "Then flipped Chubb and Diggs in December for Ezekiel Elliott, Mark Ingram and Chris Godwin, and rode that roster to the title", "One of the steadiest owners in the league: a winning career record, a top-four regular season in six of eight ESPN years, and no Sackos", "Had the best regular season of 2025", "Trades now and then", "Has played every season"]},
-  lucas:{name:"Lucas Pace",nick:"",bio:["The founding commissioner in 2016 and 2017, and back in the chair for 2026", "One of the lowest win rates in the league", "Two Sackos: a 3-10 year as Los Stogies in 2021, and a 5-8 year in 2024", "Reached the 2025 final, where he played nine and declared \"Nine is my guy\"", "Rarely trades", "Sat out 2022 to study abroad in London"]},
-  quincy:{name:"Tommy Curran",nick:"Quincy",favs:["Drake Maye"],bio:["A major anal mongler who argues for sport", "Joined in 2018 and took the first Sacko of the ESPN era that year", "Took another Sacko in 2025, when he went 7-6 and still ended up with it", "His best year was 2022, when he finished first in the regular season", "Co-commissioner with Kyle in 2023", "A middle-of-the-pack career record and a moderate trader", "His team names double as an injury report"]},
-  dilapi:{name:"Chris DiLapi",nick:"",short:"DiLapi",bio:["The New York Noses, who started out as the Brklyn Noses in the 2016 founding season", "The league's biggest swing team: back-to-back Sackos in 2019 and 2020, then 11-2 in 2021, 2-11 in 2022, and first place again in 2024", "It all adds up to a record right around .500", "Missed the playoffs in each of his first five seasons, 2016 to 2020, before finally breaking through in 2021", "Trades a fair amount", "Commissioner in 2025"]},
-  peanut:{name:"Andrew Woram",nick:"Peanut / Kad",bio:["Squirm's cousin", "Owns the league's most elaborate team names: Dr. Kakofonus A. Dischord, Shivakamini Somakandarkram, The Yogurtlechefts, and sometimes three in one season", "Took the Sacko in 2017 and 2023", "Came closest to a title in 2020, when he went up 23.8 on Charles after the first week of the final, declared himself champion, and lost", "One of the league's more frequent traders, with a sub-.500 career record", "Sat out 2024, along with Fluff", "Was hit by a car before the 2026 season and is missing this year while he recovers; the league is hoping to have him back in 2027"]},
-  jordan:{name:"Jordan Cruz",nick:"",bio:["Joined in 2020 and has had a hard time of it", "The lowest win rate in the league, the 2022 Sacko, and no winning full season yet", "A 1-12 year in 2025 that the league will not let him forget", "Trades actively and cycles through team names, from Let Russ Carry My Team to Kelce's Kiddies to the Galaxy Liberators", "Sat out 2023"]},
-  dylan:{name:"Dylan Olivieri",nick:"",bio:["Lucas's roommate", "Joined in 2023 and won the title in his second season", "Made one trade on record, in 2024, and it was the right one: Travis Kelce, Chuba Hubbard, Devin Singletary and Tyrone Tracy Jr. from Kyle", "Barely trades otherwise", "Named his team Sultans of Squirm", "Loves Squirm and makes inappropriate comments about his body"]},
-  rod:{name:"Christian Rodriguez",nick:"Rod",bio:["The RodFather", "Played in 2017, then came back in 2022 and has been quietly good since", "A winning career record and two top-three regular seasons, including an 8-5 Wrangler Conference title in 2023 as MisoTrillerBoy", "Rarely trades", "Sat out 2025 and returned for 2026"]},
-  jerry:{name:"Jeremy Carroll",nick:"Jerry",bio:["Kyle's college roommate, whose team is blessed by Swiss Vinny", "Joined in 2022 as the Chicago Tittysquashers and went 9-4, a top-three regular season as a rookie, then became The Encino Men", "A winning record over his first three years, and a frequent trader", "Sat out 2025 and returned for 2026"]},
-  skelly:{name:"Sean Kelly",nick:"Skelly",bio:["Team Kelly, 2019 to 2021", "A winning owner whose best year was 9-3 in 2020", "Left the league to become a \"Pussy Doctor\""]},
-  mateus:{name:"Mateus Toppin",nick:"",bio:["Team Toppin, 2019", "One season, a 4-8 record, and six trades, which is a lot for one year"]},
-  duane:{name:"Duane Bernard",nick:"",bio:["The first champion", "His 2016 Emmustangs went 7-6, then beat Charles's 12-1 team 242 to 190 in the two-week final behind Andrew Luck, David Johnson and Travis Kelce", "That was his only season", "Received his championship pot during a basketball game at Chaminade High School, which was very suspicious"]},
-  keeves:{name:"Pat McKeever",nick:"Keeves",bio:["Played one season, 2017, as Patrick"]},
-  ghost:{name:"Adam Smith",nick:"Ghost",bio:["A friend the league met playing video games online", "Played in the unofficial 2015 Wu-Tang league, then came back about ten years later for the 2026 expansion as Vick's Vet Clinic"]},
-  vicente:{name:"Cristian Vicente",nick:"",short:"Vicente",bio:["Played one season, 2017, as Quleefie Beefies", "Tried to collude twice that year, and both trades were vetoed", "Hosted the 2017 draft at his summer house and did not invite Squirm, who once copied his homework and got him detention", "Just became an NYPD officer, so he'll probably be the one who arrests the Flamingo Men someday"]}
+  kyle:{name:"Kyle Klugewicz",nick:"",favs:["De'Von Achane","Mike Evans","Julio Jones"],bio:["Played every season","Commissioner from 2018–2024","Three titles, tied for most","2nd busiest trader of all time","2017: Champion at 10-2 as the NYC Klugeys, beating Vicente in the final","2023: Champion at 11-2, beating Jerry 265.7–246 in the final","2025: Rallied from 4-5 to the title, behind De'Von Achane from a September trade with Jordan","Title or bust: his first three playoff trips all ended in titles"]},
+  charles:{name:"Charles Lorenzo",nick:"",favs:["Alvin Kamara","Tyreek Hill","Jalen Hurts","Kareem Hunt"],bio:["Busiest trader of all time","Three titles, tied for most","Tied with Fluff for the best record, 81-46, and never a Sacko","Co-commissioner from 2018–2022, then sat out 2023","2016: Went 12-1, then lost the two-week final to Duane","2019: Champion after 15 trades, beating Squirm 304.2–249 in the final","2020: Repeated, rallying from 23.8 down after week one of the final to beat Peanut","2022: Champion again, going 9-1 after trading for Justin Jefferson","Teams are usually some version of Sal's Chickens"]},
+  fluff:{name:"Jack Duffy",nick:"Floof / Fluff",favs:["James Robinson","George Pickens"],bio:["Tied with Charles for the best record, 81-46","The only owner with both a Sacko and a title","2016: Took the league's first Sacko","2018: Champion at 9-3, with a regular-season record 1,806.76 points","2026: 13-1, the best record in league history","Six playoff trips and four first-place regular seasons, but just one title","Sat out 2024, still mad the league vetoed his 2023 trade with Kad","Known for sexualizing Squirm too much"]},
+  squirm:{name:"Sean Woram",nick:"Squirm / Old Hickory",favs:["Christian McCaffrey","Derrick Henry","Amon-Ra St. Brown"],bio:["Played every season","A winning record, 75-65, and never a Sacko","2021: Champion as #dicksoutfor Dolan, rallying from 3-4 to beat 11-2 DiLapi in the final","2019, 2022, 2024: Lost the final, twice to Charles and once to Dylan","2025: Best regular season in the league, then lost the semifinal to Lucas by 2.8","Seven playoff trips, but just one title"]},
+  lucas:{name:"Lucas Pace",nick:"",bio:["Founding commissioner in 2016 and 2017, and back in the chair for 2026","Rarely trades","2021: Took the Sacko at 3-10 as Los Stogies","2024: Took another Sacko at 5-8","2025: Reached the final, played nine, declared \"Nine is my guy\", and lost to Kyle","Sat out 2022 to study abroad in London"]},
+  quincy:{name:"Tommy Curran",nick:"Quincy",favs:["Drake Maye"],bio:["Joined in 2018","Co-commissioner with Kyle in 2023","2018: Took the Sacko as a rookie","2022: First in the regular season at 9-4, then lost the semifinal to Squirm","2025: Took the Sacko despite going 7-6","Three semifinal trips, but never reached a final","A major anal mongler who argues for sport","Team names double as an injury report"]},
+  dilapi:{name:"Chris DiLapi",nick:"",short:"DiLapi",bio:["Played every season","Commissioner in 2025","4th busiest trader of all time","The Noses since the 2016 founding season","Missed the playoffs in each of his first five seasons","2019, 2020: Back-to-back Sackos","2021: 11-2 with 1,804.68 points, then lost the final to Squirm by 16.7","2022: Fell to 2-11, last in the league","2024: First in the regular season, then lost the semifinal to Squirm"]},
+  peanut:{name:"Andrew Woram",nick:"Peanut / Kad",bio:["Squirm's cousin","3rd busiest trader of all time","The league's most elaborate team names, like Dr. Kakofonus A. Dischord","2017 and 2023: Took the Sacko","2020: Went up 23.8 on Charles after week one of the final, declared himself champion, and lost","Sat out 2024 with Fluff","Hit by a car before 2026 and sitting out to recover; the league hopes to have him back in 2027"]},
+  jordan:{name:"Jordan Cruz",nick:"",bio:["Joined in 2020","Lowest win rate among regulars, 28-50","5th busiest trader of all time","2022: Took the Sacko after trading Justin Jefferson to Charles","2025: Went 1-12, losing his first 12 games","2026: 8-6, his first winning season and first playoff trip","Sat out 2023"]},
+  dylan:{name:"Dylan Olivieri",nick:"",bio:["Lucas's roommate","Joined in 2023","2024: Champion in his second season, going 6-2 after trading for Travis Kelce and Chuba Hubbard from Kyle","Barely trades","Named his team Sultans of Squirm","Makes inappropriate comments about Squirm's body"]},
+  rod:{name:"Christian Rodriguez",nick:"Rod",bio:["Played in 2017, then came back in 2022","2023 and 2024: Went 8-5 both years and lost in the semifinals","Rarely trades","Sat out 2025 and returned for 2026"]},
+  jerry:{name:"Jeremy Carroll",nick:"Jerry",bio:["Kyle's college roommate, whose team is blessed by Swiss Vinny","Joined in 2022","A winning record, 28-25","2022: 9-4 as a rookie, then lost the semifinal to Charles","2023: Reached the final as The Encino Men, losing to Kyle 265.7–246","Sat out 2025, then made the playoffs on his return in 2026"]},
+  skelly:{name:"Sean Kelly",nick:"Skelly",bio:["Team Kelly, 2019–2021","A winning record, 21-16","2020: Went 9-3, then lost the semifinal to Peanut","Left the league to become a \"Pussy Doctor\""]},
+  mateus:{name:"Mateus Toppin",nick:"",bio:["One season, 2019, as Team Toppin","Went 4-8 with six trades, a lot for one year"]},
+  duane:{name:"Duane Bernard",nick:"",bio:["The first champion, in his only season","2016: Went 7-6, then beat Charles's 12-1 team 242–190 in the two-week final","Got his pot at a Chaminade High School basketball game, which was very suspicious"]},
+  keeves:{name:"Pat McKeever",nick:"Keeves",bio:["Played one season, 2017, as Patrick, and went 1-11"]},
+  ghost:{name:"Adam Smith",nick:"Ghost",bio:["A friend the league met playing video games online","Played in the unofficial 2015 Wu-Tang league","Came back about ten years later for the 2026 expansion as Vick's Vet Clinic"]},
+  vicente:{name:"Cristian Vicente",nick:"",short:"Vicente",bio:["Played one season, 2017, as Quleefie Beefies","2017: Went 9-3, then lost the final to Kyle","Tried to collude twice; both trades were vetoed","Hosted the 2017 draft and didn't invite Squirm, who once copied his homework and got him detention","Now an NYPD officer, so he'll probably arrest the Flamingo Men someday"]}
 };
 const ORDER=["kyle","charles","fluff","squirm","dilapi","quincy","lucas","peanut","rod","jerry","dylan","jordan","skelly","mateus","duane","keeves","ghost","vicente"];
 
@@ -3973,7 +3979,7 @@ function logoWall(o,names,yrs){
   // a timeline runs oldest to newest, with the years sat out in between
   const line=[];for(let y=Math.min(...yrs);y<=Math.max(...yrs);y++)line.push(list.find(x=>x.y===y)||{y});
   return `<h3 class="lg-h" id="lgH">Pick a season:</h3><div class="lgwall" role="group" aria-labelledby="lgH">${line.map(({y,r,all})=>{if(!all)return `<div class="lg-gap"><span>Did not play</span><span class="lg-d" aria-hidden="true"></span><small>${y}</small></div>`;const won=CHAMPS[y]?.o===o?", Champion":SACKOS[y]?.o===o?", Sacko":"";
-    return `<button type="button" class="lg" data-ty="${y}" aria-pressed="${y===teamYear}" aria-label="${y}: ${esc(all.join(" / "))}${r?`, ${r.w}-${r.l}${r.est?" estimated":""}`:""}${won}. Open this season.">${seasonLogo(o,y,all[0],"lg-i")}<b>${esc(all[0])}</b>${all.length>1?`<span class="lg-x">also ${esc(all.slice(1).join(" / "))}</span>`:""}<span class="lg-r">${r?`${r.w}-${r.l}${r.est?' <i>est.</i>':""}`:""}</span>${schMark(o,y,1)}<span class="lg-s" aria-hidden="true"></span><span class="lg-d" aria-hidden="true"></span><small>${y}</small></button>`}).join("")}</div>`}
+    return `<button type="button" class="lg" data-ty="${y}" aria-pressed="${y===teamYear}" aria-label="${y}: ${esc(all.join(" / "))}${r?`, ${r.w}-${r.l}${r.est?" estimated":""}`:""}${won}. Open this season.">${seasonLogo(o,y,all[0],"lg-i")}<b>${esc(all[0])}</b>${all.length>1?`<span class="lg-x">also ${esc(all.slice(1).join(" / "))}</span>`:""}<span class="lg-r">${r?`<span>${r.w}-${r.l}${r.est?' <i>est.</i>':""}</span>`:""}${schMark(o,y)}</span><span class="lg-s" aria-hidden="true"></span><span class="lg-d" aria-hidden="true"></span><small>${y}</small></button>`}).join("")}</div>`}
 function renderTeams(){
   const list=ORDER;
   const tp=$("#teamPicker"),tpx=tp.scrollLeft;
@@ -3989,19 +3995,18 @@ function renderTeams(){
   Object.entries(SACKOS).forEach(([y,c])=>{if(c.o===o&&!yrs.includes(+y))yrs.push(+y)});
   Object.entries(MV.rosters).forEach(([y,R])=>{if(R[o]&&!yrs.includes(+y))yrs.push(+y)});
   yrs.sort((a,b)=>b-a);if(teamYear==null||!yrs.includes(teamYear))teamYear=yrs[0]??null;teamYrs=yrs;
-  // the header (Kyle 2026-12-20): titles and Sackos as icons with the record and rivals under the photo; the name, a row of favorite players' faces and the bullets beside it
+  // the header (Kyle 2026-12-20): rivals under the photo; beside it the name with title and Sacko icons and the record, a "Favorites:" row of faces, then short bullets
   const cups=Object.keys(CHAMPS).filter(y=>CHAMPS[y]?.o===o).sort(),flush=Object.keys(SACKOS).filter(y=>SACKOS[y]?.o===o).sort();
   const ic=cups.length||flush.length?`<div class="pf-ic" role="img" aria-label="${[cups.length?`${cups.length} championship${cups.length>1?"s":""} (${cups.join(", ")})`:"",flush.length?`${flush.length} Sacko${flush.length>1?"s":""} (${flush.join(", ")})`:""].filter(Boolean).join(", ")}">${cups.map(y=>`<span class="pf-cup" title="${y} champion">♛</span>`).join("")}${flush.map(y=>`<span class="pf-sk" title="${y} Sacko">${sackoMark()||"🚽"}</span>`).join("")}</div>`:"";
   $("#profile").innerHTML=`<div class="profile">
    <div class="pf-side">
      <div class="pf-photo">${CS.CAREER[o]?`<button type="button" class="av-btn" data-career="${o}" aria-label="Play ${esc(short(o))}'s career movie">${av(o,"big")}<span class="av-play">▶ Career movie</span></button>`:av(o,"big")}${o==="peanut"||o==="squirm"?`<button type="button" class="cuz-btn" data-cuz="1"><img src="img/cuzzie-babies.jpg" alt="Squirm and Peanut as babies"><span><b>The Cuzzie Bowl</b><small>The cousins' rivalry</small></span></button>`:""}</div>
-     <div class="pf-stats">${ic}<div class="pf-rec">${t?`${t.w}-${t.l}`:"–"} <small>all-time</small></div></div>
      ${rivalCard(o)}
    </div>
    <div class="pf-main">
-     <div class="pf-name">${O.nick?`<span class="eyebrow">${esc(O.nick)}</span>`:""}<h2>${esc(O.name)}</h2></div>
-     <div class="pf-favs">${pfFavs(o).map(x=>`<span class="pl pf-face" data-pl="${esc(x[1])}" role="button" tabindex="0" title="${esc(x[1])}" aria-label="${esc(x[1])}">${pfFace(x[1],x[0])}</span>`).join("")}<button type="button" class="pf-more" aria-haspopup="dialog" aria-label="More about ${esc(short(o))}'s players" title="Favorites, most drafted, most rostered and most acquired"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
-     ${O.bio?.length?`<ul class="pf-bio">${O.bio.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
+     <div class="pf-name">${O.nick?`<span class="eyebrow">${esc(O.nick)}</span>`:""}<div class="pf-nrow"><h2>${esc(O.name)}</h2><div class="pf-stats">${ic}<div class="pf-rec">${t?`${t.w}-${t.l}`:"–"} <small>all-time</small></div></div></div></div>
+     <div class="pf-favs"><span class="pf-fl">Favorites:</span>${pfFavs(o).map(x=>`<span class="pl pf-face" data-pl="${esc(x[1])}" role="button" tabindex="0" title="${esc(x[1])}" aria-label="${esc(x[1])}">${pfFace(x[1],x[0])}</span>`).join("")}<button type="button" class="pf-more" aria-haspopup="dialog" aria-label="More about ${esc(short(o))}'s players" title="Favorites, most drafted, most rostered and most acquired"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
+     ${O.bio?.length?`<ul class="pf-bio">${O.bio.map(b=>`<li>${esc(b).replace(/^(\d{4}(?:(?:,| and)\s\d{4})*):/,'<b class="pf-y">$1:</b>')}</li>`).join("")}</ul>`:""}
      ${logoWall(o,names,yrs)}
      ${yrs.length?`<div class="season-panel"><div class="sh-row" id="seasonH"></div><div id="seasonDetail"></div></div>`:""}
    </div></div>`;
@@ -4064,12 +4069,12 @@ function renderSeasonDetail(){
     body=pk.length?pickupTable(pk.slice().reverse(),false):`<p class="muted">${espn?`No pickups in ${y}.`:`ESPN has no waiver history for ${y}.`}</p>`;
   } else body=`<div class="trades-list">${tr.slice().reverse().map(t=>tradeHTML(t,tradeScore(t))).join("")||`<p class="muted">No trades on record for ${y}.</p>`}</div>`;
   const story=STORIES[o]?.[y],pl=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
-  // the finish is the regular season place, or the Champion or Sacko mark in those years
-  const place=CHAMPS[y]?.o===o||SACKOS[y]?.o===o?schMark(o,y,1):rank?`<span title="${ordinal(rank)} of ${st.length} in the regular season">${ordinal(rank)}</span>`:"";
+  // the finish is the regular season place; a title or Sacko icon sits right beside the year instead (Kyle 2026-12-20)
+  const mk=schMark(o,y),place=rank?`<span title="${ordinal(rank)} of ${st.length} in the regular season">${ordinal(rank)}</span>`:"";
   const nums=[r?`${r.w}-${r.l}${r.est?' <span class="sh-x">est.</span>':""}`:"",r?.pts!=null?`${fmt(r.pts)} pts`:"",place,espn?pl(pk.length,"pickup"):"",pl(tr.filter(t=>t.st==="completed").length,"trade")].filter(Boolean);
   // one season means no timeline above, so the team and its logo sit beside the year (Kyle 2026-12-20)
   const solo=teamYrs.length<2,tn=solo?seasonNames(o,y):null;
-  $("#seasonH").innerHTML=`<h3 class="lg-h">${y} season</h3>${solo?`<span class="sh-tm">${seasonLogo(o,y,tn[0],"sh-i")}<b>${esc(tn[0])}</b>${tn.length>1?` <small>also ${esc(tn.slice(1).join(" / "))}</small>`:""}</span>`:""}${nums.length?`<span class="sh-st">${nums.map((v,i)=>`<span>${v}${i<nums.length-1?'<span class="sh-dot" aria-hidden="true">&nbsp;·</span>':""}</span>`).join(" ")}</span>`:""}`;
+  $("#seasonH").innerHTML=`<h3 class="lg-h sh-y">${y} season</h3>${mk?`<span class="sh-mk">${mk}</span>`:""}${solo?`<span class="sh-tm">${seasonLogo(o,y,tn[0],"sh-i")}<b>${esc(tn[0])}</b>${tn.length>1?` <small>also ${esc(tn.slice(1).join(" / "))}</small>`:""}</span>`:""}${nums.length?`<span class="sh-st">${nums.map((v,i)=>`<span>${v}${i<nums.length-1?'<span class="sh-dot" aria-hidden="true">&nbsp;·</span>':""}</span>`).join(" ")}</span>`:""}`;
   $("#seasonDetail").innerHTML=`${story?`<p class="sh-story">${esc(story)}</p>`:""}<div id="wrBanner"></div>
    ${CHAMPS[y]?.o===o?`<button type="button" class="got-bn" data-gc="${y}"><span class="gb-ic" aria-hidden="true">♛</span><span><b>The ${y} title story</b><small>${esc(GOT.title(y))}, told as ${esc(GOT.kind(y))}</small></span><span class="gb-play" aria-hidden="true">▶</span></button>`:SACKOS[y]?.o===o?`<button type="button" class="got-bn sk" data-gs="${y}"><span class="gb-ic" aria-hidden="true">🚽</span><span><b>The ${y} flush</b><small>${esc(short(o))} goes down the toilet</small></span><span class="gb-play" aria-hidden="true">▶</span></button>`:""}
    <div class="seg" role="group" aria-label="Show">${[["schedule","Schedule"],["stats","Stats"],["roster","Roster"],["pickups","Waiver pickups"],["trades","Trades"]].map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${k===teamView}">${l}</button>`).join("")}</div>
