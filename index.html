@@ -274,8 +274,9 @@ img.tl{display:inline-block;width:1.35em;height:1.35em;object-fit:cover;border-r
 @media (max-width:1180px){.dteam .tav{display:none}}@media (max-width:900px){.dteam .tav{display:inline-block}}
 .pl-team img.tl{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .stint .tav-f{border-color:var(--marble)}.plown .tav{--s:22px}.plown .tav-f{display:none}
-.lgwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}
-.lg{all:unset;box-sizing:border-box;display:grid;justify-items:center;align-content:start;gap:2px;min-width:0;padding:10px 6px 9px;border:1px solid var(--line);border-radius:var(--r);background:var(--slab);text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+/* one row that scrolls across at every width (Kyle 2026-12-20); the padding keeps the picked tile's glow from being cut off */
+.lgwall{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:4px 4px 10px;margin:0 -4px}
+.lg{all:unset;box-sizing:border-box;flex:0 0 124px;scroll-snap-align:start;display:grid;justify-items:center;align-content:start;gap:2px;min-width:0;padding:10px 6px 9px;border:1px solid var(--line);border-radius:var(--r);background:var(--slab);text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .lg:hover{border-color:var(--flamingo)}.lg:focus-visible{outline:2px solid var(--flamingo);outline-offset:2px}
 .lg[aria-pressed="true"]{border-color:var(--flamingo);box-shadow:0 0 0 3px var(--flamingo-soft)}
 .lg-i{width:64px;height:64px;margin-bottom:5px;border-radius:24%;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(0,0,0,.08)}
@@ -290,7 +291,7 @@ img.tl{display:inline-block;width:1.35em;height:1.35em;object-fit:cover;border-r
 .st-t th[scope="row"]{position:sticky;left:0;z-index:1;top:auto;font-size:.9rem;letter-spacing:0;color:var(--ink);background:var(--slab)}.st-t thead th:first-child{left:0;z-index:2}
 #statsOut{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}.st-t{font-size:.9rem}.st-t th,.st-t td{padding:9px 8px}.st-t thead th{letter-spacing:.04em}
 .st-t td,.st-t tbody th,.st-t tfoot th{font-variant-numeric:tabular-nums}.st-t tbody tr:last-child>*{border-bottom:1px solid var(--line)}.st-t tr.on>*{background:var(--flamingo-soft)}.st-t tfoot>tr>*,.st-t tfoot th[scope="row"]{font-weight:700;border-bottom:0;background:var(--stone)}
-@media (max-width:640px){.lgwall{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding-bottom:6px}.lg{flex:0 0 108px;scroll-snap-align:start}}
+@media (max-width:640px){.lg{flex-basis:108px}}
 @media (max-width:640px){.who .tav{--s:30px}}@media (max-width:560px){.toproster .hd .tav{--s:40px}}
 .nm-short{display:none}
 .crown{color:var(--gold);font-size:1.35rem;line-height:1;letter-spacing:.05em}
