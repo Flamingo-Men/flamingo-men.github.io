@@ -138,5 +138,44 @@ t=t.replace('/*SACKOBR*/',open(os.path.join(root,'data','sacko.json')).read() if
 t=t.replace('/*DIVISIONS*/',open(os.path.join(root,'data','divisions.json')).read() if os.path.exists(os.path.join(root,'data','divisions.json')) else '{}')
 # week-by-week facts behind the Game of Thrones title stories and the Sacko walks of shame, from src/thrones.py
 t=t.replace('/*THRONES*/',open(os.path.join(root,'data','thrones.json')).read() if os.path.exists(os.path.join(root,'data','thrones.json')) else '{}')
+# The players each owner kept coming back to (Kyle 2026-12-20), for the Teams tab's players pop-up: most weeks on the roster (a 2016 or 2017
+#  season, which has no weekly rosters, counts as 13 weeks),
+#  acquired more than once in trades and pickups, and the numbers behind each favorite player listed in OWNERS. Kickers and defenses are left out.
+#  Each row is [espn id, name, seasons on the roster, weeks on it, starts, trades in, pickups, draft years, years acquired].
+def ptop():
+    import collections,unicodedata,re
+    f=os.path.join(root,'data','players.json')
+    if not os.path.exists(f):return {}
+    PJ=json.load(open(f));P=PJ['p'];NM=PJ.get('names',{})
+    def pnorm(n):  # the page's pnorm
+        s=re.sub(r'[^\x00-\x7f]','',unicodedata.normalize('NFKD',str(n or ''))).lower()
+        s=re.sub(r'\b(jr|sr|ii|iii|iv|v)\b\.?','',s);s=re.sub(r'[^a-z ]','',s);return re.sub(r'\s+',' ',s).strip()
+    st=collections.defaultdict(dict)
+    def rec(o,pid):
+        if pid not in st[o]:st[o][pid]={'s':set(),'w':0,'g':0,'ro':0,'t':0,'a':0,'d':[],'ay':set(),'pk':9999}
+        return st[o][pid]
+    for pid,p in P.items():
+        if p.get('pos') in ('K','D/ST'):continue
+        for y,Y in p['y'].items():
+            for o,g in (Y.get('own') or {}).values():
+                r=rec(o,pid);r['s'].add(int(y));r['w']+=1;r['g']+=g or 0
+            for o in Y.get('roster') or []:r=rec(o,pid);r['s'].add(int(y));r['ro']+=1
+        for m in p['mv']:
+            if m['k']=='trade' and m.get('st')=='completed':r=rec(m['to'],pid);r['t']+=1;r['ay'].add(m['y'])
+            elif m['k']=='add':r=rec(m['o'],pid);r['a']+=1;r['ay'].add(m['y'])
+            elif m['k']=='draft':r=rec(m['o'],pid);r['d'].append(m['y']);r['pk']=min(r['pk'],m.get('pick') or 9999)
+    row=lambda pid,r:[int(pid),P[pid]['n'],sorted(r['s']),r['w'],r['g'],r['t'],r['a'],sorted(r['d']),sorted(r['ay'])]
+    favs={m.group(1):re.findall(r'"([^"]*)"',m.group(2)) for m in re.finditer(r'\n\s*(\w+):\{name:"[^"\n]*"[^\n]*?\bfavs:\[([^\]]*)\]',t)}
+    out={}
+    for o,R in st.items():
+        ros=sorted((x for x in R.items() if x[1]['s']),key=lambda x:(-(x[1]['w']+13*x[1]['ro']),-x[1]['g'],x[1]['pk'],P[x[0]]['n']))[:8]
+        acq=sorted((x for x in R.items() if x[1]['t']+x[1]['a']>1),key=lambda x:(-(x[1]['t']+x[1]['a']),-x[1]['t'],P[x[0]]['n']))[:8]
+        fv=[]
+        for n in favs.get(o,[]):
+            pid=str(NM.get(pnorm(n),''))
+            fv.append(row(pid,R[pid]) if pid in R else [None,n,[],0,0,0,0,[],[]])
+        out[o]={'r':[row(*x) for x in ros],'a':[row(*x) for x in acq],'f':fv}
+    return out
+t=t.replace('/*PTOP*/',json.dumps(ptop(),ensure_ascii=False,separators=(',',':')))
 open(os.path.join(root,'index.html'),'w').write(t)
 print('ok',len(t))
