@@ -511,7 +511,8 @@ details.fold:not([open])>summary{margin-bottom:0}
 .sch-y{margin:0 0 10px}
 .sch-y>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 2px;font-family:var(--f-data)}
 .sch-y>summary::-webkit-details-marker{display:none}
-.sch-y>summary b{font-size:1.05rem}.sch-y>summary span{color:var(--muted);font-size:.85rem}
+.sch-y>summary b{font-size:1.05rem}.sch-y>summary>span{color:var(--muted);font-size:.85rem}
+.sch-y>summary>.sch-mk{color:var(--ink);font-weight:600}.sch-y>summary>.sch-mk.crown{color:var(--gold);line-height:inherit;letter-spacing:0}.sch-mk i{font-style:normal}.schms-p .sch-mk{margin-left:auto;font-size:1.05rem}
 .sch-y>summary::after{content:"";margin-left:auto;margin-right:8px;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
 .sch-y[open]>summary::after{transform:rotate(-135deg)}
 .sch-l{border:1px solid var(--line);border-radius:var(--r);background:var(--slab);overflow:hidden}
@@ -3810,11 +3811,14 @@ function schRounds(L){const out=[];L.forEach(x=>{const p=x.rd&&out.find(r=>r.rd=
 const schRec=G=>{const n=r=>G.filter(g=>g.res===r).length;return `${n("W")}-${n("L")}${n("T")?"-"+n("T"):""}`};
 document.addEventListener("click",e=>{const m=$("#schMs");if(m?.open&&!m.contains(e.target))m.open=false});
 document.addEventListener("keydown",e=>{const m=$("#schMs");if(e.key==="Escape"&&m?.open){m.open=false;m.querySelector("summary").focus()}});
+// a champion or Sacko mark for an owner's season (Kyle 2026-12-20); lab adds the word
+const schMark=(o,y,lab)=>{const [c,ic,w]=CHAMPS[y]?.o===o?[" crown","♛","Champion"]:SACKOS[y]?.o===o?["",sackoMark()||"🚽","Sacko"]:[];
+  return !w?"":lab?`<span class="sch-mk${c}"><i aria-hidden="true">${ic}</i> ${w}</span>`:`<span class="sch-mk${c}" role="img" aria-label="${w}" title="${w}">${ic}</span>`};
 // the Schedule view's filters and an empty list, which renderSched fills in
 function schHTML(o,y){if(schKey!==o+y){schKey=o+y;schSel=new Set(schYears(o).filter(x=>x===y));schT="all";schB="both";schV="all"}
   if(!schYears(o).length)return `<p class="muted">Weekly games from 2016 and 2017 weren't saved, so ${esc(short(o))} has no schedule to show.</p>`;
   const sel=(id,l,opts,x="")=>`<label for="${id}"${x}>${l}<select id="${id}">${opts}</select></label>`;
-  return `<div class="controls schctl"><div class="schms-f"><span id="schMsL">Seasons</span><details class="schms" id="schMs"><summary aria-labelledby="schMsL schMsT"><span id="schMsT"></span></summary><div class="schms-p" role="group" aria-label="Seasons to show"><label class="all"><input type="checkbox" value="all">All seasons</label>${schYears(o).map(x=>`<label><input type="checkbox" value="${x}">${x}</label>`).join("")}</div></details></div>${sel("schType","Games",'<option value="all">All games</option><option value="reg">Regular season</option><option value="post">Playoffs</option>')}${sel("schBr","Bracket",'<option value="both">Both</option><option value="po">Championship</option><option value="sk">Sacko</option>',' id="schBrL" hidden')}${sel("schOpp","Opponent",'<option value="all">Everyone</option>')}</div><div id="schOut" aria-live="polite"></div>`}
+  return `<div class="controls schctl"><div class="schms-f"><span id="schMsL">Seasons</span><details class="schms" id="schMs"><summary aria-labelledby="schMsL schMsT"><span id="schMsT"></span></summary><div class="schms-p" role="group" aria-label="Seasons to show"><label class="all"><input type="checkbox" value="all">All seasons</label>${schYears(o).map(x=>`<label><input type="checkbox" value="${x}">${x}${schMark(o,x)}</label>`).join("")}</div></details></div>${sel("schType","Games",'<option value="all">All games</option><option value="reg">Regular season</option><option value="post">Playoffs</option>')}${sel("schBr","Bracket",'<option value="both">Both</option><option value="po">Championship</option><option value="sk">Sacko</option>',' id="schBrL" hidden')}${sel("schOpp","Opponent",'<option value="all">Everyone</option>')}</div><div id="schOut" aria-live="polite"></div>`}
 async function renderSched(){const out=$("#schOut");if(!out)return;
   const run=++schRun,schO=current,ys=schYears(schO),want=ys.filter(y=>schSel.has(y)),every=want.length===ys.length;
   const who=o=>`${esc(OWNERS[o].name)}${OWNERS[o].nick?` (${esc(OWNERS[o].nick)})`:""}`,opt=(v,l,on)=>`<option value="${v}"${on?" selected":""}>${l}</option>`,byName=(a,b)=>OWNERS[a].name.localeCompare(OWNERS[b].name);
@@ -3850,7 +3854,7 @@ async function renderSched(){const out=$("#schOut");if(!out)return;
   const game=g=>g.k==="reg"?row(g.wk[0]):`<div class="sch-g ${g.k}">${g.rd?`<div class="sch-rd"><b>${esc(g.lab)}</b>${g.res&&g.wk.length>1?`<span>2-week total ${fmt(g.pf)} to ${fmt(g.pa)}</span><span class="sch-wl ${g.res}">${g.res}</span>`:""}</div>`:""}${ord(g.wk).map(row).join("")}</div>`;
   const yrs=got.slice().sort((a,b)=>b-a).map(y=>[y,G.filter(g=>g.y===y)]).filter(([,g])=>g.length),list=g=>`<div class="sch-l">${ord(g).map(game).join("")}</div>`;
   out.innerHTML=(miss.length?`<p class="muted">Games from ${miss.join(", ")} could not be loaded.</p>`:"")+(G.length?`<div class="sch-sum"><div><b>${cnt.length?schRec(G):"–"}</b><span>Record</span></div><div><b>${avg("pf")}</b><span>Points a week</span></div><div><b>${avg("pa")}</b><span>Allowed a week</span></div></div>`
-    +(want.length>1?yrs.map(([y,g],i)=>`<details class="sch-y"${want.length<=4||G.length<=40||!i?" open":""}><summary><b>${y}</b><span>${g.some(x=>x.res)?schRec(g):"Not final"}</span></summary>${list(g)}</details>`).join(""):list(G))
+    +(want.length>1?yrs.map(([y,g],i)=>`<details class="sch-y"${want.length<=4||G.length<=40||!i?" open":""}><summary><b>${y}</b>${schMark(schO,y,1)}<span>${g.some(x=>x.res)?schRec(g):"Not final"}</span></summary>${list(g)}</details>`).join(""):list(G))
     :miss.length?"":`<p class="muted">${esc(short(schO))} has no ${schT==="reg"?"regular season ":schT==="post"?(schB==="po"?"championship playoff ":schB==="sk"?"Sacko playoff ":"playoff "):""}games${schV!=="all"?` against ${esc(short(schV))}`:""} ${every&&ys.length>1?"since 2018":want.length<4?`in ${want.slice().reverse().join(", ")}`:"in those seasons"}.</p>`)
     +(nt.length?`<p class="muted" style="font-size:.78rem;margin:8px 0 0">${nt.join(" ")}</p>`:"");
   out.onclick=e=>{const b=e.target.closest(".sch-r");if(!b)return;const y=+b.dataset.y,w=+b.dataset.w;
