@@ -495,8 +495,8 @@ details.fold:not([open])>summary{margin-bottom:0}
 .game .gt.w .sc{color:var(--ink);font-weight:700}.game .gt.w b::after{content:" ◂";color:var(--gold);font-size:.8rem}
 .game .gmeta{display:flex;justify-content:space-between;gap:8px;padding:2px 14px 6px;font-family:var(--f-data);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .game.open{grid-column:1/-1}
-/* Schedules in Records (Kyle 2026-12-20): one tappable row per week, two-week playoff rounds boxed together */
-.schctl{margin-bottom:12px}
+/* Schedules in Teams (Kyle 2026-12-20): one tappable row per week, two-week playoff rounds boxed together */
+.schctl{margin:10px 0 12px}
 .sch-sum{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--slab)}
 .sch-sum div{display:grid}.sch-sum b{font-family:var(--f-data);font-size:1.2rem;font-variant-numeric:tabular-nums}.sch-sum span{font-size:.78rem;color:var(--muted)}
 .sch-y{margin:0 0 10px}
@@ -511,7 +511,7 @@ details.fold:not([open])>summary{margin-bottom:0}
 .sch-r:hover{background:var(--stone)}.sch-r:focus-visible{outline:2px solid var(--flamingo);outline-offset:-2px}
 .sch-r .av{width:26px;height:26px;font-size:.6rem;border-width:1px}.sch-r .tav{--s:28px}
 .sch-r .wk{font-family:var(--f-data);font-size:.8rem;color:var(--muted);white-space:nowrap}
-.sch-r .op{min-width:0}.sch-r .op b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sch-r .op{min-width:0}.sch-r .op b{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 .sch-r .op small{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;color:var(--muted);font-size:.78rem}
 .sch-r .pts{font-family:var(--f-data);font-size:.88rem;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .sch-r .pts small{display:block;color:var(--muted);font-size:.78rem}
@@ -2072,7 +2072,7 @@ button.plaque:hover .pl-frame,button.plaque:focus-visible .pl-frame{box-shadow:0
 <!-- MOVES -->
 <section class="hall" id="hall-records"><div class="wrap">
   <div class="hall-head"><span class="eyebrow">The Agora</span><h2>Records</h2>
-  <p>League records, every team's schedule, the all-time and season standings, and every trade, veto and waiver pickup on record. The top 10 lists live on the <a href="#rankings">Rankings</a> tab.</p></div>
+  <p>League records, the all-time and season standings, and every trade, veto and waiver pickup on record. The top 10 lists live on the <a href="#rankings">Rankings</a> tab.</p></div>
   <div class="block" style="margin-top:0" id="medalBlock"><div class="block-head"><h2>The medal wall</h2></div>
     <div class="mwall-frame"><div class="mwall" id="medalWall">
       <div class="mwall-top"><ul class="mlegend" aria-label="What the metals mean"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="url(#mdMg)" stroke="#6e4e12"/><circle cx="10" cy="10" r="5.8" fill="url(#mdFg)"/></svg>Gold for glory</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="url(#mdMs)" stroke="#5a6372"/><circle cx="10" cy="10" r="5.8" fill="url(#mdFs)"/></svg>Silver for the odd ones</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="url(#mdMr)" stroke="#45200d"/><circle cx="10" cy="10" r="5.8" fill="url(#mdFr)"/><path d="M15.6 5.2l-2.4 2.3 1.1 1.3-2.6 2.2" fill="none" stroke="#2a1206" stroke-width="1"/></svg>Cracked rust for shame</li></ul><p class="mhint">Tap a medal for its plaque, or a name to light up their medals</p></div>
@@ -2101,16 +2101,6 @@ button.plaque:hover .pl-frame,button.plaque:focus-visible .pl-frame{box-shadow:0
       <linearGradient id="mdBan" x2="0" y2="1"><stop offset="0" stop-color="#2b3c68"/><stop offset="1" stop-color="#0f1731"/></linearGradient>
       <clipPath id="mdClip"><circle cx="50" cy="68" r="29.6"/></clipPath><clipPath id="mdDisk"><circle cx="50" cy="68" r="36"/></clipPath>
     </defs></svg>
-  </div>
-  <div class="block" id="schedBlock"><div class="block-head"><h2>Schedules</h2><span class="muted" id="schSub"></span></div>
-    <div class="controls schctl">
-      <label for="schTeam">Team<select id="schTeam"></select></label>
-      <label for="schSeason">Season<select id="schSeason"></select></label>
-      <label for="schType">Games<select id="schType"><option value="all">All games</option><option value="reg">Regular season</option><option value="post">Playoffs</option></select></label>
-      <label for="schBr" id="schBrL" hidden>Bracket<select id="schBr"><option value="both">Both</option><option value="po">Championship</option><option value="sk">Sacko</option></select></label>
-      <label for="schOpp">Opponent<select id="schOpp"></select></label>
-    </div>
-    <div id="schOut" aria-live="polite"></div>
   </div>
   <div class="block" id="allTimeBlock"><div class="block-head"><h2>All-time standings</h2></div>
   <p class="muted" style="margin:0 0 10px;font-size:.9rem;max-width:80ch">Regular season records and points from 2016 through the current season. 2026 counts every completed week, so the totals move each week. Trades include every completed trade on record, 2026 included. Click a column to sort.</p>
@@ -3400,7 +3390,7 @@ function histTrades(ids,manual){const v=manual?MANUAL_VETOES.filter(m=>m.y===201
   const n=(ids||[]).length+v.length;
   return `<details class="qfold trfold"><summary><span class="qf-t"><b>Trades mentioned</b><small>${n} trade${n===1?"":"s"}${v.length?`, ${v.length} vetoed`:""}</small></span><span class="chev" aria-hidden="true"></span></summary><div class="qf-body"><div class="trades-list">${(ids||[]).map(id=>tradeHTML(TR[id])).join("")}${v.map(m=>`<article class="trade vetoed"><div class="trade-top"><span>2017 season</span><span><span class="tag veto">✕ Vetoed</span></span></div><p style="margin:0">${esc(m.text.replace(/ Vetoed\.$/,""))} Trade details were not saved.</p></article>`).join("")}</div></div></details>`}
 const WEEKS={};let histWeek=null,openGame=null;
-// one saved week's game in the matchup pop-up, for History week by week and Records schedules. lab names the game; me puts that owner on the left
+// one saved week's game in the matchup pop-up, for History week by week and Teams schedules. lab names the game; me puts that owner on the left
 function openWeekGame(y,w,g,lab,me){const D=WEEKS[y],tm=id=>D.teams[id]||[null,"Team "+id],live=D.cur&&w>=D.cur,leg=g.leg,nmG=lab||g.tier,
     meta=nmG?`${nmG}${leg?`, week ${leg}`:""}`:"Regular season",bn=bowlName(y,w,tm(g.a.t)[0],tm(g.b.t)[0]);
   const fl=me&&tm(g.b.t)[0]===me,A=fl?g.b:g.a,B=fl?g.a:g.b,tot=g.tot&&(fl?[g.tot[1],g.tot[0]]:g.tot);
@@ -3769,11 +3759,12 @@ function renderStats(){
 }
 
 /* ---------- SCHEDULES (Kyle 2026-12-20) ----------
-   Records: one owner's games, by season (or all), by game type and by opponent. Every row opens that week's matchup pop-up.
+   Teams: the Schedule view of a team's season. It opens on the year picked for the team, and filters reach all seasons, a game type or
+   one opponent. Picking another team or year starts over on that year's full schedule. Every row opens that week's matchup pop-up.
    Kinds: reg, po (winners' bracket), sk (the Sacko bracket as History draws it: the Sacko game and the two games that feed it)
    and co (every other consolation game, which counts as neither). A two-week round is one game, decided by the two-week total.
    Weeks still being played and games not played yet are listed but never counted. ESPN's weekly games start in 2018. */
-let schO=(()=>{try{const o=localStorage.getItem("fm-sched");return OWNERS[o]&&schYears(o).length?o:"kyle"}catch(e){return "kyle"}})(),schY=null,schT="all",schB="both",schV="all",schRun=0;
+let schKey="",schAll=false,schT="all",schB="both",schV="all",schRun=0;
 function schYears(o){return Object.keys(S[o]?.seasons||{}).map(Number).filter(y=>y>=2018).sort((a,b)=>b-a)}
 // {"week|owner|owner": round name} for a season's Sacko bracket
 function schSacko(y,D){const key=(w,a,b)=>`${w}|${[a,b].sort().join("|")}`,out={},lose=m=>m.win?m[m.win==="a"?"b":"a"].o:null,so=SACKOS[y]?.o,R=SACKO_BR[y]?.rounds;
@@ -3808,18 +3799,22 @@ function schRounds(L){const out=[];L.forEach(x=>{const p=x.rd&&out.find(r=>r.rd=
   return out.map(r=>{const done=r.wk.every(x=>!x.live&&!x.next&&x.pf!=null&&x.pa!=null),pf=r.wk.reduce((a,x)=>a+(x.pf||0),0),pa=r.wk.reduce((a,x)=>a+(x.pa||0),0),d=Math.round((pf-pa)*100);
     return {...r,pf,pa,res:done?(d>0?"W":d<0?"L":"T"):""}})}
 const schRec=G=>{const n=r=>G.filter(g=>g.res===r).length;return `${n("W")}-${n("L")}${n("T")?"-"+n("T"):""}`};
-async function renderSched(){const run=++schRun,ys=schYears(schO);
-  if(schY===null)schY=ys[0];else if(schY!=="all"&&!ys.includes(schY))schY=ys[0];
+// the Schedule view's filters and an empty list, which renderSched fills in
+function schHTML(o,y){if(schKey!==o+y){schKey=o+y;schAll=false;schT="all";schB="both";schV="all"}
+  if(!schYears(o).length)return `<p class="muted">Weekly games from 2016 and 2017 weren't saved, so ${esc(short(o))} has no schedule to show.</p>`;
+  const sel=(id,l,opts,x="")=>`<label for="${id}"${x}>${l}<select id="${id}">${opts}</select></label>`;
+  return `<div class="controls schctl">${sel("schSeason","Show",`<option value="year">${y} season</option><option value="all">All seasons</option>`)}${sel("schType","Games",'<option value="all">All games</option><option value="reg">Regular season</option><option value="post">Playoffs</option>')}${sel("schBr","Bracket",'<option value="both">Both</option><option value="po">Championship</option><option value="sk">Sacko</option>',' id="schBrL" hidden')}${sel("schOpp","Opponent",'<option value="all">Everyone</option>')}</div><div id="schOut" aria-live="polite"></div>`}
+async function renderSched(){const out=$("#schOut");if(!out)return;
+  const run=++schRun,schO=current,schY=schAll?"all":teamYear,ys=schYears(schO);
   const who=o=>`${esc(OWNERS[o].name)}${OWNERS[o].nick?` (${esc(OWNERS[o].nick)})`:""}`,opt=(v,l,on)=>`<option value="${v}"${on?" selected":""}>${l}</option>`,byName=(a,b)=>OWNERS[a].name.localeCompare(OWNERS[b].name);
-  $("#schTeam").innerHTML=Object.keys(S).filter(o=>OWNERS[o]&&schYears(o).length).sort(byName).map(o=>opt(o,who(o),o===schO)).join("");
-  $("#schSeason").innerHTML=opt("all","All seasons",schY==="all")+ys.map(y=>opt(y,y,y===schY)).join("");
-  $("#schType").value=schT;$("#schBr").value=schB;$("#schBrL").hidden=schT!=="post";
-  $("#schTeam").onchange=e=>{schO=e.target.value;if(schV===schO)schV="all";try{localStorage.setItem("fm-sched",schO)}catch(x){}renderSched()};
-  $("#schSeason").onchange=e=>{schY=e.target.value==="all"?"all":+e.target.value;renderSched()};
+  $("#schSeason").value=schAll?"all":"year";$("#schType").value=schT;$("#schBr").value=schB;$("#schBrL").hidden=schT!=="post";
+  $("#schSeason").onchange=e=>{schAll=e.target.value==="all";renderSched()};
   $("#schType").onchange=e=>{schT=e.target.value;renderSched()};
   $("#schBr").onchange=e=>{schB=e.target.value;renderSched()};
   $("#schOpp").onchange=e=>{schV=e.target.value;renderSched()};
-  const want=schY==="all"?ys:[schY],out=$("#schOut");
+  if(!schAll&&!ys.includes(schY)){$("#schOpp").innerHTML=opt("all","Everyone",1);schV="all";
+    out.innerHTML=`<p class="muted">${schY<2018?`Weekly games from ${schY} weren't saved.`:`${esc(short(schO))} has no games on file for ${schY}.`} Pick All seasons to see ${esc(short(schO))}'s games since 2018.</p>`;return}
+  const want=schY==="all"?ys:[schY];
   // the current season also needs the home page's dashboard.json (playoff seeds, games not played yet); without it, saved games still show
   const dash=!DASH&&want.includes(ALL_YEARS[ALL_YEARS.length-1]);
   if(dash||want.some(y=>!WEEKS[y])){out.innerHTML='<p class="muted">Loading games…</p>';
@@ -3835,7 +3830,6 @@ async function renderSched(){const run=++schRun,ys=schYears(schO);
   if(left)nt.push(`${pl(left,"consolation game")} outside both brackets ${left===1?"is":"are"} left out. Pick All games to see ${left===1?"it":"them"}.`);
   if(G.some(g=>!g.res))nt.push("Games that aren't final don't count in the record yet.");
   if(schY==="all"&&Object.keys(S[schO].seasons).some(y=>y<2018))nt.push("Weekly games from 2016 and 2017 weren't saved, so this starts in 2018.");
-  $("#schSub").textContent=`${short(schO)}${schV!=="all"?` vs ${short(schV)}`:""}, ${schY==="all"?"all seasons":schY}`;
   const row=x=>{const t=x.next?null:x.pf>x.pa?"W":x.pf<x.pa?"L":"T",bn=bowlTag(x.y,x.w,schO,x.v),two=x.rd,tn=x.tn||(LIVE[x.v]?.team)||short(x.v);
     return `<button type="button" class="sch-r" data-y="${x.y}" data-w="${x.w}" ${x.next?`data-v="${x.v}"`:`data-i="${x.i}"`} data-lab="${esc(x.lab)}" aria-haspopup="dialog" aria-label="${x.y} week ${x.w} against ${esc(short(x.v))}, open matchup"><span class="wk">Wk ${x.w}</span>${tav(x.v,x.y)}<span class="op"><b>${esc(tn)}</b><small>${esc(short(x.v))}${x.lab&&!two?` <span class="tag">${esc(x.lab)}</span>`:""}${bn}</small></span><span class="pts">${x.next?"<small>Not final</small>":`${fmt(x.pf)}<small>${fmt(x.pa)}</small>`}</span><span class="sch-wl ${!two&&!x.live&&t||""}">${!two&&!x.live&&t||""}</span><span class="go" aria-hidden="true">›</span></button>`};
   const game=g=>g.k==="reg"?row(g.wk[0]):`<div class="sch-g ${g.k}">${g.rd?`<div class="sch-rd"><b>${esc(g.lab)}</b>${g.res&&g.wk.length>1?`<span>2-week total ${fmt(g.pf)} to ${fmt(g.pa)}</span><span class="sch-wl ${g.res}">${g.res}</span>`:""}</div>`:""}${g.wk.map(row).join("")}</div>`;
@@ -3930,7 +3924,7 @@ function renderTeams(){
   $("#profile").querySelector("[data-career]")?.addEventListener("click",e=>openCareer(e.currentTarget.dataset.career));
   $("#profile").querySelector("[data-cuz]")?.addEventListener("click",openCuzzie);
 }
-let teamView="roster";
+let teamView="schedule";
 function rosterTable(pl,espn){const how=h=>h?`<span class="rbadge">${esc(h)}</span>`:"";
   return `<div class="tablebox"><table class="mtable"><thead><tr><th>Slot</th><th>Player</th><th>Finish</th>${espn?'<th>Acquired</th><th class="num">Lineup pts</th>':'<th>Acquired</th>'}</tr></thead><tbody>${pl.map(p=>`<tr><td class="num">${esc(p[0]||p[2]||"")}</td><td>${pn(p[1])} <span class="muted">${esc(p[0]&&p[2]&&p[0]!==p[2]?p[2]:"")}</span></td><td class="num">${p[5]?`${p[5][0]}${p[5][1]}`:'<span class="muted">–</span>'}</td><td>${how(p[3])}</td>${espn?`<td class="num">${fmt(p[4])}</td>`:""}</tr>`).join("")}</tbody></table></div>`}
 function renderSeasonDetail(){
@@ -3941,7 +3935,8 @@ function renderSeasonDetail(){
   let finish=CHAMPS[y]?.o===o?"♛ Champion":SACKOS[y]?.o===o?`${sackoMark()} Sacko`:rank?`${rank} of ${st.length} (reg. season)`:"–";
   const R=MV.rosters[y]?.[o],espn=MV.seasons[y]==="espn",pk=MV.moves.filter(m=>m.y===y&&m.o===o&&m.add);
   let body="";
-  if(teamView==="roster"){
+  if(teamView==="schedule")body=schHTML(o,y);
+  else if(teamView==="roster"){
     if(!R)body=`<p class="muted">No roster on file for ${y}.</p>`;
     else if(espn)body=`<p class="muted" style="margin:0;font-size:.85rem">Final ${y} roster from ESPN${y===2026?" (season in progress)":""}. Lineup pts are the points each player scored in this team's starting lineup that season.</p>${rosterTable(R.players,true)}`;
     else body=(R.snap?`<p class="muted" style="margin:0;font-size:.85rem"><span class="rbadge">Rebuilt</span> ${esc(R.snap.note)}</p>${rosterTable(R.snap.players,false)}`:"")
@@ -3952,9 +3947,10 @@ function renderSeasonDetail(){
   const story=STORIES[o]?.[y];
   $("#seasonDetail").innerHTML=`<div id="wrBanner"></div>${story?`<div class="story"><div class="eyebrow">How ${y} went</div><p>${esc(story)}</p></div>`:""}<div class="facts">${fact("Team",tlogo(o,y)+(nm?esc([...nm].join(" / ")):(R?.team?esc(R.team):"–"))+(subName(o,y)?`<small class="tn2">${esc(subName(o,y))}</small>`:""))}${fact("Record",r?`${r.w}-${r.l}`:"–")}${fact("Points",r?fmt(r.pts):"–")}${fact("Finish",finish)}${espn?fact("Pickups",pk.length):""}${fact("Trades",tr.filter(t=>t.st==="completed").length)}</div>
    ${CHAMPS[y]?.o===o?`<button type="button" class="got-bn" data-gc="${y}"><span class="gb-ic" aria-hidden="true">♛</span><span><b>The ${y} title story</b><small>${esc(GOT.title(y))}, told as ${esc(GOT.kind(y))}</small></span><span class="gb-play" aria-hidden="true">▶</span></button>`:SACKOS[y]?.o===o?`<button type="button" class="got-bn sk" data-gs="${y}"><span class="gb-ic" aria-hidden="true">🚽</span><span><b>The ${y} flush</b><small>${esc(short(o))} goes down the toilet</small></span><span class="gb-play" aria-hidden="true">▶</span></button>`:""}
-   <div class="seg" role="group" aria-label="Show">${[["roster","Roster"],["pickups","Waiver pickups"],["trades","Trades"]].map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${k===teamView}">${l}</button>`).join("")}</div>
+   <div class="seg" role="group" aria-label="Show">${[["schedule","Schedule"],["roster","Roster"],["pickups","Waiver pickups"],["trades","Trades"]].map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${k===teamView}">${l}</button>`).join("")}</div>
    ${body}`;
   $("#seasonDetail .seg").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;teamView=b.dataset.v;renderSeasonDetail()};
+  if(teamView==="schedule")renderSched();
   wrBanner(o,y);
   document.querySelectorAll("#profile .lg").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ty===y?"true":"false"));
 }
@@ -6584,7 +6580,7 @@ function renderPlayer(){const r=PLAYERS.p[plCur],ys=Object.keys(r.y).map(Number)
   $("#plBody").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;plYear=b.dataset.y==="all"?"all":+b.dataset.y;renderPlayer();$("#plDlg").scrollTop=0}}
 
 /* ---------- SEARCH ---------- */
-const PAGES=[["Home","#home","Front page"],["History","#history","Eras, brackets, draft boards, weekly matchups"],["Draft boards","#drafts","Every draft board, in History"],["Teams","#teams","Owner profiles"],["Records","#records","League records, schedules, stats, all-time and season standings, all moves"],["Rankings","#rankings","Power, drafting, trading, waivers, top 10 trade rapes, pickups, worst drops and seasons"],["Champions","#champions","Every title"],["Sackos","#sackos","Every last place"],["Rules","#rules","League rules, commissioners and votes"]];
+const PAGES=[["Home","#home","Front page"],["History","#history","Eras, brackets, draft boards, weekly matchups"],["Draft boards","#drafts","Every draft board, in History"],["Teams","#teams","Owner profiles, schedules, rosters"],["Records","#records","League records, stats, all-time and season standings, all moves"],["Rankings","#rankings","Power, drafting, trading, waivers, top 10 trade rapes, pickups, worst drops and seasons"],["Champions","#champions","Every title"],["Sackos","#sackos","Every last place"],["Rules","#rules","League rules, commissioners and votes"]];
 let sSel=0,sItems=[];
 function goTeam(o){current=o;teamYear=null;if(location.hash==="#teams")route();else location.hash="#teams"}
 function goYear(y){histYear=y;histMode="year";histWeek=null;openGame=null;if(location.hash==="#history")route();else location.hash="#history"}
@@ -6610,7 +6606,7 @@ $("#q").addEventListener("keydown",e=>{const bs=[...$("#sres").querySelectorAll(
 $("#sres").addEventListener("mousedown",e=>{const b=e.target.closest("[data-i]");if(!b)return;e.preventDefault();searchPick(+b.dataset.i)});
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("#sres").hidden=true});
 
-const ROUTES={home:renderHome,history:renderHistory,teams:renderTeams,records:()=>{renderRecords();renderSched();renderStats();renderTrades()},rankings:()=>{renderRankings();renderTopLists()},champions:renderChamps,sackos:renderSackos,rules:renderRules};
+const ROUTES={home:renderHome,history:renderHistory,teams:renderTeams,records:()=>{renderRecords();renderStats();renderTrades()},rankings:()=>{renderRankings();renderTopLists()},champions:renderChamps,sackos:renderSackos,rules:renderRules};
 // Old tabs (Kyle 2026-11-18): Stats folded into Records, Drafts into History's year view, Records' top lists into Rankings.
 // Old links land on the new spot: [new tab, element to scroll to, setup]
 const OLD_TABS={trades:["records"],moves:["records"],stats:["records","#allTimeBlock"],drafts:["history","#draftFold",()=>{histMode="year";if(!DRAFTS[histYear])histYear=Math.max(...Object.keys(DRAFTS).map(Number));histWeek=null;openGame=null}],toplists:["rankings","#topLists"]};
