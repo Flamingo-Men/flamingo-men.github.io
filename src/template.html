@@ -294,7 +294,6 @@ img.tl{display:inline-block;width:1.35em;height:1.35em;object-fit:cover;border-r
 .lg small,.lg-gap small{line-height:1.4;font-family:var(--f-data);font-size:1rem;font-weight:600;color:var(--ink)}.lg-gap small{font-weight:400;color:var(--muted)}
 .lg b{font-size:.84rem;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lg-x{font-size:.7rem;line-height:1.2;color:var(--muted);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lg-note{margin:6px 0 0;font-size:.82rem}
 .lg-h{margin:18px 0 10px;font-family:var(--f-display);font-weight:400;font-size:1.6rem;line-height:1.15}
 .lg-r{font-family:var(--f-data);font-size:.95rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:3px}.lg-r i{font-style:normal;font-weight:400;font-size:.72rem;color:var(--muted)}
 .lg .sch-mk,.st-t .sch-mk{font-size:.84rem;font-weight:600;white-space:nowrap}.lg .sch-mk.crown,.st-t .sch-mk.crown{line-height:1.5;letter-spacing:0}.st-t .sch-mk.crown{font-size:.95rem}.lg .sk-ic,.st-t .sk-ic{height:20px;margin:0}
@@ -437,7 +436,13 @@ select{font:inherit;font-family:var(--f-body);font-size:1rem;padding:8px 10px;bo
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{background:var(--flamingo-soft);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:.9rem}
 .chip small{font-family:var(--f-data);color:var(--flamingo);margin-left:4px}
-.season-panel{border-top:1px solid var(--line);margin-top:18px;padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.season-panel{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+/* the season's title with its numbers beside it in a smaller font, and its story right under (Kyle 2026-12-20) */
+.sh-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}.sh-row .lg-h{margin:0}
+.sh-st{font-family:var(--f-data);font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.5}.sh-st>span{white-space:nowrap}
+.sh-dot,.sh-x{color:var(--muted)}.sh-x{font-size:.8em}
+.sh-st .sch-mk{font-size:inherit;font-weight:600;letter-spacing:0;line-height:inherit}.sh-st .sk-ic{height:18px;margin:0;vertical-align:-3px}
+.sh-story{margin:0 0 14px;max-width:75ch;line-height:1.55}
 
 /* drafts & champions */
 .boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -3917,13 +3922,10 @@ function logoWall(o,names,yrs){
   list.forEach(x=>{if(!x.all.length)x.all.push(short(o))});
   if(!list.length)return "";
   const ini=n=>n.replace(/[^A-Za-z0-9 ]/g," ").split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"?";
-  const early=list.some(x=>x.y<2018&&!logoOf(o,x.y)),lost=list.some(x=>x.y>=2018&&!logoOf(o,x.y));
-  const why=early&&lost?" The 2016 and 2017 leagues are gone from ESPN and a few later logos are lost, so those seasons show initials.":early?" The 2016 and 2017 leagues are gone from ESPN, so those years show initials.":lost?" A few logos are lost, so those seasons show initials.":"";
   // a timeline runs oldest to newest, with the years sat out in between
   const line=[];for(let y=Math.min(...yrs);y<=Math.max(...yrs);y++)line.push(list.find(x=>x.y===y)||{y});
   return `<h3 class="lg-h" id="lgH">Pick a season:</h3><div class="lgwall" role="group" aria-labelledby="lgH">${line.map(({y,r,all})=>{if(!all)return `<div class="lg-gap"><span>Did not play</span><span class="lg-d" aria-hidden="true"></span><small>${y}</small></div>`;const L=logoOf(o,y),won=CHAMPS[y]?.o===o?", Champion":SACKOS[y]?.o===o?", Sacko":"";
-    return `<button type="button" class="lg" data-ty="${y}" aria-pressed="${y===teamYear}" aria-label="${y}: ${esc(all.join(" / "))}${r?`, ${r.w}-${r.l}${r.est?" estimated":""}`:""}${won}. Open this season.">${L?logoImg(L,"lg-i",ini(all[0])):`<span class="lg-i ph" aria-hidden="true">${esc(ini(all[0]))}</span>`}<b>${esc(all[0])}</b>${all.length>1?`<span class="lg-x">also ${esc(all.slice(1).join(" / "))}</span>`:""}<span class="lg-r">${r?`${r.w}-${r.l}${r.est?' <i>est.</i>':""}`:""}</span>${schMark(o,y,1)}<span class="lg-s" aria-hidden="true"></span><span class="lg-d" aria-hidden="true"></span><small>${y}</small></button>`}).join("")}</div>
-  <p class="muted lg-note">Logos are the ones each team used on ESPN that season.${why}</p>`}
+    return `<button type="button" class="lg" data-ty="${y}" aria-pressed="${y===teamYear}" aria-label="${y}: ${esc(all.join(" / "))}${r?`, ${r.w}-${r.l}${r.est?" estimated":""}`:""}${won}. Open this season.">${L?logoImg(L,"lg-i",ini(all[0])):`<span class="lg-i ph" aria-hidden="true">${esc(ini(all[0]))}</span>`}<b>${esc(all[0])}</b>${all.length>1?`<span class="lg-x">also ${esc(all.slice(1).join(" / "))}</span>`:""}<span class="lg-r">${r?`${r.w}-${r.l}${r.est?' <i>est.</i>':""}`:""}</span>${schMark(o,y,1)}<span class="lg-s" aria-hidden="true"></span><span class="lg-d" aria-hidden="true"></span><small>${y}</small></button>`}).join("")}</div>`}
 function renderTeams(){
   const list=ORDER;
   const tp=$("#teamPicker"),tpx=tp.scrollLeft;
@@ -3956,14 +3958,16 @@ function renderTeams(){
      ${drafted.length?`<div class="eyebrow" style="margin-bottom:6px">Keeps drafting · picked in more than one draft</div><div class="chips" style="margin-bottom:14px">${drafted.map(([p,ys])=>pchip(p,`<small>×${ys.length}</small>`,`Drafted in ${ys.join(", ")}`)).join("")}</div>`:""}
      ${fav.length?`<div class="eyebrow" style="margin-bottom:6px">Can't quit them · acquired more than once</div><div class="chips">${fav.map(([p,n])=>pchip(p.split("|")[0],`<small>×${n}</small>`,`Traded for ${n} times`)).join("")}</div>`:""}
      ${logoWall(o,names,yrs)}
-     ${yrs.length?`<div class="season-panel"><h3 class="lg-h" id="seasonH" style="margin:0"></h3><div id="seasonDetail"></div></div>`:""}
+     ${yrs.length?`<div class="season-panel"><div class="sh-row" id="seasonH"></div><div id="seasonDetail"></div></div>`:""}
    </div></div>`;
   $("#profile").querySelectorAll(".rv-sec [data-rv]").forEach(b=>b.onclick=()=>rvToggle(o,b.dataset.rv));
   if(yrs.length)renderSeasonDetail();
   // the timeline opens on the picked season; if the tab is still hidden and has no width, wait until it does
   {const w=$("#profile .lgwall"),go=()=>{const b=w.querySelector('[aria-pressed="true"]');if(!w.clientWidth)return false;if(b)w.scrollLeft+=b.getBoundingClientRect().left-w.getBoundingClientRect().left-(w.clientWidth-b.offsetWidth)/2;return true};
     if(w&&!go())new ResizeObserver((_,ob)=>{if(go())ob.disconnect()}).observe(w)}
-  $("#profile .lgwall")?.addEventListener("click",e=>{const b=e.target.closest("[data-ty]");if(!b||!yrs.includes(+b.dataset.ty))return;teamYear=+b.dataset.ty;renderSeasonDetail();$("#profile .season-panel")?.scrollIntoView({behavior:"smooth",block:"start"})});
+  $("#profile .lgwall")?.addEventListener("click",e=>{const b=e.target.closest("[data-ty]");if(!b||!yrs.includes(+b.dataset.ty))return;const d=$("#seasonDetail"),y0=scrollY;d.style.minHeight="";teamYear=+b.dataset.ty;renderSeasonDetail();
+    // the page stays where it is when a season is picked (Kyle 2026-12-20): a shorter season gets just enough room below it to keep the timeline in place
+    const lack=y0-(document.documentElement.scrollHeight-innerHeight);if(lack>0)d.style.minHeight=d.offsetHeight+lack+"px";if(scrollY!==y0)scrollTo(0,y0)});
   $("#profile").querySelector("[data-career]")?.addEventListener("click",e=>openCareer(e.currentTarget.dataset.career));
   $("#profile").querySelector("[data-cuz]")?.addEventListener("click",openCuzzie);
 }
@@ -4001,9 +4005,6 @@ function rosterTable(pl,espn){const how=h=>h?`<span class="rbadge">${esc(h)}</sp
 function renderSeasonDetail(){
   const o=current,y=teamYear,r=S[o]?.seasons[y],st=standings(y),rank=st.findIndex(x=>x.o===o)+1;
   const tr=uniqT(TR.filter(t=>t.s===y&&(t.a.o===o||t.b.o===o)));
-  const nm=teamNames(o)[y];
-  const fact=(l,v)=>`<div class="fact"><span class="eyebrow">${l}</span><b>${v}</b></div>`;
-  let finish=CHAMPS[y]?.o===o?"♛ Champion":SACKOS[y]?.o===o?`${sackoMark()} Sacko`:rank?`${rank} of ${st.length} (reg. season)`:"–";
   const R=MV.rosters[y]?.[o],espn=MV.seasons[y]==="espn",pk=MV.moves.filter(m=>m.y===y&&m.o===o&&m.add);
   let body="";
   if(teamView==="schedule")body=schHTML(o,y);
@@ -4016,13 +4017,16 @@ function renderSeasonDetail(){
   } else if(teamView==="pickups"){
     body=pk.length?pickupTable(pk.slice().reverse(),false):`<p class="muted">${espn?`No pickups in ${y}.`:`ESPN has no waiver history for ${y}.`}</p>`;
   } else body=`<div class="trades-list">${tr.slice().reverse().map(t=>tradeHTML(t,tradeScore(t))).join("")||`<p class="muted">No trades on record for ${y}.</p>`}</div>`;
-  const story=STORIES[o]?.[y];
-  $("#seasonDetail").innerHTML=`<div id="wrBanner"></div>${story?`<div class="story"><div class="eyebrow">How ${y} went</div><p>${esc(story)}</p></div>`:""}<div class="facts">${fact("Team",tlogo(o,y)+(nm?esc([...nm].join(" / ")):(R?.team?esc(R.team):"–"))+(subName(o,y)?`<small class="tn2">${esc(subName(o,y))}</small>`:""))}${fact("Record",r?`${r.w}-${r.l}`:"–")}${fact("Points",r?fmt(r.pts):"–")}${fact("Finish",finish)}${espn?fact("Pickups",pk.length):""}${fact("Trades",tr.filter(t=>t.st==="completed").length)}</div>
+  const story=STORIES[o]?.[y],pl=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
+  // the finish is the regular season place, or the Champion or Sacko mark in those years
+  const place=CHAMPS[y]?.o===o||SACKOS[y]?.o===o?schMark(o,y,1):rank?`<span title="${ordinal(rank)} of ${st.length} in the regular season">${ordinal(rank)}</span>`:"";
+  const nums=[r?`${r.w}-${r.l}${r.est?' <span class="sh-x">est.</span>':""}`:"",r?.pts!=null?`${fmt(r.pts)} pts`:"",place,espn?pl(pk.length,"pickup"):"",pl(tr.filter(t=>t.st==="completed").length,"trade")].filter(Boolean);
+  $("#seasonH").innerHTML=`<h3 class="lg-h">${y} season</h3>${nums.length?`<span class="sh-st">${nums.map((v,i)=>`<span>${v}${i<nums.length-1?'<span class="sh-dot" aria-hidden="true">&nbsp;·</span>':""}</span>`).join(" ")}</span>`:""}`;
+  $("#seasonDetail").innerHTML=`${story?`<p class="sh-story">${esc(story)}</p>`:""}<div id="wrBanner"></div>
    ${CHAMPS[y]?.o===o?`<button type="button" class="got-bn" data-gc="${y}"><span class="gb-ic" aria-hidden="true">♛</span><span><b>The ${y} title story</b><small>${esc(GOT.title(y))}, told as ${esc(GOT.kind(y))}</small></span><span class="gb-play" aria-hidden="true">▶</span></button>`:SACKOS[y]?.o===o?`<button type="button" class="got-bn sk" data-gs="${y}"><span class="gb-ic" aria-hidden="true">🚽</span><span><b>The ${y} flush</b><small>${esc(short(o))} goes down the toilet</small></span><span class="gb-play" aria-hidden="true">▶</span></button>`:""}
    <div class="seg" role="group" aria-label="Show">${[["schedule","Schedule"],["stats","Stats"],["roster","Roster"],["pickups","Waiver pickups"],["trades","Trades"]].map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${k===teamView}">${l}</button>`).join("")}</div>
    ${body}`;
   $("#seasonDetail .seg").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;teamView=b.dataset.v;renderSeasonDetail()};
-  $("#seasonH").textContent=`${y} season`;
   if(teamView==="schedule")renderSched();
   if(teamView==="stats"&&!DASH)needDash().then(()=>{const b=$("#statsOut");if(DASH&&b&&current===o)b.innerHTML=statsHTML(o,teamYrs)});
   wrBanner(o,y);
