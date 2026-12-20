@@ -436,7 +436,7 @@ select{font:inherit;font-family:var(--f-body);font-size:1rem;padding:8px 10px;bo
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{background:var(--flamingo-soft);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:.9rem}
 .chip small{font-family:var(--f-data);color:var(--flamingo);margin-left:4px}
-.season-panel{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.season-panel{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.lgwall+.season-panel{margin-top:8px}
 /* the season's title with its numbers beside it in a smaller font, and its story right under (Kyle 2026-12-20) */
 .sh-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}.sh-row .lg-h{margin:0}
 .sh-st{font-family:var(--f-data);font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.5}.sh-st>span{white-space:nowrap}
@@ -3920,7 +3920,7 @@ function draftedMost(o){
 function logoWall(o,names,yrs){
   const list=yrs.map(y=>({y,r:S[o]?.seasons[y],all:[...new Set([LOGOS[y]?.[o]?.n||MV.rosters[y]?.[o]?.team,subName(o,y),...(names[y]||[])].filter(Boolean))]}));
   list.forEach(x=>{if(!x.all.length)x.all.push(short(o))});
-  if(!list.length)return "";
+  if(list.length<2)return "";   // one season: no timeline, the page just opens on that year (Kyle 2026-12-20)
   const ini=n=>n.replace(/[^A-Za-z0-9 ]/g," ").split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"?";
   // a timeline runs oldest to newest, with the years sat out in between
   const line=[];for(let y=Math.min(...yrs);y<=Math.max(...yrs);y++)line.push(list.find(x=>x.y===y)||{y});
