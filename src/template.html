@@ -495,6 +495,33 @@ details.fold:not([open])>summary{margin-bottom:0}
 .game .gt.w .sc{color:var(--ink);font-weight:700}.game .gt.w b::after{content:" ◂";color:var(--gold);font-size:.8rem}
 .game .gmeta{display:flex;justify-content:space-between;gap:8px;padding:2px 14px 6px;font-family:var(--f-data);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .game.open{grid-column:1/-1}
+/* Schedules in Records (Kyle 2026-12-20): one tappable row per week, two-week playoff rounds boxed together */
+.schctl{margin-bottom:12px}
+.sch-sum{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--slab)}
+.sch-sum div{display:grid}.sch-sum b{font-family:var(--f-data);font-size:1.2rem;font-variant-numeric:tabular-nums}.sch-sum span{font-size:.78rem;color:var(--muted)}
+.sch-y{margin:0 0 10px}
+.sch-y>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 2px;font-family:var(--f-data)}
+.sch-y>summary::-webkit-details-marker{display:none}
+.sch-y>summary b{font-size:1.05rem}.sch-y>summary span{color:var(--muted);font-size:.85rem}
+.sch-y>summary::after{content:"";margin-left:auto;margin-right:8px;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.sch-y[open]>summary::after{transform:rotate(-135deg)}
+.sch-l{border:1px solid var(--line);border-radius:var(--r);background:var(--slab);overflow:hidden}
+.sch-r{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:42px 28px minmax(0,1fr) auto 16px 10px;gap:10px;align-items:center;min-height:50px;padding:6px 12px;border-top:1px solid var(--line)}
+.sch-l>:first-child,.sch-l>:first-child>.sch-rd{border-top:0}
+.sch-r:hover{background:var(--stone)}.sch-r:focus-visible{outline:2px solid var(--flamingo);outline-offset:-2px}
+.sch-r .av{width:26px;height:26px;font-size:.6rem;border-width:1px}.sch-r .tav{--s:28px}
+.sch-r .wk{font-family:var(--f-data);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.sch-r .op{min-width:0}.sch-r .op b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sch-r .op small{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;color:var(--muted);font-size:.78rem}
+.sch-r .pts{font-family:var(--f-data);font-size:.88rem;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sch-r .pts small{display:block;color:var(--muted);font-size:.78rem}
+.sch-wl{font-family:var(--f-data);font-weight:700;text-align:center}.sch-wl.W{color:var(--good)}.sch-wl.L{color:var(--bad)}
+.sch-r .go{color:var(--muted)}
+.sch-rd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 12px 4px;border-top:1px solid var(--line);font-size:.85rem}
+.sch-rd b{font-weight:600}.sch-rd span{color:var(--muted);font-family:var(--f-data);font-size:.8rem}
+.sch-g{box-shadow:inset 3px 0 var(--gold)}.sch-g.sk{box-shadow:inset 3px 0 #8a5a2b}.sch-g.co{box-shadow:inset 3px 0 var(--line)}
+.sch-g .sch-rd+.sch-r{border-top:0}
+@media (max-width:640px){.schctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.schctl label{min-width:0}.schctl label[hidden]{display:none}.schctl select{width:100%;min-width:0}.sch-r{gap:8px;padding:6px 10px}.sch-rd span{font-size:.75rem}.sch-rd{gap:2px 7px;padding-inline:10px}}
 .box{border-top:1px solid var(--line);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--marble)}
 .box h4{margin:0 0 6px;font-size:.95rem}
 .box table{width:100%;border-collapse:collapse;font-size:.86rem}
@@ -2045,7 +2072,7 @@ button.plaque:hover .pl-frame,button.plaque:focus-visible .pl-frame{box-shadow:0
 <!-- MOVES -->
 <section class="hall" id="hall-records"><div class="wrap">
   <div class="hall-head"><span class="eyebrow">The Agora</span><h2>Records</h2>
-  <p>League records, the all-time and season standings, and every trade, veto and waiver pickup on record. The top 10 lists live on the <a href="#rankings">Rankings</a> tab.</p></div>
+  <p>League records, every team's schedule, the all-time and season standings, and every trade, veto and waiver pickup on record. The top 10 lists live on the <a href="#rankings">Rankings</a> tab.</p></div>
   <div class="block" style="margin-top:0" id="medalBlock"><div class="block-head"><h2>The medal wall</h2></div>
     <div class="mwall-frame"><div class="mwall" id="medalWall">
       <div class="mwall-top"><ul class="mlegend" aria-label="What the metals mean"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="url(#mdMg)" stroke="#6e4e12"/><circle cx="10" cy="10" r="5.8" fill="url(#mdFg)"/></svg>Gold for glory</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="url(#mdMs)" stroke="#5a6372"/><circle cx="10" cy="10" r="5.8" fill="url(#mdFs)"/></svg>Silver for the odd ones</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="url(#mdMr)" stroke="#45200d"/><circle cx="10" cy="10" r="5.8" fill="url(#mdFr)"/><path d="M15.6 5.2l-2.4 2.3 1.1 1.3-2.6 2.2" fill="none" stroke="#2a1206" stroke-width="1"/></svg>Cracked rust for shame</li></ul><p class="mhint">Tap a medal for its plaque, or a name to light up their medals</p></div>
@@ -2074,6 +2101,16 @@ button.plaque:hover .pl-frame,button.plaque:focus-visible .pl-frame{box-shadow:0
       <linearGradient id="mdBan" x2="0" y2="1"><stop offset="0" stop-color="#2b3c68"/><stop offset="1" stop-color="#0f1731"/></linearGradient>
       <clipPath id="mdClip"><circle cx="50" cy="68" r="29.6"/></clipPath><clipPath id="mdDisk"><circle cx="50" cy="68" r="36"/></clipPath>
     </defs></svg>
+  </div>
+  <div class="block" id="schedBlock"><div class="block-head"><h2>Schedules</h2><span class="muted" id="schSub"></span></div>
+    <div class="controls schctl">
+      <label for="schTeam">Team<select id="schTeam"></select></label>
+      <label for="schSeason">Season<select id="schSeason"></select></label>
+      <label for="schType">Games<select id="schType"><option value="all">All games</option><option value="reg">Regular season</option><option value="post">Playoffs</option></select></label>
+      <label for="schBr" id="schBrL" hidden>Bracket<select id="schBr"><option value="both">Both</option><option value="po">Championship</option><option value="sk">Sacko</option></select></label>
+      <label for="schOpp">Opponent<select id="schOpp"></select></label>
+    </div>
+    <div id="schOut" aria-live="polite"></div>
   </div>
   <div class="block" id="allTimeBlock"><div class="block-head"><h2>All-time standings</h2></div>
   <p class="muted" style="margin:0 0 10px;font-size:.9rem;max-width:80ch">Regular season records and points from 2016 through the current season. 2026 counts every completed week, so the totals move each week. Trades include every completed trade on record, 2026 included. Click a column to sort.</p>
@@ -3363,6 +3400,13 @@ function histTrades(ids,manual){const v=manual?MANUAL_VETOES.filter(m=>m.y===201
   const n=(ids||[]).length+v.length;
   return `<details class="qfold trfold"><summary><span class="qf-t"><b>Trades mentioned</b><small>${n} trade${n===1?"":"s"}${v.length?`, ${v.length} vetoed`:""}</small></span><span class="chev" aria-hidden="true"></span></summary><div class="qf-body"><div class="trades-list">${(ids||[]).map(id=>tradeHTML(TR[id])).join("")}${v.map(m=>`<article class="trade vetoed"><div class="trade-top"><span>2017 season</span><span><span class="tag veto">✕ Vetoed</span></span></div><p style="margin:0">${esc(m.text.replace(/ Vetoed\.$/,""))} Trade details were not saved.</p></article>`).join("")}</div></div></details>`}
 const WEEKS={};let histWeek=null,openGame=null;
+// one saved week's game in the matchup pop-up, for History week by week and Records schedules. lab names the game; me puts that owner on the left
+function openWeekGame(y,w,g,lab,me){const D=WEEKS[y],tm=id=>D.teams[id]||[null,"Team "+id],live=D.cur&&w>=D.cur,leg=g.leg,nmG=lab||g.tier,
+    meta=nmG?`${nmG}${leg?`, week ${leg}`:""}`:"Regular season",bn=bowlName(y,w,tm(g.a.t)[0],tm(g.b.t)[0]);
+  const fl=me&&tm(g.b.t)[0]===me,A=fl?g.b:g.a,B=fl?g.a:g.b,tot=g.tot&&(fl?[g.tot[1],g.tot[0]]:g.tot);
+  const hd=(s,win)=>{const[o,n]=tm(s.t);return {o,y,team:n,sub:o?nm(o):"",score:s.p!=null?fmt(s.p):"–",ssub:live?"so far":"final",win}};
+  muShow({k:`${y} · Week ${w} · ${live?"In progress":meta}${bn?" · "+bn:""}`,A:hd(A,(A.p??0)>(B.p??0)),B:hd(B,(B.p??0)>(A.p??0)),
+    a:A.r,b:B.r,bench:r=>r[2]==="BE"||r[2]==="IR",pts:r=>r[3],note:(tot?`Two-week total ${fmt(tot[0])} to ${fmt(tot[1])}. `:"")+[A,B].filter(s=>s.adj).map(s=>`${short(tm(s.t)[0])}'s score includes a ${fmt(s.adj)} point adjustment on ESPN. `).join("")})}
 function renderWeeks(){const y=histYear;$("#weeksYear").textContent=y;
   if(y<2018){$("#weekPills").innerHTML="";$("#weekGames").innerHTML=`<p class="muted" style="margin:0">${y===2015?"Nothing from the Wu-Tang season was saved.":`Weekly matchups for ${y} weren't saved. That season ran in an ESPN league that no longer exists.`}</p>`;return}
   if(!WEEKS[y]){$("#weekGames").innerHTML='<p class="muted" style="margin:0">Loading matchups…</p>';$("#weekPills").innerHTML="";
@@ -3378,11 +3422,7 @@ function renderWeeks(){const y=histYear;$("#weeksYear").textContent=y;
     const meta=[D.cur&&histWeek>=D.cur?"In progress":g.tier?`${g.tier}${g.leg?`, week ${g.leg}`:""}`:"Regular season",g.tot?`Two-week total ${fmt(g.tot[0])} to ${fmt(g.tot[1])}`:""].filter(Boolean);
     const bn=bowlName(y,histWeek,tm(g.a.t)[0],tm(g.b.t)[0]);
     return `<article class="game"><button type="button" data-g="${k}" aria-haspopup="dialog"><div class="gmeta"><span>${esc(meta[0])}${bn?` · <b class="bowl ${bowlCls(bn)}">${bn}</b>`:""}</span><span>Box score ›</span></div>${side(g.a,aw)}${side(g.b,bw)}${meta[1]?`<div class="gmeta"><span>${esc(meta[1])}</span></div>`:""}</button></article>`}).join("");
-  $("#weekGames").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;const k=+b.dataset.g,g=D.weeks[histWeek][k],live=D.cur&&histWeek>=D.cur,meta=g.tier?`${g.tier}${g.leg?`, week ${g.leg}`:""}`:"Regular season",bn=bowlName(y,histWeek,tm(g.a.t)[0],tm(g.b.t)[0]);
-    const hd=(s,win)=>{const[o,n]=tm(s.t);return {o,y,team:n,sub:o?nm(o):"",score:s.p!=null?fmt(s.p):"–",ssub:live?"so far":"final",win}};
-    const bnch=r=>r[2]==="BE"||r[2]==="IR";
-    muShow({k:`${y} · Week ${histWeek} · ${live?"In progress":meta}${bn?" · "+bn:""}`,A:hd(g.a,(g.a.p??0)>(g.b.p??0)),B:hd(g.b,(g.b.p??0)>(g.a.p??0)),
-      a:g.a.r,b:g.b.r,bench:bnch,pts:r=>r[3],note:g.tot?`Two-week total ${fmt(g.tot[0])} to ${fmt(g.tot[1])}. `:""})};
+  $("#weekGames").onclick=e=>{const b=e.target.closest("[data-g]");if(b)openWeekGame(y,histWeek,D.weeks[histWeek][+b.dataset.g])};
 }
 /* ---------- MEDAL WALL (Kyle 2026-11-23) ----------
    The top of Records is a wall of small medals, one per record built in renderRecords: the holder's cut-out face in the medal (placed with
@@ -3727,6 +3767,85 @@ function renderStats(){
   $("#seasonTable").innerHTML=st.length?`<thead><tr><th class="num">#</th><th>Owner</th><th>Team</th><th class="num">W</th><th class="num">L</th><th class="num">Points</th><th class="num" title="Wins above or below what the weekly scores earned">Luck</th><th>${seasonSel===2026?"Moves":"Honors"}</th></tr></thead>`+(G?G.map(g=>`<tbody><tr class="divrow"><th colspan="8"><span class="divname">${divHead(g.n)}</span></th></tr>${g.rows.map(row).join("")}</tbody>`).join(""):`<tbody>${st.map(row).join("")}</tbody>`):`<tbody><tr><td class="muted">${seasonSel===2026?`<a href="https://fantasy.espn.com/football/league/standings?leagueId=92604">Live 2026 standings on ESPN</a>`:`No records for ${seasonSel} yet.`}</td></tr></tbody>`;
   $("#seasonNote").textContent=seasonSel===2026?"2026 standings so far, from ESPN's weekly results (completed weeks only). Divisions: Lex and Bhavi. Moves counts every waiver and free-agent add.":seasonSel===2016?"Saved 2016 records: Charles 12-1, Duane 7-6 and Kyle 6-7 (first team out of the playoffs). The rest are estimates (est.): 52 games means 52 wins, the bracket puts Peanut and Squirm in the top four, and Kyle was the first team out. That leaves 15 wins for Lucas, DiLapi and Fluff, and Fluff and DiLapi were worse than Lucas. The Sacko is decided in the losers' bracket, so Fluff's Sacko doesn't mean he had the worst record. Points weren't saved.":seasonSel===2017?"Saved 2017 records: Kyle 10-2 and Fluff 9-3. The rest are estimates (est.): Kyle, Vicente, Fluff and Charles made the playoffs, with Squirm the first team out (8-4 is a guess). Kyle remembers Keeves with about 1 win and Peanut with 3, which leaves 11 wins for Lucas, Rod and DiLapi (how they split is a guess). The Sacko is decided in the losers' bracket, which is how Peanut took it at 3-9 instead of Keeves.":"Ranked by regular season wins, then points. Playoff results are not in the stats sheet.";
 }
+
+/* ---------- SCHEDULES (Kyle 2026-12-20) ----------
+   Records: one owner's games, by season (or all), by game type and by opponent. Every row opens that week's matchup pop-up.
+   Kinds: reg, po (winners' bracket), sk (the Sacko bracket as History draws it: the Sacko game and the two games that feed it)
+   and co (every other consolation game, which counts as neither). A two-week round is one game, decided by the two-week total.
+   Weeks still being played and games not played yet are listed but never counted. ESPN's weekly games start in 2018. */
+let schO=(()=>{try{const o=localStorage.getItem("fm-sched");return OWNERS[o]&&schYears(o).length?o:"kyle"}catch(e){return "kyle"}})(),schY=null,schT="all",schB="both",schV="all",schRun=0;
+function schYears(o){return Object.keys(S[o]?.seasons||{}).map(Number).filter(y=>y>=2018).sort((a,b)=>b-a)}
+// {"week|owner|owner": round name} for a season's Sacko bracket
+function schSacko(y,D){const key=(w,a,b)=>`${w}|${[a,b].sort().join("|")}`,out={},lose=m=>m.win?m[m.win==="a"?"b":"a"].o:null,so=SACKOS[y]?.o,R=SACKO_BR[y]?.rounds;
+  if(so&&R?.length>1){const sg=R[R.length-1].find(m=>[m.a.o,m.b.o].includes(so));if(!sg)return out;
+    sg.wk.forEach(w=>out[key(w,sg.a.o,sg.b.o)]="Sacko game");
+    R[R.length-2].filter(m=>[sg.a.o,sg.b.o].includes(lose(m))).forEach(m=>m.wk.forEach(w=>out[key(w,m.a.o,m.b.o)]="Sacko semifinal"));return out}
+  // the season being played: the bottom four meet in the second playoff week, and the two losers play the Sacko game
+  if(y!==+DASH?.year||DASH.last<DASH.reg)return out;
+  const sd=(DASH.standings||[]).filter(s=>s.seed),low=new Set(sd.filter(s=>s.seed>sd.length-4).map(s=>s.o)),[,w2,w3]=DASH.bracket.weeks,L=new Set();
+  (D.weeks[w2]||[]).forEach(g=>{const a=D.teams[g.a.t]?.[0],b=D.teams[g.b.t]?.[0];if(!low.has(a)||!low.has(b))return;out[key(w2,a,b)]="Sacko semifinal";if(!(D.cur&&w2>=D.cur)&&g.a.p!==g.b.p)L.add(g.a.p<g.b.p?a:b)});
+  (D.weeks[w3]||[]).forEach(g=>{const a=D.teams[g.a.t]?.[0],b=D.teams[g.b.t]?.[0];if(L.has(a)&&L.has(b))out[key(w3,a,b)]="Sacko game"});
+  return out}
+// the current season's games that aren't in the weekly file yet: this week's scoreboard, else the known bracket games
+function schNext(o,D){const d=DASH,out=[],seen=new Set(Object.keys(D.weeks).map(Number)),add=(w,a,b,k,lab)=>{if(!seen.has(+w)&&w>d.last&&(a===o||b===o)&&!out.some(x=>x.w===+w))out.push({y:+d.year,w:+w,v:a===o?b:a,k,lab,next:1})};
+  const sd={},post=d.last>=d.reg;(d.standings||[]).forEach(s=>{if(s.seed)sd[s.seed]=s.o});const n=Object.keys(sd).length,[w1,w2,w3]=d.bracket.weeks,seed=x=>+Object.keys(sd).find(k=>sd[k]===x);
+  const poN={[w1]:"Round 1",[w2]:"Semifinal",[w3]:"Championship"},act=d.bracket.actual||{},sk=d.bracket.sacko||{};
+  for(const w in act)act[w].forEach(g=>{if(g.b)add(w,g.a.o,g.b.o,"po",poN[w])});
+  if((sk[w2]||[]).length)sk[w2].forEach(g=>{if(g.b&&Math.min(seed(g.a.o),seed(g.b.o))>n-4)add(w2,g.a.o,g.b.o,"sk","Sacko semifinal")});
+  if(post&&n>=8){[[4,5],[3,6]].forEach(([a,b])=>add(w1,sd[a],sd[b],"po","Round 1"));[[n,n-3],[n-1,n-2]].forEach(([a,b])=>add(w2,sd[a],sd[b],"sk","Sacko semifinal"))}
+  (d.live||[]).forEach(g=>{if(g[0]&&g[1])add(d.week,g[0].o,g[1].o,post?"co":"reg",post?"Consolation":"")});
+  return out}
+// every game of one owner's season, in week order
+function schGames(o,y){const D=WEEKS[y],sk=schSacko(y,D),out=[],own=t=>D.teams[t]?.[0],po=[...new Set(Object.values(D.weeks).flat().filter(g=>g.tier==="Playoffs").map(g=>g.mp))].sort((a,b)=>a-b);
+  for(const w in D.weeks)D.weeks[w].forEach((g,i)=>{const a=own(g.a.t),b=own(g.b.t);if(a!==o&&b!==o)return;
+    const me=a===o?g.a:g.b,op=a===o?g.b:g.a,s=sk[`${w}|${[a,b].sort().join("|")}`],k=g.tier==="Playoffs"?"po":g.tier?(s?"sk":"co"):"reg",cw=y===+DASH?.year?DASH.bracket.weeks.indexOf(+w):-1;
+    const lab=k==="po"?(cw>=0?["Round 1","Semifinal","Championship"][cw]:g.mp===po[po.length-1]?"Championship":"Semifinal"):k==="sk"?s:k==="co"?"Consolation":"";
+    out.push({y,w:+w,i,v:a===o?b:a,tn:D.teams[op.t]?.[1],k,lab,pf:me.p,pa:op.p,live:!!(D.cur&&+w>=D.cur),rd:g.tot?`${y}|${g.mp}|${b}|${a}`:null})});
+  if(y===+DASH?.year)out.push(...schNext(o,D));
+  return out.sort((a,b)=>a.w-b.w)}
+// week rows into games: the two weeks of a playoff round become one, with the total and who won it
+function schRounds(L){const out=[];L.forEach(x=>{const p=x.rd&&out.find(r=>r.rd===x.rd);if(p)p.wk.push(x);else out.push({...x,wk:[x]})});
+  return out.map(r=>{const done=r.wk.every(x=>!x.live&&!x.next&&x.pf!=null&&x.pa!=null),pf=r.wk.reduce((a,x)=>a+(x.pf||0),0),pa=r.wk.reduce((a,x)=>a+(x.pa||0),0),d=Math.round((pf-pa)*100);
+    return {...r,pf,pa,res:done?(d>0?"W":d<0?"L":"T"):""}})}
+const schRec=G=>{const n=r=>G.filter(g=>g.res===r).length;return `${n("W")}-${n("L")}${n("T")?"-"+n("T"):""}`};
+async function renderSched(){const run=++schRun,ys=schYears(schO);
+  if(schY===null)schY=ys[0];else if(schY!=="all"&&!ys.includes(schY))schY=ys[0];
+  const who=o=>`${esc(OWNERS[o].name)}${OWNERS[o].nick?` (${esc(OWNERS[o].nick)})`:""}`,opt=(v,l,on)=>`<option value="${v}"${on?" selected":""}>${l}</option>`,byName=(a,b)=>OWNERS[a].name.localeCompare(OWNERS[b].name);
+  $("#schTeam").innerHTML=Object.keys(S).filter(o=>OWNERS[o]&&schYears(o).length).sort(byName).map(o=>opt(o,who(o),o===schO)).join("");
+  $("#schSeason").innerHTML=opt("all","All seasons",schY==="all")+ys.map(y=>opt(y,y,y===schY)).join("");
+  $("#schType").value=schT;$("#schBr").value=schB;$("#schBrL").hidden=schT!=="post";
+  $("#schTeam").onchange=e=>{schO=e.target.value;if(schV===schO)schV="all";try{localStorage.setItem("fm-sched",schO)}catch(x){}renderSched()};
+  $("#schSeason").onchange=e=>{schY=e.target.value==="all"?"all":+e.target.value;renderSched()};
+  $("#schType").onchange=e=>{schT=e.target.value;renderSched()};
+  $("#schBr").onchange=e=>{schB=e.target.value;renderSched()};
+  $("#schOpp").onchange=e=>{schV=e.target.value;renderSched()};
+  const want=schY==="all"?ys:[schY],out=$("#schOut");
+  // the current season also needs the home page's dashboard.json (playoff seeds, games not played yet); without it, saved games still show
+  const dash=!DASH&&want.includes(ALL_YEARS[ALL_YEARS.length-1]);
+  if(dash||want.some(y=>!WEEKS[y])){out.innerHTML='<p class="muted">Loading games…</p>';
+    await Promise.all([...want.map(weeksOf),dash?fetch("data/dashboard.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&!DASH)DASH=d}).catch(()=>{}):0]);if(run!==schRun)return}
+  const got=want.filter(y=>WEEKS[y]),miss=want.filter(y=>!WEEKS[y]),all=got.flatMap(y=>schGames(schO,y));
+  // opponents met in the chosen seasons; a picked opponent stays listed even when they never met
+  const opp=[...new Set([...all.map(x=>x.v),...(schV!=="all"?[schV]:[])])].filter(o=>OWNERS[o]).sort(byName);
+  $("#schOpp").innerHTML=opt("all","Everyone",schV==="all")+opp.map(o=>opt(o,who(o),o===schV)).join("");
+  const vs=all.filter(x=>schV==="all"||x.v===schV),L=vs.filter(x=>schT==="all"||(schT==="reg"?x.k==="reg":schB==="both"?x.k==="po"||x.k==="sk":x.k===schB));
+  const G=schRounds(L),cnt=G.filter(g=>g.res),pl=(n,w)=>`${n} ${w}${n===1?"":"s"}`,wks=cnt.flatMap(g=>g.wk),avg=k=>wks.length?fmt(Math.round(wks.reduce((a,x)=>a+x[k],0)/wks.length*10)/10):"–";
+  const two=cnt.some(g=>g.wk.length>1),left=schT==="post"&&schB==="both"?schRounds(vs.filter(x=>x.k==="co")).length:0,nt=[];
+  if(two)nt.push("A two-week playoff round counts as one game, decided by the two-week total.");
+  if(left)nt.push(`${pl(left,"consolation game")} outside both brackets ${left===1?"is":"are"} left out. Pick All games to see ${left===1?"it":"them"}.`);
+  if(G.some(g=>!g.res))nt.push("Games that aren't final don't count in the record yet.");
+  if(schY==="all"&&Object.keys(S[schO].seasons).some(y=>y<2018))nt.push("Weekly games from 2016 and 2017 weren't saved, so this starts in 2018.");
+  $("#schSub").textContent=`${short(schO)}${schV!=="all"?` vs ${short(schV)}`:""}, ${schY==="all"?"all seasons":schY}`;
+  const row=x=>{const t=x.next?null:x.pf>x.pa?"W":x.pf<x.pa?"L":"T",bn=bowlTag(x.y,x.w,schO,x.v),two=x.rd,tn=x.tn||(LIVE[x.v]?.team)||short(x.v);
+    return `<button type="button" class="sch-r" data-y="${x.y}" data-w="${x.w}" ${x.next?`data-v="${x.v}"`:`data-i="${x.i}"`} data-lab="${esc(x.lab)}" aria-haspopup="dialog" aria-label="${x.y} week ${x.w} against ${esc(short(x.v))}, open matchup"><span class="wk">Wk ${x.w}</span>${tav(x.v,x.y)}<span class="op"><b>${esc(tn)}</b><small>${esc(short(x.v))}${x.lab&&!two?` <span class="tag">${esc(x.lab)}</span>`:""}${bn}</small></span><span class="pts">${x.next?"<small>Not final</small>":`${fmt(x.pf)}<small>${fmt(x.pa)}</small>`}</span><span class="sch-wl ${!two&&!x.live&&t||""}">${!two&&!x.live&&t||""}</span><span class="go" aria-hidden="true">›</span></button>`};
+  const game=g=>g.k==="reg"?row(g.wk[0]):`<div class="sch-g ${g.k}">${g.rd?`<div class="sch-rd"><b>${esc(g.lab)}</b>${g.res&&g.wk.length>1?`<span>2-week total ${fmt(g.pf)} to ${fmt(g.pa)}</span><span class="sch-wl ${g.res}">${g.res}</span>`:""}</div>`:""}${g.wk.map(row).join("")}</div>`;
+  const yrs=got.slice().sort((a,b)=>b-a).map(y=>[y,G.filter(g=>g.y===y)]).filter(([,g])=>g.length),list=g=>`<div class="sch-l">${g.map(game).join("")}</div>`;
+  out.innerHTML=(miss.length?`<p class="muted">Games from ${miss.join(", ")} could not be loaded.</p>`:"")+(G.length?`<div class="sch-sum"><div><b>${cnt.length?schRec(G):"–"}</b><span>Record</span></div><div><b>${avg("pf")}</b><span>Points a week</span></div><div><b>${avg("pa")}</b><span>Allowed a week</span></div></div>`
+    +(schY==="all"?yrs.map(([y,g],i)=>`<details class="sch-y"${G.length<=40||!i?" open":""}><summary><b>${y}</b><span>${g.some(x=>x.res)?schRec(g):"Not final"}</span></summary>${list(g)}</details>`).join(""):list(G))
+    :miss.length?"":`<p class="muted">${esc(short(schO))} has no ${schT==="reg"?"regular season ":schT==="post"?(schB==="po"?"championship playoff ":schB==="sk"?"Sacko playoff ":"playoff "):""}games${schV!=="all"?` against ${esc(short(schV))}`:""} ${schY==="all"?"since 2018":`in ${schY}`}.</p>`)
+    +(nt.length?`<p class="muted" style="font-size:.78rem;margin:8px 0 0">${nt.join(" ")}</p>`:"");
+  out.onclick=e=>{const b=e.target.closest(".sch-r");if(!b)return;const y=+b.dataset.y,w=+b.dataset.w;
+    if(b.dataset.v)openBracketGame(schO,b.dataset.v,w);else openWeekGame(y,w,WEEKS[y].weeks[w][+b.dataset.i],b.dataset.lab,schO)}}
 
 /* ---------- DRAFTS ---------- */
 let draftYear=null;
@@ -6465,7 +6584,7 @@ function renderPlayer(){const r=PLAYERS.p[plCur],ys=Object.keys(r.y).map(Number)
   $("#plBody").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;plYear=b.dataset.y==="all"?"all":+b.dataset.y;renderPlayer();$("#plDlg").scrollTop=0}}
 
 /* ---------- SEARCH ---------- */
-const PAGES=[["Home","#home","Front page"],["History","#history","Eras, brackets, draft boards, weekly matchups"],["Draft boards","#drafts","Every draft board, in History"],["Teams","#teams","Owner profiles"],["Records","#records","League records, stats, all-time and season standings, all moves"],["Rankings","#rankings","Power, drafting, trading, waivers, top 10 trade rapes, pickups, worst drops and seasons"],["Champions","#champions","Every title"],["Sackos","#sackos","Every last place"],["Rules","#rules","League rules, commissioners and votes"]];
+const PAGES=[["Home","#home","Front page"],["History","#history","Eras, brackets, draft boards, weekly matchups"],["Draft boards","#drafts","Every draft board, in History"],["Teams","#teams","Owner profiles"],["Records","#records","League records, schedules, stats, all-time and season standings, all moves"],["Rankings","#rankings","Power, drafting, trading, waivers, top 10 trade rapes, pickups, worst drops and seasons"],["Champions","#champions","Every title"],["Sackos","#sackos","Every last place"],["Rules","#rules","League rules, commissioners and votes"]];
 let sSel=0,sItems=[];
 function goTeam(o){current=o;teamYear=null;if(location.hash==="#teams")route();else location.hash="#teams"}
 function goYear(y){histYear=y;histMode="year";histWeek=null;openGame=null;if(location.hash==="#history")route();else location.hash="#history"}
@@ -6491,7 +6610,7 @@ $("#q").addEventListener("keydown",e=>{const bs=[...$("#sres").querySelectorAll(
 $("#sres").addEventListener("mousedown",e=>{const b=e.target.closest("[data-i]");if(!b)return;e.preventDefault();searchPick(+b.dataset.i)});
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("#sres").hidden=true});
 
-const ROUTES={home:renderHome,history:renderHistory,teams:renderTeams,records:()=>{renderRecords();renderStats();renderTrades()},rankings:()=>{renderRankings();renderTopLists()},champions:renderChamps,sackos:renderSackos,rules:renderRules};
+const ROUTES={home:renderHome,history:renderHistory,teams:renderTeams,records:()=>{renderRecords();renderSched();renderStats();renderTrades()},rankings:()=>{renderRankings();renderTopLists()},champions:renderChamps,sackos:renderSackos,rules:renderRules};
 // Old tabs (Kyle 2026-11-18): Stats folded into Records, Drafts into History's year view, Records' top lists into Rankings.
 // Old links land on the new spot: [new tab, element to scroll to, setup]
 const OLD_TABS={trades:["records"],moves:["records"],stats:["records","#allTimeBlock"],drafts:["history","#draftFold",()=>{histMode="year";if(!DRAFTS[histYear])histYear=Math.max(...Object.keys(DRAFTS).map(Number));histWeek=null;openGame=null}],toplists:["rankings","#topLists"]};
