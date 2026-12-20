@@ -274,14 +274,24 @@ img.tl{display:inline-block;width:1.35em;height:1.35em;object-fit:cover;border-r
 @media (max-width:1180px){.dteam .tav{display:none}}@media (max-width:900px){.dteam .tav{display:inline-block}}
 .pl-team img.tl{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .stint .tav-f{border-color:var(--marble)}.plown .tav{--s:22px}.plown .tav-f{display:none}
-/* one row that scrolls across at every width (Kyle 2026-12-20); the padding keeps the picked tile's glow from being cut off */
-.lgwall{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:4px 4px 10px;margin:0 -4px}
-.lg{all:unset;box-sizing:border-box;flex:0 0 124px;scroll-snap-align:start;display:grid;justify-items:center;align-content:start;gap:2px;min-width:0;padding:10px 6px 9px;border:1px solid var(--line);border-radius:var(--r);background:var(--slab);text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s}
-.lg:hover{border-color:var(--flamingo)}.lg:focus-visible{outline:2px solid var(--flamingo);outline-offset:2px}
-.lg[aria-pressed="true"]{border-color:var(--flamingo);box-shadow:0 0 0 3px var(--flamingo-soft)}
+/* a timeline that scrolls across (Kyle 2026-12-20): logo, name and record above the line, a dot on it, the year below; a season sat out is a hollow dot */
+.lgwall{display:flex;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:4px 0 10px}
+.lg-gap{box-sizing:border-box;flex:0 0 72px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 7px 4px;text-align:center}
+.lg{all:unset;box-sizing:border-box;flex:0 0 124px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 7px 4px;text-align:center;cursor:pointer;border-radius:var(--r)}
+.lg-gap{color:var(--muted);font-size:.7rem;line-height:1.2;justify-content:flex-end}
+.lg:focus-visible{outline:2px solid var(--flamingo);outline-offset:-2px}
+.lg-s{flex:1 0 12px;width:0;margin-top:5px;border-left:2px dotted var(--line)}
+.lg-d{position:relative;align-self:stretch;margin:0 -7px;height:18px;flex:none}
+.lg-d::before{content:"";position:absolute;left:0;right:0;top:8px;height:3px;background:var(--gold)}
+.lgwall>:first-child .lg-d::before{left:50%}.lgwall>:last-child .lg-d::before{right:50%}
+.lg-d::after{content:"";position:absolute;left:50%;top:9.5px;width:13px;height:13px;box-sizing:border-box;transform:translate(-50%,-50%);border-radius:50%;background:var(--gold);border:2px solid var(--slab);transition:width .15s,height .15s}
+.lg-gap .lg-d::before{background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px)}.lg-gap .lg-d::after{width:11px;height:11px;background:var(--slab);border-color:var(--muted)}
+.lg:hover .lg-d::after,.lg[aria-pressed="true"] .lg-d::after{width:18px;height:18px;background:var(--flamingo)}
+.lg:hover .lg-i,.lg[aria-pressed="true"] .lg-i{box-shadow:0 0 0 2px var(--flamingo),0 0 0 5px var(--flamingo-soft)}
+.lg[aria-pressed="true"] small{color:var(--flamingo)}
 .lg-i{width:64px;height:64px;margin-bottom:5px;border-radius:24%;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(0,0,0,.08)}
 .lg-i.ph{display:grid;place-items:center;box-sizing:border-box;background:var(--stone);color:var(--muted);font-family:var(--f-display);font-size:1.35rem;box-shadow:none;border:1px dashed var(--line)}
-.lg small{font-family:var(--f-data);font-size:.7rem;letter-spacing:.06em;color:var(--muted)}
+.lg small,.lg-gap small{line-height:1.4;font-family:var(--f-data);font-size:1rem;font-weight:600;color:var(--ink)}.lg-gap small{font-weight:400;color:var(--muted)}
 .lg b{font-size:.84rem;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lg-x{font-size:.7rem;line-height:1.2;color:var(--muted);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lg-note{margin:6px 0 0;font-size:.82rem}
@@ -291,7 +301,7 @@ img.tl{display:inline-block;width:1.35em;height:1.35em;object-fit:cover;border-r
 .st-t th[scope="row"]{position:sticky;left:0;z-index:1;top:auto;font-size:.9rem;letter-spacing:0;color:var(--ink);background:var(--slab)}.st-t thead th:first-child{left:0;z-index:2}
 #statsOut{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}.st-t{font-size:.9rem}.st-t th,.st-t td{padding:9px 8px}.st-t thead th{letter-spacing:.04em}
 .st-t td,.st-t tbody th,.st-t tfoot th{font-variant-numeric:tabular-nums}.st-t tbody tr:last-child>*{border-bottom:1px solid var(--line)}.st-t tr.on>*{background:var(--flamingo-soft)}.st-t tfoot>tr>*,.st-t tfoot th[scope="row"]{font-weight:700;border-bottom:0;background:var(--stone)}
-@media (max-width:640px){.lg{flex-basis:108px}}
+@media (max-width:640px){.lg{flex-basis:108px}.lg-gap{flex-basis:64px}}
 @media (max-width:640px){.who .tav{--s:30px}}@media (max-width:560px){.toproster .hd .tav{--s:40px}}
 .nm-short{display:none}
 .crown{color:var(--gold);font-size:1.35rem;line-height:1;letter-spacing:.05em}
@@ -3900,8 +3910,8 @@ function draftedMost(o){
   Object.entries(DRAFTS).forEach(([y,D])=>D.teams.forEach(([n,ow],c)=>{if(ow!==o)return;D.cols[c].forEach(v=>{if(!v)return;const[p,pos]=v.split("/");if(pos==="DST"||pos==="K")return;(m[p]=m[p]||[]).push(+y)})}));
   return Object.entries(m).filter(([,ys])=>ys.length>1).sort((a,b)=>b[1].length-a[1].length||Math.max(...b[1])-Math.max(...a[1])).slice(0,8);
 }
-// The season picker (Kyle 2026-11-23, and the only one since 2026-12-20): one tile per season, newest first, with every name that team
-// used that year, its record and a Champion or Sacko mark. Tapping a tile opens that season below. Seasons without a logo (2016-17, and a few later ones that are lost) show the team's initials.
+// The season picker (Kyle 2026-11-23, and the only one since 2026-12-20): a timeline of seasons, oldest to newest, with every name that team
+//  Seasons without a logo (2016-17, and a few later ones that are lost) show the team's initials.
 function logoWall(o,names,yrs){
   const list=yrs.map(y=>({y,r:S[o]?.seasons[y],all:[...new Set([LOGOS[y]?.[o]?.n||MV.rosters[y]?.[o]?.team,subName(o,y),...(names[y]||[])].filter(Boolean))]}));
   list.forEach(x=>{if(!x.all.length)x.all.push(short(o))});
@@ -3909,8 +3919,10 @@ function logoWall(o,names,yrs){
   const ini=n=>n.replace(/[^A-Za-z0-9 ]/g," ").split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"?";
   const early=list.some(x=>x.y<2018&&!logoOf(o,x.y)),lost=list.some(x=>x.y>=2018&&!logoOf(o,x.y));
   const why=early&&lost?" The 2016 and 2017 leagues are gone from ESPN and a few later logos are lost, so those seasons show initials.":early?" The 2016 and 2017 leagues are gone from ESPN, so those years show initials.":lost?" A few logos are lost, so those seasons show initials.":"";
-  return `<h3 class="lg-h" id="lgH">Pick a season:</h3><div class="lgwall" role="group" aria-labelledby="lgH">${list.map(({y,r,all})=>{const L=logoOf(o,y),won=CHAMPS[y]?.o===o?", Champion":SACKOS[y]?.o===o?", Sacko":"";
-    return `<button type="button" class="lg" data-ty="${y}" aria-pressed="${y===teamYear}" aria-label="${y}: ${esc(all.join(" / "))}${r?`, ${r.w}-${r.l}${r.est?" estimated":""}`:""}${won}. Open this season.">${L?logoImg(L,"lg-i",ini(all[0])):`<span class="lg-i ph" aria-hidden="true">${esc(ini(all[0]))}</span>`}<small>${y}</small><b>${esc(all[0])}</b>${all.length>1?`<span class="lg-x">also ${esc(all.slice(1).join(" / "))}</span>`:""}<span class="lg-r">${r?`${r.w}-${r.l}${r.est?' <i>est.</i>':""}`:""}</span>${schMark(o,y,1)}</button>`}).join("")}</div>
+  // a timeline runs oldest to newest, with the years sat out in between
+  const line=[];for(let y=Math.min(...yrs);y<=Math.max(...yrs);y++)line.push(list.find(x=>x.y===y)||{y});
+  return `<h3 class="lg-h" id="lgH">Pick a season:</h3><div class="lgwall" role="group" aria-labelledby="lgH">${line.map(({y,r,all})=>{if(!all)return `<div class="lg-gap"><span>Did not play</span><span class="lg-d" aria-hidden="true"></span><small>${y}</small></div>`;const L=logoOf(o,y),won=CHAMPS[y]?.o===o?", Champion":SACKOS[y]?.o===o?", Sacko":"";
+    return `<button type="button" class="lg" data-ty="${y}" aria-pressed="${y===teamYear}" aria-label="${y}: ${esc(all.join(" / "))}${r?`, ${r.w}-${r.l}${r.est?" estimated":""}`:""}${won}. Open this season.">${L?logoImg(L,"lg-i",ini(all[0])):`<span class="lg-i ph" aria-hidden="true">${esc(ini(all[0]))}</span>`}<b>${esc(all[0])}</b>${all.length>1?`<span class="lg-x">also ${esc(all.slice(1).join(" / "))}</span>`:""}<span class="lg-r">${r?`${r.w}-${r.l}${r.est?' <i>est.</i>':""}`:""}</span>${schMark(o,y,1)}<span class="lg-s" aria-hidden="true"></span><span class="lg-d" aria-hidden="true"></span><small>${y}</small></button>`}).join("")}</div>
   <p class="muted lg-note">Logos are the ones each team used on ESPN that season.${why}</p>`}
 function renderTeams(){
   const list=ORDER;
@@ -3948,6 +3960,9 @@ function renderTeams(){
    </div></div>`;
   $("#profile").querySelectorAll(".rv-sec [data-rv]").forEach(b=>b.onclick=()=>rvToggle(o,b.dataset.rv));
   if(yrs.length)renderSeasonDetail();
+  // the timeline opens on the picked season; if the tab is still hidden and has no width, wait until it does
+  {const w=$("#profile .lgwall"),go=()=>{const b=w.querySelector('[aria-pressed="true"]');if(!w.clientWidth)return false;if(b)w.scrollLeft+=b.getBoundingClientRect().left-w.getBoundingClientRect().left-(w.clientWidth-b.offsetWidth)/2;return true};
+    if(w&&!go())new ResizeObserver((_,ob)=>{if(go())ob.disconnect()}).observe(w)}
   $("#profile .lgwall")?.addEventListener("click",e=>{const b=e.target.closest("[data-ty]");if(!b||!yrs.includes(+b.dataset.ty))return;teamYear=+b.dataset.ty;renderSeasonDetail();$("#profile .season-panel")?.scrollIntoView({behavior:"smooth",block:"start"})});
   $("#profile").querySelector("[data-career]")?.addEventListener("click",e=>openCareer(e.currentTarget.dataset.career));
   $("#profile").querySelector("[data-cuz]")?.addEventListener("click",openCuzzie);
