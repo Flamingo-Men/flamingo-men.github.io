@@ -2029,7 +2029,7 @@ button.plaque:hover .pl-frame,button.plaque:focus-visible .pl-frame{box-shadow:0
    variables remapped on the first rule, so nothing outside this tab changes. */
 #hall-espn{--e-font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
   --e-bg:#edeef0;--e-card:#fff;--e-ink:#151617;--e-mid:#48494a;--e-sub:#6c6d6f;--e-num:#797b7d;--e-dim:#a5a6a7;--e-line:#dcdddf;--e-line2:#cbccce;--e-soft:#f1f2f3;--e-zebra:#fafafa;
-  --e-link:#06c;--e-btn:#3772df;--e-green:#2ccc2f;--e-neg:#cc0100;--e-pos:#0a8a3c;--e-bar:#2b2c2d;--e-info:#ecfbff;--e-me:#eaf8ea;--e-gold:#f6c244;
+  --e-link:#06c;--e-btn:#3772df;--e-green:#2ccc2f;--e-neg:#cc0100;--e-pos:#0a8a3c;--e-bar:#2b2c2d;--e-red:#d00;--e-info:#ecfbff;--e-me:#eaf8ea;--e-gold:#f6c244;
   --marble:var(--e-bg);--slab:var(--e-card);--stone:var(--e-soft);--ink:var(--e-ink);--muted:var(--e-sub);--line:var(--e-line);--aegean:var(--e-link);--flamingo:var(--e-link);--flamingo-soft:#e6f0fa;--gold:#9a7400;--good:var(--e-pos);--bad:var(--e-neg);--r:10px;
   --f-display:var(--e-font);--f-body:var(--e-font);--f-data:var(--e-font);
   background:var(--e-bg);color:var(--e-ink);font-family:var(--e-font);font-size:14px;line-height:1.4;letter-spacing:.01em;padding-block:0 36px;overflow-x:clip}
@@ -2037,33 +2037,45 @@ button.plaque:hover .pl-frame,button.plaque:focus-visible .pl-frame{box-shadow:0
 :root[data-theme="dark"] #hall-espn{--e-bg:#121213;--e-card:#1d1e1f;--e-ink:#f1f2f3;--e-mid:#cbccce;--e-sub:#a5a6a7;--e-num:#a5a6a7;--e-dim:#6c6d6f;--e-line:#313233;--e-line2:#48494a;--e-soft:#28292a;--e-zebra:#222324;--e-link:#5aa7ff;--e-btn:#7fa6ff;--e-neg:#ff6259;--e-pos:#3ecf6a;--e-bar:#000;--e-info:#12262c;--e-me:#17301a;--flamingo-soft:#18283a;--gold:#e0b84a}
 #hall-espn a{color:var(--e-link);text-decoration:none}
 #hall-espn a:hover{text-decoration:underline}
-#hall-espn :is(.sd-tabs,.sd-years,.sd-sub,.sd-weeks) a:hover,#hall-espn a:is(.sd-btn,.sd-pill,.sd-card):hover{text-decoration:none}
+#hall-espn :is(.sd-tabs,.sd-years,.sd-side,.sd-sub,.sd-weeks) a:hover,#hall-espn a:is(.sd-btn,.sd-pill,.sd-card):hover{text-decoration:none}
 #hall-espn h2,#hall-espn h3,#hall-espn h4{font-family:var(--e-font);font-weight:700;letter-spacing:0;text-wrap:initial;color:var(--e-ink)}
 #hall-espn .muted{color:var(--e-sub)}
-/* top: the season bar and the page tabs, edge to edge like a site header */
-#hall-espn .sd-top{margin:0 calc(50% - 50vw) 16px;background:var(--e-card);box-shadow:0 1px 3px rgba(0,0,0,.25);position:relative}
+/* top: a dark bar with the league's own FLAMINGOS wordmark on a red block and the seasons as its links, then the page tabs.
+   On this tab the two bars stand in for the site's header (html.espn-on, set by the script); the wordmark and the flamingo lead home. */
+html.espn-on .topbar,html.espn-on header.site,html.espn-on body>.meander{display:none}
+#hall-espn #sdBar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:0 calc(50% - 50vw) 16px}
+#hall-espn .sd-top{background:var(--e-card);box-shadow:0 1px 3px rgba(0,0,0,.25)}
 #hall-espn .sd-bar{background:var(--e-bar);color:#fff}
-#hall-espn .sd-bar>div,#hall-espn .sd-tabrow{box-sizing:border-box;max-width:1120px;margin:0 auto;padding-inline:16px;display:flex;align-items:center;justify-content:space-between;gap:2px 18px}
-#hall-espn .sd-bar>div{min-height:40px;padding-block:5px}
-#hall-espn .sd-brand{font-size:13px;color:#cbccce;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#hall-espn .sd-brand b{color:#fff;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-right:10px;padding-right:10px;border-right:1px solid #6c6d6f}
-#hall-espn .sd-years{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:none;max-width:100%}
+#hall-espn .sd-bar>div,#hall-espn .sd-tabrow{box-sizing:border-box;max-width:1120px;margin:0 auto;padding-inline:16px;display:flex;align-items:stretch}
+#hall-espn .sd-bar>div{height:46px}
+#hall-espn .sd-logo{flex:none;display:flex;align-items:center;padding:0 31px 0 27px;margin-right:8px;background:var(--e-red);clip-path:polygon(21px 0,100% 0,calc(100% - 21px) 100%,0 100%)}
+#hall-espn .sd-logo svg{display:block;height:20px;width:auto}
+#hall-espn .cut{fill:var(--e-red)}
+#hall-espn .sd-years{flex:1;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;min-width:0}
 #hall-espn .sd-years::-webkit-scrollbar{display:none}
-#hall-espn .sd-years span{flex:none;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#a5a6a7;margin-right:6px}
-#hall-espn .sd-years a{flex:none;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;color:#dcdddf;text-decoration:none}
-#hall-espn .sd-years a:hover{color:#fff;background:rgba(255,255,255,.14)}
-#hall-espn .sd-years a[aria-current]{background:#fff;color:#151617}
-#hall-espn .sd-tabrow{min-height:52px}
-#hall-espn .sd-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;align-self:stretch}
+#hall-espn .sd-years a{flex:none;box-sizing:border-box;display:flex;align-items:center;padding:0 11px;font-size:14px;font-weight:600;color:#fff;border-block:3px solid transparent}
+#hall-espn .sd-years a:hover{background:rgba(255,255,255,.12)}
+#hall-espn .sd-years a[aria-current]{border-bottom-color:#fff}
+#hall-espn .sd-side{flex:none;display:flex;align-items:center;gap:22px;margin-left:14px}
+#hall-espn .sd-side a{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#fff}
+#hall-espn .sd-side>a>svg{width:24px;height:24px}
+#hall-espn .sd-f{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--e-red)}
+#hall-espn .sd-f svg{display:block;height:12px;width:auto}
+#hall-espn .sd-tabrow{height:48px}
+#hall-espn .sd-crest{flex:none;display:flex;align-items:center;padding-right:12px;margin:9px 8px 9px 0;border-right:1px solid var(--e-line)}
+#hall-espn .sd-crest svg{width:30px;height:30px}
+#hall-espn .sd-tabs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
 #hall-espn .sd-tabs::-webkit-scrollbar{display:none}
-#hall-espn .sd-tabs a{flex:none;box-sizing:border-box;display:flex;align-items:center;min-height:52px;padding:0 10px;font-size:15px;color:var(--e-ink);text-decoration:none;border-block:3px solid transparent}
+#hall-espn .sd-tabs a{flex:none;box-sizing:border-box;display:flex;align-items:center;padding:0 10px;font-size:15px;color:var(--e-ink);border-block:3px solid transparent}
 #hall-espn .sd-tabs a:hover{border-bottom-color:var(--e-line2)}
 #hall-espn .sd-tabs a[aria-current]{border-bottom-color:var(--e-green)}
-#hall-espn .sd-me{flex:none;display:flex;align-items:center;gap:4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--e-num);max-width:100%}
+#hall-espn .sd-me{flex:none;display:flex;align-items:center;max-width:100%}
+#hall-espn .sd-me span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#hall-espn .sd-me.m{display:none}
 /* form controls */
 #hall-espn select,#hall-espn input[type=search]{font-family:var(--e-font);font-size:13.5px;font-weight:400;letter-spacing:.01em;text-transform:none;color:var(--e-ink);border:1px solid var(--e-line2);border-radius:99px;padding:8px 16px;background:var(--e-card);max-width:100%;min-width:0}
 #hall-espn select{-webkit-appearance:none;appearance:none;padding-right:36px;cursor:pointer;background:var(--e-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233772df' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
-#hall-espn .sd-me select{border-color:transparent;background-color:transparent;background-position:right 8px center;font-size:14px;font-weight:600;padding:6px 28px 6px 6px;max-width:270px;text-overflow:ellipsis}
+#hall-espn .sd-me select{border-color:transparent;background-color:transparent;background-position:right 8px center;font-size:15px;padding:6px 28px 6px 6px;max-width:290px;text-overflow:ellipsis}
 #hall-espn input[type=search]{width:200px}
 #hall-espn .sd-ctl{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
 #hall-espn .sd-ctl label{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--e-ink);min-width:0}
@@ -2246,14 +2258,20 @@ button.plaque:hover .pl-frame,button.plaque:focus-visible .pl-frame{box-shadow:0
   #hall-espn .sd-hero,#hall-espn .sd-two{grid-template-columns:minmax(0,1fr)}
   #hall-espn .sd-boxh{grid-template-columns:1fr;text-align:center}
   #hall-espn .sd-boxh .side,#hall-espn .sd-boxh .side.r{flex-direction:row;text-align:left}
-  #hall-espn .sd-bar>div,#hall-espn .sd-tabrow{flex-wrap:wrap}
-  #hall-espn .sd-me{padding-bottom:6px}
+  #hall-espn .sd-side,#hall-espn .sd-tabrow>.sd-me{display:none}
+  #hall-espn .sd-me.m{display:flex;gap:8px;margin:0 0 12px;padding:3px 6px 3px 14px;border-radius:10px;background:var(--e-card);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--e-num)}
+  #hall-espn .sd-me.m span{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}
+  #hall-espn .sd-me.m select{flex:1;max-width:none}
 }
 @media (max-width:640px){
+  #hall-espn .sd-bar>div,#hall-espn .sd-tabrow{height:44px;padding-inline:12px}
+  #hall-espn .sd-logo{padding:0 22px 0 18px;margin-right:4px;clip-path:polygon(17px 0,100% 0,calc(100% - 17px) 100%,0 100%)}
+  #hall-espn .sd-logo svg{height:15px}
+  #hall-espn .sd-years a{padding:0 9px}
+  #hall-espn .sd-crest{padding-right:9px;margin-right:4px}
+  #hall-espn .sd-crest svg{width:26px;height:26px}
   #hall-espn .sd-tabs{gap:2px}
-  #hall-espn .sd-tabs a{min-height:46px;padding:0 8px;font-size:14px}
-  #hall-espn .sd-me{width:100%}
-  #hall-espn .sd-me select{flex:1;max-width:none}
+  #hall-espn .sd-tabs a{padding:0 8px;font-size:14px}
   #hall-espn .sd-panel{padding:14px 12px;border-radius:10px}
   #hall-espn .sd-title h2{font-size:20px}
   #hall-espn .sd-id{gap:12px}
@@ -2515,7 +2533,7 @@ button.plaque:hover .pl-frame,button.plaque:focus-visible .pl-frame{box-shadow:0
 
 <!-- SEASON DESK -->
 <section class="hall" id="hall-espn"><div class="wrap">
-  <div id="sdRoot"><div id="sdBar"></div><div id="sdView"></div></div>
+  <div id="sdRoot"><div id="sdBar"></div><div id="sdNoteBox"></div><div id="sdView"></div></div>
   <p class="sd-foot">A fan-made look-alike of the league's old ESPN fantasy pages, kept by the Flamingo Men for reference so the history stays with the league. It is not ESPN and isn't affiliated with or endorsed by ESPN. Every saved file is listed under League, Data archive.</p>
 </div></section>
 <!-- /SEASON DESK -->
@@ -7014,9 +7032,18 @@ document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("#sres")
 // Every season as ESPN recorded it, so the league keeps its history after it leaves ESPN. Reads data/desk/<year>.json and
 // <year>-players.json, which src/desk.py builds from the raw archive in archive/espn. It carries what ESPN's league pages did
 // (My Team, League, Players, Scoreboard, Standings, Opposing Teams) in an ESPN-style theme Kyle asked for: a fan-made look-alike
-// for reference, with no ESPN logo, wordmark or artwork, and a footer that says it isn't ESPN.
+// for reference. Its top bar carries the league's own FLAMINGOS wordmark, drawn here from plain strokes in a blocky slanted
+// style on a red block (Kyle's ask); no ESPN logo, wordmark, artwork or typeface is used, and the footer says it isn't ESPN.
 const SD={y:null,tab:"team",arg:[],tok:0,D:null,C:{},PL:{},PLp:{},ARC:null,me:null,meT:{},
   pos:"ALL",own:"ALL",q:"",pview:"season",psort:"pts",pdir:-1,pn:50,act:"moves",actT:"all",actN:60,thru:{}};
+const SD_INK='fill="none" stroke="#fff" stroke-width="5.6" stroke-linejoin="round"',SD_FP="M2.8 24V2.8H15.5M2.8 12.4H13";
+const SD_LOGO=(()=>{let x=0;   // FLAMINGOS, one stroked path a letter on a 24-high grid, slanted, with a band cut out under the tops
+  const p=[[SD_FP,15.5],["M2.8 0V21.2H14.5",14.5],["M2.8 24V7.3Q2.8 2.8 7.3 2.8H10.7Q15.2 2.8 15.2 7.3V24M2.8 14.6H15.2",18],["M2.8 24V2.8L11.5 14L20.2 2.8V24",23],["M2.8 0V24",5.6],["M2.8 24V2.8L15.2 21.2V0",18],
+    ["M15.2 8V7.3Q15.2 2.8 10.7 2.8H7.3Q2.8 2.8 2.8 7.3V16.7Q2.8 21.2 7.3 21.2H10.7Q15.2 21.2 15.2 16.7V13.4H9.5",18],["M7.3 2.8H10.7Q15.2 2.8 15.2 7.3V16.7Q15.2 21.2 10.7 21.2H7.3Q2.8 21.2 2.8 16.7V7.3Q2.8 2.8 7.3 2.8Z",18],
+    ["M14.2 8V7.3Q14.2 2.8 9.7 2.8H7.3Q2.8 2.8 2.8 7.3V7.5Q2.8 12 7.3 12H9.7Q14.2 12 14.2 16.5V16.7Q14.2 21.2 9.7 21.2H7.3Q2.8 21.2 2.8 16.7V16",17]]
+    .map(([d,w])=>{const h=`<path transform="translate(${+x.toFixed(1)})" d="${d}"/>`;x+=w+2.2;return h}).join(""),W=+(x+4.3).toFixed(1);
+  return `<svg viewBox="0 0 ${W} 24" role="img" aria-label="Flamingos"><g transform="translate(6.4) skewX(-15)" ${SD_INK}>${p}</g><rect class="cut" y="5.9" width="${W}" height="3"/></svg>`})();
+const SD_F=`<i class="sd-f"><svg viewBox="0 0 22 24" aria-hidden="true"><g transform="translate(6.4) skewX(-15)" ${SD_INK}><path d="${SD_FP}"/></g><rect class="cut" y="5.9" width="22" height="3"/></svg></i>`;
 const SD_YEARS=[2018,2019,2020,2021,2022,2023,2024,2025,2026],SD_NOW=2026;
 const SD_TABS=[["team","My Team"],["league","League"],["players","Players"],["scoreboard","Scoreboard"],["standings","Standings"],["teams","Opposing Teams"]];
 const SD_SLOT={0:"QB",1:"TQB",2:"RB",3:"RB/WR",4:"WR",5:"WR/TE",6:"TE",7:"OP",16:"D/ST",17:"K",18:"P",19:"HC",20:"Bench",21:"IR",23:"FLEX"};
@@ -7101,17 +7128,23 @@ function sdGameLabel(D,g){if(g.mp<=D.reg)return "";const last=g.mp===D.lastMp,le
   return "Consolation game"}
 
 /* ----- page frame ----- */
-function sdChrome(D){const y=SD.y,me=D&&sdMine(D);
-  $("#sdBar").innerHTML=`<div class="sd-top"><div class="sd-bar"><div><span class="sd-brand"><b>Fantasy Football</b>${esc(D?D.name:"The Flamingo Men")}</span><div class="sd-years" role="group" aria-label="Season"><span>Season</span>${SD_YEARS.map(x=>`<a href="${sdHash(x,SD.tab,SD.tab==="league"||SD.tab==="standings"?SD.arg[0]:null)}"${x===y?' aria-current="true"':""}>${x}</a>`).join("")}</div></div></div>
-  <div class="sd-tabrow"><nav class="sd-tabs" aria-label="Season pages">${SD_TABS.map(([k,l])=>`<a href="${sdHash(y,k)}"${k===SD.tab?' aria-current="page"':""}>${l}</a>`).join("")}</nav>
-  ${D?`<label class="sd-me">My team<select id="sdMe" aria-label="My team">${me?"":`<option value="" selected>Pick a team</option>`}${D.teams.slice().sort((a,b)=>sdOwner(a).localeCompare(sdOwner(b))).map(t=>`<option value="${t.id}"${t===me?" selected":""}>${esc(sdOwner(t))} · ${esc(t.n)}</option>`).join("")}</select></label>`:""}</div></div>
-  ${D?sdNote(D):""}`;
-  const cur=$("#sdBar .sd-years [aria-current]"),box=cur?.parentElement;if(box&&box.scrollWidth>box.clientWidth)box.scrollLeft=cur.offsetLeft-box.clientWidth/2+cur.offsetWidth/2}
+function sdMeSel(D,cls){const me=sdMine(D);   // drawn twice: beside the tabs on a wide screen, under the bars on a phone
+  return `<label class="sd-me${cls||""}"><span>My team</span><select data-me aria-label="My team">${me?"":`<option value="" selected>Pick a team</option>`}${D.teams.slice().sort((a,b)=>sdOwner(a).localeCompare(sdOwner(b))).map(t=>`<option value="${t.id}"${t===me?" selected":""}>${esc(sdOwner(t))} · ${esc(t.n)}</option>`).join("")}</select></label>`}
+function sdChrome(D){const y=SD.y,ball=`<svg aria-hidden="true"><use href="#flamingoBall"/></svg>`;
+  $("#sdBar").innerHTML=`<div class="sd-top"><div class="sd-bar"><div><a class="sd-logo" href="#home" title="The Flamingo Men, home">${SD_LOGO}</a>
+  <div class="sd-years" role="group" aria-label="Season">${SD_YEARS.map(x=>`<a href="${sdHash(x,SD.tab,SD.tab==="league"||SD.tab==="standings"?SD.arg[0]:null)}"${x===y?' aria-current="true"':""}>${x}</a>`).join("")}</div>
+  <div class="sd-side"><a href="${sdHash(SD_NOW,"team")}" title="This season's fantasy pages">${SD_F}Fantasy</a><a href="#home" title="Back to The Flamingo Men">${ball}Main site</a></div></div></div>
+  <div class="sd-tabrow"><a class="sd-crest" href="${sdHash(y,"league")}" title="${esc(D?D.name:"League")}">${ball}</a><nav class="sd-tabs" aria-label="Season pages">${SD_TABS.map(([k,l])=>`<a href="${sdHash(y,k)}"${k===SD.tab?' aria-current="page"':""}>${l}</a>`).join("")}</nav>
+  ${D?sdMeSel(D):""}</div></div>`;
+  $("#sdNoteBox").innerHTML=D?sdMeSel(D," m")+sdNote(D):"";
+  sdCenter("#sdBar .sd-years");sdCenter("#sdBar .sd-tabs")}
+function sdCenter(sel){const box=$(sel),cur=box?.querySelector("[aria-current]");   // a strip that scrolls sideways opens on its current item
+  if(cur&&box.scrollWidth>box.clientWidth)box.scrollLeft+=cur.getBoundingClientRect().left-box.getBoundingClientRect().left-box.clientWidth/2+cur.offsetWidth/2}
 function sdNote(D){const y=D.y;
   if(D.live)return `<p class="sd-note live"><b>${y} is still being played.</b> This copy was saved from ESPN${D.saved?` on ${new Date(D.saved).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}`:""}, through Week ${D.status.latest}. It catches up with each weekly refresh.</p>`;
   const ch=CHAMPS[y],sk=SACKOS[y];
   return `<p class="sd-note">You are viewing league history pages from the <b>${y} season</b>${ch?` · Champion: ${esc(oname(ch.o))}`:""}${sk?` · Sacko: ${esc(oname(sk.o))}`:""}. <a href="${sdHash(SD_NOW,SD.tab)}">Return to the ${SD_NOW} season</a></p>`}
-function sdRender(){const D=SD.D;if(!D)return;sdChrome(D);$("#sdView").innerHTML=sdViewHTML(D)}
+function sdRender(){const D=SD.D;if(!D)return;sdChrome(D);$("#sdView").innerHTML=sdViewHTML(D);sdCenter("#sdView .sd-weeks")}
 function sdPanel(D,title,html){return `<div class="sd-panel g">${title?`<div class="sd-title"><h2>${title}</h2><span>${esc(D.name)} · ${D.y}</span></div>`:""}${html}</div>`}
 function sdViewHTML(D){const a=SD.arg,P=(t,h)=>sdPanel(D,t,h),box=a[1]!=null&&D.G[+a[1]]&&D.G[+a[1]].a!=null;
   return ({team:()=>{const t=sdMine(D);return t?sdTeamPage(D,t,a,true):P("My Team",`<p class="muted">${esc(OWNERS[SD.me||"kyle"]?short(SD.me||"kyle"):"That owner")} didn't have a team in ${D.y}. Pick any team in the “My team” menu above, or open one below.</p>${sdTeamGrid(D,null)}`)},
@@ -7322,9 +7355,11 @@ function sdFinal(D){const po=D.allMp.filter(m=>m>D.reg&&D.G.some(g=>g.mp===m)),d
 
 /* ----- controls ----- */
 (()=>{const root=$("#sdRoot");if(!root)return;
+  const hall=$("#hall-espn"),chrome=()=>document.documentElement.classList.toggle("espn-on",hall.classList.contains("on"));   // on this tab the FLAMINGOS bar stands in for the site's header
+  new MutationObserver(chrome).observe(hall,{attributes:true,attributeFilter:["class"]});chrome();
   matchMedia("(max-width:760px)").addEventListener?.("change",()=>{if(SD.D&&$("#hall-espn").classList.contains("on"))sdRender()});
   root.addEventListener("change",e=>{const el=e.target,D=SD.D;if(!D)return;
-    if(el.id==="sdMe"){const t=D.T[el.value];if(!t)return;if(t.o){SD.me=t.o;SD.meT={};try{localStorage.setItem("fm-sd-me",t.o)}catch(err){}}else SD.meT[D.y]=t.id;
+    if(el.dataset.me!=null){const t=D.T[el.value];if(!t)return;if(t.o){SD.me=t.o;SD.meT={};try{localStorage.setItem("fm-sd-me",t.o)}catch(err){}}else SD.meT[D.y]=t.id;
       if(SD.tab==="teams"&&SD.arg.length)location.hash=sdHash(D.y,"team");else sdRender();return}
     if(el.dataset.go){location.hash=el.value;return}
     if(el.dataset.thru){SD.thru[D.y]=+el.value;sdRender();return}
