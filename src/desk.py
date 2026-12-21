@@ -5,6 +5,8 @@ Reads   archive/espn/<league>/<season>/   (written by src/archive.py)
 Writes  data/desk/<season>.json           league, teams, schedule, weekly lineups, draft, moves
         data/desk/<season>-players.json   every player ESPN listed that season, week by week, plus what NFL teams gave
                                           up to each position (Points Against) and ESPN's stat corrections
+        data/desk/<season>-box.json       the fantasy points behind every lineup row, stat by stat (the Scoring Breakdown
+                                          view of a box score opens it; nothing else does)
         data/desk/index.json              which seasons exist, how big each file is, and every season's final order
                                           (the League History page reads that without opening nine season files)
 
@@ -24,12 +26,17 @@ LEAGUE[2023] = 604928347
 
 # Stat ids behind the short stat lines (same order src/players.py uses for skill players).
 OFF = ['210', '0', '1', '3', '4', '20', '23', '24', '25', '53', '58', '42', '43', '72']
-KICK = ['210', '83', '84', '86', '87', '74', '77', '80']
+OFF_2PC = ('19', '26', '44')                    # two-point conversions: pass, run, catch (ESPN's "2PC" column)
+OFF_TD = ('63', '101', '102', '103', '104')     # touchdowns that are not a pass, run or catch (ESPN's MISC "TD" column)
+KICK = ['210', '83', '84', '86', '87', '74', '77', '80', '75', '78', '81']      # the last three: attempts from 50+, 40-49, 0-39
 DST = ['210', '99', '95', '96', '105', '120', '127', '98', '97']
 BENCH = (20, 21)
 SLOT_OF = {1: '0', 2: '2', 3: '4', 4: '6', 5: '17', 16: '16'}      # a position's own lineup slot, for scoring overrides
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'espn_stat_names.json')) as _f:
     STAT_NAMES = json.load(_f)          # ESPN's own name for each stat id
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'espn_stat_abbr.json')) as _f:
+    STAT_ABBR = json.load(_f)           # ESPN's own short name for each stat id, and where it sorts on ESPN's pages
+INJ = {'QUESTIONABLE': 'Q', 'DOUBTFUL': 'D', 'OUT': 'O', 'INJURY_RESERVE': 'IR', 'SUSPENSION': 'SSPD', 'DAY_TO_DAY': 'DTD'}
 
 
 def load(lid, y, name):
@@ -50,6 +57,8 @@ def num(x, nd=2):
 def line(pos, stats):
     ids = KICK if pos == 5 else DST if pos == 16 else OFF
     out = [num(stats.get(i, 0)) for i in ids]
+    if ids is OFF:
+        out += [num(sum(stats.get(i, 0) for i in OFF_2PC)), num(sum(stats.get(i, 0) for i in OFF_TD))]
     while out and out[-1] == 0:
         out.pop()
     return out
@@ -86,8 +95,20 @@ def nfl(y):
                 pair = [g.get('awayProTeamId'), g.get('homeProTeamId'), int(g.get('date', 0) / 1000)]
                 if pair not in games.setdefault(w, []):
                     games[w].append(pair)
+    # final scores, from src/nfl_results.py: [away, home, kickoff, away points, home points]
+    rp = os.path.join(ARC, 'nfl', str(y), 'results.json.gz')
+    res = {}
+    if os.path.exists(rp):
+        with gzip.open(rp, 'rt', encoding='utf-8') as f:
+            for w, rows in json.load(f)['weeks'].items():
+                for r in rows:
+                    if r[4] == 'post' and r[2] is not None and r[3] is not None:
+                        res[(w, r[0], r[1])] = [r[2], r[3]]
     for w in games:
         games[w].sort(key=lambda g: (g[2], g[1]))
+        for g in games[w]:
+            if (w, g[0], g[1]) in res:
+                g += res[(w, g[0], g[1])]
     return {'t': teams, 'g': games}
 
 
@@ -143,6 +164,14 @@ def season(y, site_players):
     final = st.get('finalScoringPeriod') or max(wk2mp)
     latest = min(st.get('latestScoringPeriod') or final, final)
     weeks, checks, lt, swapped, odd = {}, [0, 0], {}, set(), []
+    BX = {}             # week -> team -> one {stat id: fantasy points} per lineup row, in the same order as the lineup
+    N = nfl(y)
+    lastwk = {}         # NFL team -> the last week it has a final score for (ESPN's LAST column is that game)
+    for w, gs in N['g'].items():
+        for g in gs:
+            if len(g) > 3:
+                for t in g[:2]:
+                    lastwk[t] = max(lastwk.get(t, 0), int(w))
     def row(e, w):
         ppe = e.get('playerPoolEntry') or {}
         pl = ppe.get('player') or {}
@@ -155,14 +184,15 @@ def season(y, site_players):
                 elif s.get('statSourceId') == 1:
                     proj = s
         pos = pl.get('defaultPositionId', 0)
+        ap = {k: num(v) for k, v in sorted(((act or {}).get('appliedStats') or {}).items(), key=lambda kv: int(kv[0])) if num(v)}
         return [e['playerId'], e.get('lineupSlotId', 20),
                 num(act['appliedTotal']) if act else None,
                 num(proj['appliedTotal']) if proj else None,
                 (act or proj or {}).get('proTeamId') or pl.get('proTeamId', 0),
-                line(pos, act.get('stats') or {}) if act else []]
+                line(pos, act.get('stats') or {}) if act else []], ap
     for w in range(1, latest + 1):
         box = load(lid, y, 'week_%02d_boxscore' % w)
-        out = {}
+        out, bx = {}, {}
         if box:
             for g in box.get('schedule', []):
                 if g.get('matchupPeriodId') != wk2mp.get(w):
@@ -172,17 +202,22 @@ def season(y, site_players):
                     r = s.get('rosterForCurrentScoringPeriod')
                     if not r or s.get('teamId') is None:
                         continue
-                    rows = [row(e, w) for e in r.get('entries', [])]
+                    both = [row(e, w) for e in r.get('entries', [])]
+                    rows = [b[0] for b in both]
                     out[str(s['teamId'])] = rows
+                    bx[str(s['teamId'])] = [b[1] for b in both]
                     if rows:
                         lt[(s['teamId'], str(w))] = sum(x[2] or 0 for x in rows if x[1] not in BENCH)
         ros = load(lid, y, 'week_%02d_roster' % w)
         if ros:
             for t in ros.get('teams', []):
                 if str(t['id']) not in out and (t.get('roster') or {}).get('entries'):
-                    out[str(t['id'])] = [row(e, w) for e in t['roster']['entries']]
+                    both = [row(e, w) for e in t['roster']['entries']]
+                    out[str(t['id'])] = [b[0] for b in both]
+                    bx[str(t['id'])] = [b[1] for b in both]
         if out:
             weeks[str(w)] = out
+            BX[str(w)] = bx
 
     # ESPN labels the two weekly scores of a few two-week rounds the wrong way round (the 2018 final round);
     # the lineups are right, so trust them and swap the labels back.
@@ -211,8 +246,11 @@ def season(y, site_players):
         pos = pl.get('defaultPositionId', 0)
         sea = prj = last = None
         wk = {}
+        lw, lastg = lastwk.get(pl.get('proTeamId', 0), 0), None
         for s in pl.get('stats') or []:
             src, split, sy = s.get('statSourceId'), s.get('statSplitTypeId'), s.get('seasonId')
+            if split == 1 and sy == y and src == 0 and lw and s.get('scoringPeriodId') == lw and (s.get('stats') or s.get('appliedTotal')):
+                lastg = num(s.get('appliedTotal', 0))
             if split == 0 and sy == y and src == 0:
                 sea = s
             elif split == 0 and sy == y and src == 1:
@@ -234,7 +272,11 @@ def season(y, site_players):
         if pts is not None and avg is None:
             gp = (sea.get('stats') or {}).get('210') or len([1 for c in wk.values() if c[0] is not None])
             avg = num(pts / gp) if gp else None
-        tot[p['id']] = [pts, avg, rt.get('positionalRanking', 0)]
+        # what a team page shows beside a player: season points, average, position rank, % started, % rostered and its
+        # seven-day change, his last game's points, his injury tag, and his season stat line
+        tot[p['id']] = [pts, avg, rt.get('positionalRanking', 0), num(ow.get('percentStarted'), 1), num(ow.get('percentOwned'), 1),
+                        num(ow.get('percentChange'), 1) or 0, lastg, INJ.get(pl.get('injuryStatus', ''), ''),
+                        line(pos, sea.get('stats') or {}) if sea else []]
         prow.append([p['id'], pl.get('fullName', ''), pos, pl.get('proTeamId', 0), p.get('onTeamId', 0), (p.get('status') or '')[:1],
                      pl.get('injuryStatus', ''), pts, avg, rt.get('positionalRanking', 0), rt.get('totalRanking', 0),
                      num(ow.get('percentOwned'), 1), num(ow.get('percentStarted'), 1), num(ow.get('averageDraftPosition'), 1),
@@ -255,14 +297,14 @@ def season(y, site_players):
     for pos, v in pr.items():
         rows = []
         for team, o in (v.get('ratingsByOpponent') or {}).items():
-            wkp, tot = {}, {}
+            wkp, allst = {}, {}         # (not "tot": that name is every player's season numbers, used again below)
             for s2 in o.get('stats') or []:
                 if s2.get('scoringPeriodId'):
                     wkp[str(s2['scoringPeriodId'])] = num(s2.get('appliedTotal', 0), 1)
                 else:
-                    tot = s2.get('stats') or {}
+                    allst = s2.get('stats') or {}
             rows.append([int(team), o.get('rank', 0), num(o.get('average', 0)), dict(sorted(wkp.items(), key=lambda kv: int(kv[0]))),
-                         line(int(pos), tot)])
+                         line(int(pos), allst)])
         if rows:
             PA[pos] = sorted(rows, key=lambda r: (r[1] or 99, r[0]))
 
@@ -324,6 +366,17 @@ def season(y, site_players):
     for wk in weeks.values():
         for rows in wk.values():
             used.update(r[0] for r in rows)
+    # each roster as ESPN last holds it (its Offseason view once a season ends), with how each player got there:
+    # team -> [[player, slot, D(raft) / A(dd) / T(rade), NFL team]]
+    off = {}
+    for t in (load(lid, y, 'league_mRoster') or {}).get('teams', []):
+        ent = (t.get('roster') or {}).get('entries') or []
+        for e in ent:
+            note((e.get('playerPoolEntry') or {}).get('player'))
+        if ent:
+            off[str(t['id'])] = [[e['playerId'], e.get('lineupSlotId', 20), (e.get('acquisitionType') or '?')[0],
+                                  ((e.get('playerPoolEntry') or {}).get('player') or {}).get('proTeamId', 0)] for e in ent]
+            used.update(e['playerId'] for e in ent)
     used.update(p[4] for p in picks)
     for t in tx:
         used.update(t[6]); used.update(t[7])
@@ -333,7 +386,7 @@ def season(y, site_players):
         if not n:
             sp = site_players.get(str(pid))
             n = [sp['n'], {'QB': 1, 'RB': 2, 'WR': 3, 'TE': 4, 'K': 5, 'D/ST': 16}.get(sp.get('pos'), 0), 0] if sp else ['Player %s' % pid, 0, 0]
-        pidx[str(pid)] = n + tot.get(pid, [None, None, 0])
+        pidx[str(pid)] = n + tot.get(pid, [None, None, 0, None, None, 0, None, '', []])
 
     rs, sc = se.get('rosterSettings', {}), sc0
     core = {
@@ -354,8 +407,13 @@ def season(y, site_players):
             'items': sorted([[i['statId'], num(i.get('points', 0), 4), {k: num(v, 4) for k, v in (i.get('pointsOverrides') or {}).items()}]
                              for i in sc.get('scoringItems', [])], key=lambda i: i[0]),
             'public': bool(se.get('isPublic')),
+            # ESPN's own name, short name and page order for each stat the league scores
+            'names': {str(i['statId']): [STAT_NAMES.get(str(i['statId']), 'Stat %s' % i['statId'])] + STAT_ABBR.get(str(i['statId']), ['', 999])
+                      for i in sc.get('scoringItems', [])},
         },
-        'teams': teams, 'games': games, 'weeks': weeks, 'P': pidx, 'draft': draft, 'tx': tx, 'nfl': nfl(y),
+        'teams': teams, 'games': games, 'weeks': weeks, 'off': off, 'P': pidx, 'draft': draft, 'tx': tx, 'nfl': N,
+        # ESPN's OPRK: where each NFL team ranks in fantasy points given up to a position ({position: {NFL team: rank}})
+        'oprk': {pos: {str(r[0]): r[1] for r in rows if r[1]} for pos, rows in PA.items()},
     }
     if not core['status']['done']:      # a season still being played: say when this copy was taken
         try:
@@ -365,13 +423,14 @@ def season(y, site_players):
             pass
     os.makedirs(OUT, exist_ok=True)
     sizes = []
-    for name, obj in (('%d.json' % y, core), ('%d-players.json' % y, {'y': y, 'P': prow, 'PA': PA, 'SC': SC, 'SN': {k: STAT_NAMES.get(k, 'Stat ' + k) for k in sorted(stat_ids, key=int)}})):
+    for name, obj in (('%d.json' % y, core), ('%d-players.json' % y, {'y': y, 'P': prow, 'PA': PA, 'SC': SC, 'SN': {k: STAT_NAMES.get(k, 'Stat ' + k) for k in sorted(stat_ids, key=int)}}),
+                      ('%d-box.json' % y, {'y': y, 'W': BX})):
         s = json.dumps(obj, separators=(',', ':'), ensure_ascii=False)
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
             f.write(s)
         sizes.append(len(s.encode('utf-8')))
-    print('%d: %d teams, %d games, %d weeks of lineups (%d team scores checked, %d off), %d picks, %d moves, %d players  [%d KB + %d KB]' % (
-        y, len(teams), len(games), len(weeks), checks[0], checks[1], len(picks), len(tx), len(prow), sizes[0] / 1024, sizes[1] / 1024))
+    print('%d: %d teams, %d games, %d weeks of lineups (%d team scores checked, %d off), %d picks, %d moves, %d players  [%d KB + %d KB + %d KB]' % (
+        y, len(teams), len(games), len(weeks), checks[0], checks[1], len(picks), len(tx), len(prow), sizes[0] / 1024, sizes[1] / 1024, sizes[2] / 1024))
     if swapped:
         print('      weekly score labels swapped back in round(s)', sorted(swapped))
     for o in odd:
