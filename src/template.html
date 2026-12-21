@@ -2118,8 +2118,9 @@ html.espn-on .topbar,html.espn-on header.site,html.espn-on body>.meander{display
 #hall-espn .sd-sub>span{font-size:12px;line-height:40px}
 /* logos */
 #hall-espn .sd-lg{display:inline-flex;flex:none;--s:34px}
-#hall-espn .sd-lg .tav{--s:inherit}
-#hall-espn .tav-l{border-radius:50%}
+#hall-espn .sd-ph{display:block;flex:none;width:var(--s);height:var(--s);border-radius:50%;object-fit:cover;background:var(--e-card)}
+/* no saved photo: a plain gray shield, drawn for this site (ESPN shows its own stock logo there) */
+#hall-espn .sd-ph.ph{border-radius:0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><clipPath id='s'><path d='M16 3.2 26.6 6.6v8.9c0 6.3-4.3 10.9-10.6 13.6C9.7 26.4 5.4 21.8 5.4 15.5V6.6z'/></clipPath></defs><path d='M16 3.2 26.6 6.6v8.9c0 6.3-4.3 10.9-10.6 13.6C9.7 26.4 5.4 21.8 5.4 15.5V6.6z' fill='%23b4b6b8'/><path clip-path='url(%23s)' d='M3 24 24 3h7L3 31z' fill='%23d3d5d7'/><path d='M16 3.2 26.6 6.6v8.9c0 6.3-4.3 10.9-10.6 13.6C9.7 26.4 5.4 21.8 5.4 15.5V6.6z' fill='none' stroke='%238b8d8f' stroke-width='1.6' stroke-linejoin='round'/></svg>") center/contain no-repeat;font-size:0;color:transparent;overflow:hidden}
 #hall-espn .sd-lg .av,#hall-espn .av{width:var(--s);height:var(--s);font-size:calc(var(--s)*.36);font-weight:700;border:1px solid var(--e-line);background:var(--e-soft);color:var(--e-mid)}
 /* team header */
 #hall-espn .sd-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:16px 28px;align-items:start}
@@ -7162,7 +7163,9 @@ const sdOwner=t=>t?(OWNERS[t.o]?short(t.o):(t.own?.[0]||t.n)):"Unknown";
 const sdRec=x=>`${x.w}-${x.l}-${x.tie}`;
 const sdSum=o=>Math.round(Object.values(o).reduce((a,b)=>a+b,0)*100)/100;
 const sdTot=(g,s)=>g.win==="UNDECIDED"?sdSum(s==="h"?g.hw:g.aw):(s==="h"?g.hp:g.ap);
-function sdLogo(D,t,s){return `<span class="sd-lg"${s?` style="--s:${s}px"`:""}>${OWNERS[t.o]?tav(t.o,D.y):`<span class="av" aria-hidden="true">${esc((t.ab||"?").slice(0,2))}</span>`}</span>`}
+// Team photo only (Kyle, 2026-12-21: "Dont put the people's photos in the corner of their team photo, just do the team photo
+// just like ESPN does"): that season's logo in a circle, or a plain gray shield when no logo was saved or the link died.
+function sdLogo(D,t,s){const L=logoOf(t.o,D.y),ph=(t.ab||"?").slice(0,4);return `<span class="sd-lg"${s?` style="--s:${s}px"`:""}>${L?logoImg(L,"sd-ph",ph):`<span class="sd-ph ph" aria-hidden="true">${esc(ph)}</span>`}</span>`}
 function sdMine(D){if(SD.meT[D.y]!=null&&D.T[SD.meT[D.y]])return D.T[SD.meT[D.y]];let o=SD.me;if(!o){try{o=localStorage.getItem("fm-sd-me")}catch(e){}}o=o||"kyle";return D.teams.find(t=>t.o===o)||null}
 const sdTHref=(D,t)=>sdMine(D)===t?sdHash(D.y,"team"):sdHash(D.y,"teams",t.id);
 const sdTm=(D,t,sub)=>`<span class="sd-tm">${sdLogo(D,t,30)}<span><a href="${sdTHref(D,t)}">${esc(t.n)}</a><small>${esc(sub??sdOwner(t))}</small></span></span>`;
