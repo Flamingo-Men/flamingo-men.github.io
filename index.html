@@ -7059,10 +7059,10 @@ function sdBox(D,g,w){const ws=(D.mps[g.mp]||[]).filter(k=>D.weeks[k]),wk=ws.inc
 function sdScore(D,a){const cur=D.live?Math.min(D.status.mp||D.lastMp,D.lastMp):D.lastMp,mp=D.allMp.includes(+a[0])?+a[0]:cur;
   if(a[1]!=null&&D.G[+a[1]]&&D.G[+a[1]].a!=null)return sdBox(D,D.G[+a[1]],+a[2]||null);
   const gs=D.G.filter(g=>g.mp===mp),has=m=>D.G.some(g=>g.mp===m),i=D.allMp.indexOf(mp),prev=D.allMp[i-1],next=D.allMp[i+1];
-  const sec=[["NONE",""],["WINNERS_BRACKET","Playoff bracket"],["WINNERS_CONSOLATION_LADDER","Playoff placement games"],["LOSERS_CONSOLATION_LADDER","Consolation bracket"]];
+  const sec=[[["NONE"],""],[["WINNERS_BRACKET","WINNERS_CONSOLATION_LADDER"],"Playoffs"],[["LOSERS_CONSOLATION_LADDER"],"Consolation bracket"]];   // title game first, then the placement games
   return `<div class="sd-ctl"><label>Matchups<select data-go="1">${D.allMp.map(m=>`<option value="${sdHash(D.y,"scoreboard",m)}"${m===mp?" selected":""}${has(m)?"":" disabled"}>${esc(sdMpName(D,m,true))}${has(m)?"":" (not set yet)"}</option>`).join("")}</select></label>
   ${prev&&has(prev)?`<a class="sd-pill" href="${sdHash(D.y,"scoreboard",prev)}">‹ ${esc(sdMpName(D,prev))}</a>`:""}${next&&has(next)?`<a class="sd-pill" href="${sdHash(D.y,"scoreboard",next)}">${esc(sdMpName(D,next))} ›</a>`:""}</div>
-  ${gs.length?sec.map(([k,h])=>{const v=gs.filter(g=>g.tier===k);return v.length?`${h?`<div class="sd-h"><h3>${h}</h3></div>`:""}<div class="sd-mus">${v.map(g=>sdMu(D,g)).join("")}</div>`:""}).join(""):`<p class="muted">ESPN hasn't set these matchups yet.</p>`}`}
+  ${gs.length?sec.map(([k,h])=>{const v=gs.filter(g=>k.includes(g.tier)).sort((a,b)=>k.indexOf(a.tier)-k.indexOf(b.tier));return v.length?`${h?`<div class="sd-h"><h3>${h}</h3></div>`:""}<div class="sd-mus">${v.map(g=>sdMu(D,g)).join("")}</div>`:""}).join(""):`<p class="muted">ESPN hasn't set these matchups yet.</p>`}`}
 
 /* ----- a team's page: My Team and Opposing Teams ----- */
 function sdTeamGrid(D,mine){const st=sdStand(D);
