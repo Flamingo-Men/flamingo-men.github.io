@@ -2446,6 +2446,56 @@ html.espn-on .topbar,html.espn-on header.site,html.espn-on body>.meander{display
   #hall-espn .sd-cal{margin-left:2px;padding-left:8px}
   #hall-espn .sd-bg a{padding:0 12px}
 }
+/* ----- League pages, to ESPN's measurements: 15px section titles, plain two-column tables with 28px rows, cards for rosters and draft rounds */
+#hall-espn .sd-sect{margin-bottom:30px}
+#hall-espn .sd-sect:last-child{margin-bottom:8px}
+#hall-espn .sd-st{margin:8px 0;padding-left:12px;font-size:15px;font-weight:600;line-height:21px;text-transform:capitalize;color:var(--e-body)}
+#hall-espn .sd-sg{margin:14px 0 6px;padding-left:12px;font-size:12px;font-weight:600;line-height:16px;text-transform:uppercase;color:var(--e-mid)}
+#hall-espn .sd-e.kv{table-layout:fixed}
+#hall-espn .sd-e.kv tbody{border-top:1px solid var(--e-line);border-bottom:1px solid var(--e-line)}
+#hall-espn .sd-e.kv td{height:28px;padding:7px 8px 7px 12px;line-height:14px;white-space:normal;overflow-wrap:anywhere}
+#hall-espn .sd-e.kv td:first-child{width:44%}
+#hall-espn .sd-e.t28 td{height:28px}
+#hall-espn .sd-e.mt{margin-top:12px}
+#hall-espn .sd-e.wrap td{white-space:normal}
+#hall-espn .sd-e td a.w{font-weight:700}
+#hall-espn .sd-e.act td{height:auto;padding:10px 8px 10px 6px;white-space:normal;line-height:16px;vertical-align:top}
+#hall-espn .sd-e.act td.d{width:120px;white-space:nowrap}
+#hall-espn .sd-e.act td.ty{width:170px}
+#hall-espn .sd-e.act :is(td.d,td.ty)>:is(b,span){display:block}
+#hall-espn .sd-e.act td>b{font-weight:600;color:var(--e-ink)}
+#hall-espn .sd-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}
+#hall-espn .sd-hd a{font-size:12px;line-height:16px}
+#hall-espn .sd-lgl{flex:none;display:grid;place-items:center;width:88px;height:88px;margin:0 28px 0 10px;border-radius:50%;background:var(--e-soft)}
+#hall-espn .sd-lgl svg{width:56px;height:56px}
+#hall-espn .sd-lh .sd-e.kv{margin-top:18px}
+#hall-espn .sd-rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+#hall-espn .sd-panel.rc{margin:0;padding:2px 2px 4px}
+#hall-espn .rc .rch{display:flex;align-items:center;gap:6px;margin:16px 0 8px;padding:0 12px 0 16px;font-size:16px;font-weight:600;line-height:21px}
+#hall-espn .rc .rch a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hall-espn .rc .rch span:last-child{white-space:nowrap;color:var(--e-body)}
+#hall-espn .sd-dd{display:flex;flex-wrap:wrap;font-size:12px;line-height:16px;color:var(--e-sub)}
+#hall-espn .sd-dd span{padding:16px 28px 0 0}
+#hall-espn .sd-dd b{margin-left:6px;font-weight:600;color:var(--e-ink)}
+#hall-espn .sd-view.dv{margin:24px 0 4px}
+#hall-espn .sd-view.sv{margin:8px 0 30px;row-gap:6px}
+#hall-espn .sd-dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+#hall-espn .sd-panel.dc{margin:0;padding:24px 12px}
+#hall-espn .sd-dt{margin:0 0 15px;font-size:16px;font-weight:700;line-height:18px;color:var(--e-body)}
+#hall-espn .sd-dt a{color:inherit;text-decoration:none}
+#hall-espn .tp2{font-size:11px;color:var(--e-num)}
+#hall-espn .sd-fl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin:20px 0 12px}
+#hall-espn .sd-fl label{display:grid;gap:8px;font-size:12px;line-height:16px;color:var(--e-ink)}
+#hall-espn .sd-cap{margin:0 0 8px;font-size:16px;font-weight:700;line-height:18px;color:var(--e-ink)}
+#hall-espn .sd-x.sch{margin-bottom:18px}
+#hall-espn .sd-p{margin:12px 0 0;font-size:12px;line-height:16px;color:var(--e-sub)}
+#hall-espn .sd-morep{margin:24px 0 8px;text-align:center}
+@media (max-width:1000px){#hall-espn .sd-rg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  #hall-espn .sd-rg,#hall-espn .sd-dg{grid-template-columns:minmax(0,1fr)}
+  #hall-espn .sd-lgl{width:64px;height:64px;margin:0 14px 0 2px}
+  #hall-espn .sd-lgl svg{width:40px;height:40px}
+}
 /* ---------- /SEASON DESK ---------- */
 </style>
 
@@ -7230,7 +7280,7 @@ const SD_STAT={0:"Pass attempt",1:"Completion",2:"Incompletion",3:"Passing yard"
 const sdGroup=id=>id<23?"Passing":id<41?"Rushing":id<62?"Receiving":id<74?"Miscellaneous":id<89||(id>=198&&id<=205)?"Kicking":"Team defense and special teams";
 
 const sdS=x=>x==null?"--":(Math.round(x*100)%10?(+x).toFixed(2):(+x).toFixed(1));     // points as ESPN writes them: 203.4, 275.58, 324.0, and -- for none
-const sdF=sdS,sd1=x=>x==null?"--":(+x).toFixed(1),sdF2=x=>x==null?"--":(+x).toFixed(2);
+const sdF=sdS,sd1=x=>x==null?"--":(Math.round(x*10+1e-7)/10).toFixed(1),sdF2=x=>x==null?"--":(+x).toFixed(2);
 const sdOrd=n=>{const v=n%100;return n+(v>10&&v<14?"th":["th","st","nd","rd"][n%10]||"th")};
 const sdHash=(...p)=>"#espn/"+p.filter(x=>x!=null&&x!=="").join("/");
 const sdDate=(s,yr)=>s?new Date(s*1000).toLocaleDateString(undefined,yr?{month:"short",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"}):"";
@@ -7331,7 +7381,7 @@ function sdPanel(D,title,html,right){return `<div class="sd-panel g">${title?`<d
 function sdViewHTML(D){const a=SD.arg,P=(t,h)=>sdPanel(D,t,h),box=a[1]!=null&&D.G[+a[1]]&&D.G[+a[1]].a!=null,lg=sdLgPage(a),pg=sdPlPage(a);
   return ({team:()=>{const t=sdMine(D);return t?sdTeamPage(D,t,a,true):P("My Team",`<p class="muted">${esc(OWNERS[SD.me||"kyle"]?short(SD.me||"kyle"):"That owner")} didn't have a team in ${D.y}. Pick any team in the team menu above, or open one below.</p>${sdTeamGrid(D,null)}`)},
     teams:()=>D.T[a[0]]?sdTeamPage(D,D.T[a[0]],a.slice(1),false):P("Opposing Teams",sdTeamGrid(D,sdMine(D))),
-    league:()=>P(lg==="archive"?"Data Archive":SD_LG.find(s=>s[0]===lg)[1],sdLeague(D,lg,a.slice(1))),
+    league:()=>sdLeague(D,lg,a.slice(1)),
     players:()=>P(SD_PLG.find(s=>s[0]===pg)[1],sdPlayers(D,pg,a.slice(1))),
     fantasycast:()=>sdCast(D,a),
     scoreboard:()=>box?sdBoxPage(D,D.G[+a[1]],a.slice(2),"scoreboard"):sdScore(D,a),standings:()=>sdStandings(D,a)})[SD.tab]()}
@@ -7522,101 +7572,148 @@ function sdActText(D,x){const P=id=>{const p=sdP(D,id);return `${pn(p[0])} <smal
 function sdActList(D,acts){if(!acts.length)return `<p class="muted">Nothing on file.</p>`;
   const tag=x=>x.k==="TR"?'<span class="tag tr">Trade</span>':x.fail?'<span class="tag no">No luck</span>':!x.add.length?'<span class="tag dr">Drop</span>':x.k==="WV"?'<span class="tag wv">Waiver</span>':'<span class="tag fa">Add</span>';
   return `<ul class="sd-act">${acts.map(x=>`<li><span class="d">${sdDate(x.d,1)}</span><span>${tag(x)}</span><span>${sdActText(D,x)}</span></li>`).join("")}</ul>`}
+// A move the way ESPN's Recent Activity lists it: the date, the kind of transaction, then one line for each player with
+// where he came from and where he went ("added ... from Free Agency to Bench", "dropped ... from Roster to Waivers").
+const sdPT=(D,id)=>{const p=sdP(D,id);return `${pn(p[0])}, ${esc(sdAb(sdNfl(D,p[2])))} ${SD_POS[p[1]]||""}`};
+function sdActE(D,x){const tl=t=>t?`<a href="${sdTHref(D,t)}">${esc(t.n)}</a>`:"";
+  if(x.k==="TR"){const legs=TRI_OF[x.tr.id]?TR.filter(t=>TRI_OF[x.tr.id].includes(t.id)):[x.tr],seen=new Set(),nm=z=>{const t=D.teams.find(t=>t.o===z.o);return t?tl(t):esc(OWNERS[z.o]?short(z.o):z.team)};
+    const lines=legs.flatMap(t=>[[t.a,t.b],[t.b,t.a]]).filter(([z])=>{const k=z.o+"|"+z.gave.join();if(seen.has(k))return false;seen.add(k);return true})
+      .flatMap(([z,o])=>z.gave.map(v=>{const [n,p]=v.split("|");return `${nm(z)} traded ${p==="Pick"||!p?esc(n):`${pn(n)}, ${esc(p)}`} to ${nm(o)}`}));
+    return {sub:x.tr.st==="vetoed"?"Trade Vetoed":"Trade Processed",lines}}
+  const T=tl(D.T[x.t]),wv=x.k==="WV";
+  return {sub:(x.add.length&&x.drop.length?"Add/Drop":x.add.length?"Add":"Drop")+(wv?" (Waivers)":""),
+    lines:[...x.add.map(id=>`${T} added ${sdPT(D,id)} from ${wv?"Waivers":"Free Agency"} to Bench`),...x.drop.map(id=>`${T} dropped ${sdPT(D,id)} from Roster to Waivers`)]}}
+function sdActT(D,acts){if(!acts.length)return `<div class="sd-none">No activity on file.</div>`;
+  const dt=x=>{const d=new Date(x.d*1000);return `<b>${d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</b>${x.k==="TR"?"":`<span>${d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</span>`}`};
+  return `<div class="sd-x"><table class="sd-e act"><thead><tr><th class="l">Date</th><th class="l">Type</th><th class="l">Detail</th></tr></thead><tbody>${acts.map(x=>{const e=sdActE(D,x);
+    return `<tr><td class="l d">${dt(x)}</td><td class="l ty"><b>Transaction</b><span>${e.sub}</span></td><td class="l">${e.lines.join("<br>")}</td></tr>`}).join("")}</tbody></table></div>`}
 
 /* ----- League ----- */
+// Each League page follows ESPN's own: the white title card with the green bar, section titles, and its plain two-column tables.
+const sdSt=t=>`<h3 class="sd-st">${t}</h3>`,sdSect=(t,html,id)=>`<section class="sd-sect"${id?` id="${id}"`:""}>${sdSt(t)}${html}</section>`;
+const sdKV=rows=>`<table class="sd-e kv"><tbody>${rows.filter(r=>r&&r[1]!=null&&r[1]!=="").map(r=>`<tr><td class="l">${r[0]}</td><td class="l b">${r[1]}</td></tr>`).join("")}</tbody></table>`;
+const sdTn=(D,t,extra,s=20)=>`<span class="sd-tn">${sdLogo(D,t,s)}<a href="${sdTHref(D,t)}">${esc(t.n)}</a>${extra?`<i>${extra}</i>`:""}</span>`;
+const sdRec2=x=>`(${x.w}-${x.l}${x.tie?"-"+x.tie:""})`,sdEnumT=s=>String(s||"").toLowerCase().split("_").filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");
+const sdSeasonSel=(D,...p)=>`<select data-go="1" aria-label="Season">${SD_YEARS.slice().reverse().map(x=>`<option value="${sdHash(x,...p)}"${x===D.y?" selected":""}>${x}</option>`).join("")}</select>`;
+const sdInfo=html=>`<div class="sd-none">${html}</div>`;
+// the regular-season table of each division, as on Standings and on League Home
+function sdDivTables(D,st){const pct=v=>v.toFixed(3).replace(/^0/,"");
+  const tb=(rows,div)=>`<div><h3 class="sd-div">${div}</h3><div class="sd-x">${sdT("s",48,211,84,66,66,110)}<thead><tr><th>RK</th><th class="l">Team</th><th>W</th><th>L</th><th>T</th><th>PCT</th></tr></thead>
+    <tbody>${rows.map((x,i)=>`<tr><td>${i+1}</td><td class="l">${sdTn(D,x.t,"",24)}</td><td>${x.w}</td><td>${x.l}</td><td>${x.tie}</td><td>${pct(x.pct)}</td></tr>`).join("")}</tbody></table></div></div>`;
+  return `<div class="sd-divs${D.divs.length>1?"":" one"}">${D.divs.length>1?D.divs.map(d=>tb(st.byDiv[d[0]]||[],esc(d[1]))).join(""):tb(st.rows,esc(D.divs[0]?.[1]||D.name))}</div>`}
 function sdLeague(D,k,a){return ({"":sdLgHome,settings:sdLgSettings,members:sdLgMembers,rosters:sdLgRosters,schedule:sdLgSchedule,messageboard:sdLgBoard,transactioncounter:sdLgCounter,history:sdLgHistory,draftrecap:sdLgDraft,email:sdLgEmail,recentactivity:sdLgActivity,archive:sdLgArchive})[k](D,a)}
+// League Home: the league's own header, this week's (or the last) matchups, the standings and the latest moves
 function sdLgHome(D){const s=D.set,done=D.status.done,ch=done&&CHAMPS[D.y],sk=done&&SACKOS[D.y],st=sdStand(D),pw=(s.sched.playoffMatchupPeriodLength||1);
   const top=D.teams.slice().sort((a,b)=>b.pf-a.pf)[0],best=D.G.filter(g=>g.mp<=D.reg).flatMap(g=>[[g.hp,g.h,g.mp],[g.ap,g.a,g.mp]]).filter(v=>v[1]!=null).sort((a,b)=>b[0]-a[0])[0];
-  const final=D.teams.some(t=>t.fin)&&done,has=m=>D.G.some(g=>g.mp===m&&g.a!=null),c0=D.live?Math.min(D.status.mp||D.lastMp,D.lastMp):D.lastMp,cur=has(c0)?c0:D.allMp.filter(has).pop(),gs=D.G.filter(g=>g.mp===cur&&g.a!=null);
-  const tiers=["WINNERS_BRACKET","NONE","WINNERS_CONSOLATION_LADDER","LOSERS_CONSOLATION_LADDER"],acts=sdActs(D).filter(x=>!x.fail).slice(0,8),mine=sdMine(D);
-  return `<dl class="sd-dl">${[["League",esc(D.name)],["Season",D.y],["Teams",D.teams.length],["Divisions",D.divs.length>1?D.divs.map(d=>esc(d[1])).join(", "):"None"],["Regular season",`${D.reg} weeks`],["Playoffs",`${D.po} teams, ${D.lastMp-D.reg} round${D.lastMp-D.reg===1?"":"s"}, ${pw===1?"one week":pw+" weeks"} each`],
-    ch?["Champion",esc(oname(ch.o))]:null,sk?["Sacko",esc(oname(sk.o))]:null,COMMISH[D.y]?["Commissioner",esc(commish(D.y))]:null,top?["Most points (regular season)",`${esc(sdOwner(top))}, ${sdF(top.pf)}`]:null,best?["Best week",`${esc(sdOwner(D.T[best[1]]))}, ${sdF(best[0])} in Week ${best[2]}`]:null,["Moves on file",D.tx.filter(t=>!t[4]).length+uniqT(TR.filter(x=>x.s===D.y)).length]].filter(Boolean).map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>
-  ${gs.length?`<div class="sd-h"><h3>${esc(sdMpName(D,cur))} matchups</h3><a href="${sdHash(D.y,"scoreboard",cur)}">Scoreboard ›</a></div><div class="sd-mus">${gs.slice().sort((a,b)=>tiers.indexOf(a.tier)-tiers.indexOf(b.tier)).map(g=>sdMu(D,g)).join("")}</div>`:""}
-  <div class="sd-h"><h3>${final?"Final placings":"Standings"}</h3><a href="${sdHash(D.y,"standings")}">Full standings ›</a></div>
-  <div class="tablebox"><table class="sd-t"><thead><tr><th class="n">${final?"Finish":"#"}</th><th>Team</th><th class="n">Record</th><th class="n">PF</th><th class="n">PA</th><th class="n">Streak</th><th class="n">Seed</th></tr></thead><tbody>${D.teams.slice().sort((a,b)=>final?a.fin-b.fin:st.R[a.id].rk-st.R[b.id].rk).map(t=>{const x=st.R[t.id];
-    return `<tr${t===mine?' class="me"':""}><td class="n">${final?t.fin:x.rk}</td><td>${sdTm(D,t)}</td><td class="n">${sdRec(x)}</td><td class="n">${sdF(x.pf)}</td><td class="n">${sdF(x.pa)}</td><td class="n">${x.stk}</td><td class="n">${t.seed||"–"}</td></tr>`}).join("")}</tbody></table></div>
-  <div class="sd-h"><h3>Recent Activity</h3><a href="${sdHash(D.y,"league","recentactivity")}">All activity ›</a></div>${sdActList(D,acts)}
-  <div class="sd-h"><h3>League Manager's Note</h3></div><p class="muted" style="margin:0">No league manager's note came with ESPN's data for ${D.y}.</p>
-  <p class="muted" style="margin:18px 0 0">Every raw ESPN file behind these pages is in the <a href="${sdHash(D.y,"league","archive")}">data archive</a>.</p>`}
-function sdLgMembers(D){return `<div class="tablebox"><table class="sd-t"><thead><tr><th>Team name</th><th>Abbrv</th>${D.divs.length>1?"<th>Division</th>":""}<th>Manager name</th><th>Status</th><th>On this site</th></tr></thead><tbody>${D.teams.slice().sort((a,b)=>a.id-b.id).map(t=>`<tr><td>${sdTm(D,t,"Team "+t.id)}</td><td>${esc(t.ab)}</td>${D.divs.length>1?`<td>${esc(sdDiv(D,t.div))}</td>`:""}<td>${esc(t.own.join(", "))}${(COMMISH[D.y]||[]).includes(t.o)?' <span class="tag">Commissioner</span>':""}</td><td>${t.own.length?"Joined":'<span class="muted">Open</span>'}</td><td>${OWNERS[t.o]?`<a href="#teams" onclick="goTeam('${t.o}');return false">${esc(short(t.o))}</a>`:""}</td></tr>`).join("")}</tbody></table></div>
-  <p class="muted" style="margin:12px 0 0">ESPN's page also showed each manager's email and invite status to the commissioner. Email addresses and ESPN account names are left out of this public copy.</p>`}
+  const has=m=>D.G.some(g=>g.mp===m&&g.a!=null),c0=D.live?Math.min(D.status.mp||D.lastMp,D.lastMp):D.lastMp,cur=has(c0)?c0:D.allMp.filter(has).pop(),gs=D.G.filter(g=>g.mp===cur&&g.a!=null);
+  const tiers=["WINNERS_BRACKET","NONE","WINNERS_CONSOLATION_LADDER","LOSERS_CONSOLATION_LADDER"],acts=sdActs(D).filter(x=>!x.fail).slice(0,8),lm=COMMISH[D.y]?esc(commish(D.y)):"";
+  const hd=(t,href,l)=>`<div class="sd-hd"><h3 class="sd-sec">${t}</h3>${href?`<a href="${href}">${l}</a>`:""}</div>`;
+  return `<div class="sd-panel g sd-th sd-lh"><div class="top"><span class="sd-lgl"><svg aria-hidden="true"><use href="#flamingoBall"/></svg></span><div><div class="l1"><h2>${esc(D.name)}</h2></div>
+    <div class="l2"><a href="${sdHash(D.y,"league","settings")}">${D.y} Season</a>${lm?`<span>League Manager: ${lm}</span>`:""}<span>${D.teams.length} Teams</span><span>Head to Head Points</span></div></div></div>
+    ${sdKV([["Divisions",D.divs.length>1?D.divs.map(d=>esc(d[1])).join(", "):"None"],["Regular Season",`${D.reg} Matchups`],["Playoffs",`${D.po} Teams, ${D.lastMp-D.reg} Round${D.lastMp-D.reg===1?"":"s"}, ${pw} Week${pw===1?"":"s"} Each`],
+      ch?["Champion",esc(oname(ch.o))]:null,sk?["Sacko",esc(oname(sk.o))]:null,top?["Most Points (Regular Season)",`${esc(top.n)}, ${sdF(top.pf)}`]:null,best?["Best Week",`${esc(D.T[best[1]].n)}, ${sdF(best[0])} in NFL Week ${(D.mps[best[2]]||[best[2]])[0]}`]:null,
+      ["Transactions On File",D.tx.filter(t=>!t[4]).length+uniqT(TR.filter(x=>x.s===D.y)).length],["Data Archive",`<a href="${sdHash(D.y,"league","archive")}">Every raw ESPN file behind these pages</a>`]])}</div>
+  <div class="sd-panel">${hd("League Manager's Note")}${sdInfo(`No League Manager's Note came with ESPN's data for ${D.y}.`)}</div>
+  ${gs.length?`<div class="sd-panel">${hd(`${sdMpEL(D,cur)} Matchups`,sdHash(D.y,"scoreboard",cur),"Full Scoreboard")}<div class="sd-mus">${gs.slice().sort((a,b)=>tiers.indexOf(a.tier)-tiers.indexOf(b.tier)).map(g=>sdMu(D,g)).join("")}</div></div>`:""}
+  <div class="sd-panel">${hd("Standings",sdHash(D.y,"standings"),"Full Standings")}${sdDivTables(D,st)}</div>
+  <div class="sd-panel">${hd("Recent Activity",sdHash(D.y,"league","recentactivity"),"View All Activity")}${sdActT(D,acts)}</div>`}
+function sdLgMembers(D){const lm=COMMISH[D.y]||[],ts=D.teams.slice().sort((a,b)=>a.id-b.id);
+  return sdPanel(D,"League Members",`<div class="sd-x">${sdT("s",50,90,330,170,320,140)}<thead><tr><th>#</th><th class="l">Abbrv</th><th class="l">Team Name</th><th class="l">Division</th><th class="l">Manager Name</th><th class="l">Status</th></tr></thead>
+    <tbody>${ts.map((t,i)=>`<tr><td>${i+1}</td><td class="l">${esc(t.ab)}</td><td class="l">${sdTn(D,t)}</td><td class="l">${D.divs.length>1?esc(sdDiv(D,t.div)):"--"}</td><td class="l">${esc(t.own.join(", ")||sdOwner(t))}${lm.includes(t.o)?" (League Manager)":""}</td><td class="l">${t.own.length?"Joined":"Open"}</td></tr>`).join("")}</tbody></table></div>
+  ${sdInfo("ESPN's page also showed each manager's email address and invite status to the League Manager. Email addresses and ESPN account names are left out of this public copy.")}`)}
 function sdLgBoard(D){const now=D.y===SD_NOW;
-  return `<p style="max-width:72ch;margin:0 0 10px">ESPN's message board and league chat held what members wrote to each other. This site is public, so those posts are not shown here.</p>
-  <p style="max-width:72ch;margin:0 0 10px">${now?`The ${D.y} message board, league chat and direct messages were saved in full to the league's private archive, which is kept off this site.`:`ESPN only hands back posts for the season being played, so nothing came back for ${D.y}. The ${SD_NOW} board, league chat and direct messages are saved in the league's private archive, kept off this site.`}</p>
-  <p class="muted" style="max-width:72ch;margin:0">What ESPN itself posted to the league (adds, drops, waiver claims, trades) is under <a href="${sdHash(D.y,"league","recentactivity")}">Recent Activity</a>.</p>`}
-function sdLgEmail(D){return `<p style="max-width:72ch;margin:0 0 10px">On ESPN this page was a form for sending one email to every league member: a subject, a message and a Send button. It kept no record of what was sent, so there is nothing from it to save, and nothing can be sent from this copy.</p>
-  <p class="muted" style="max-width:72ch;margin:0">The league's managers are listed under <a href="${sdHash(D.y,"league","members")}">Members</a>.</p>`}
-// ESPN's Transaction Counter: its running count of each team's trades, pickups, drops and lineup moves, then pickups by matchup
-function sdLgCounter(D){const s=D.set.acq,ts=D.teams.slice().sort((a,b)=>a.id-b.id),sum=i=>ts.reduce((n,t)=>n+(t.tc[i]||0),0),bud=sum(5)>0,mine=sdMine(D);
-  const mps=D.allMp.filter(m=>ts.some(t=>t.tcm&&t.tcm[m])),lim=v=>v==null||v<0?"No limit":v,wk=t=>mps.reduce((n,m)=>n+(t.tcm?.[m]||0),0);
-  return `<dl class="sd-dl">${[["Season acquisition limit",lim(s.acquisitionLimit)],["Matchup acquisition limit",s.matchupAcquisitionLimit>0?s.matchupAcquisitionLimit:"No limit"],["Trade limit",lim(D.set.trade.max)]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>
-  <div class="sd-h"><h3>Transaction Counter</h3><span class="muted">ESPN's running count for each team${D.live?", as of the save":""}</span></div>
-  <div class="tablebox"><table class="sd-t"><thead><tr><th>Team name</th><th class="n">Trade</th><th class="n">Acq</th><th class="n">Drop</th><th class="n">Activate</th><th class="n">IR</th>${bud?'<th class="n">Budget spent</th>':""}</tr></thead><tbody>${ts.map(t=>`<tr${t===mine?' class="me"':""}><td>${sdTm(D,t)}</td><td class="n">${t.tc[2]}</td><td class="n">${t.tc[0]}</td><td class="n">${t.tc[1]}</td><td class="n">${t.tc[3]}</td><td class="n">${t.tc[4]}</td>${bud?`<td class="n">$${t.tc[5]}</td>`:""}</tr>`).join("")}
-  <tr class="tot"><td>League total</td><td class="n">${sum(2)}</td><td class="n">${sum(0)}</td><td class="n">${sum(1)}</td><td class="n">${sum(3)}</td><td class="n">${sum(4)}</td>${bud?`<td class="n">$${sum(5)}</td>`:""}</tr></tbody></table></div>
-  ${mps.length?`<div class="sd-h"><h3>Weekly Acquisitions</h3><span class="muted">Pickups in each matchup</span></div><div class="tablebox"><table class="sd-t"><thead><tr><th>Team name</th>${mps.map(m=>`<th class="n">${m<=D.reg?"Wk "+m:"PO "+(m-D.reg)}</th>`).join("")}<th class="n">Total</th></tr></thead><tbody>${ts.map(t=>`<tr${t===mine?' class="me"':""}><td>${sdTm(D,t)}</td>${mps.map(m=>`<td class="n">${t.tcm?.[m]||"–"}</td>`).join("")}<td class="n pt">${wk(t)}</td></tr>`).join("")}</tbody></table></div>`:""}`}
-// ESPN's League History: every season's podium and final order. One small file (data/desk/index.json) carries all of them.
+  return sdPanel(D,"Message Board",sdInfo(`ESPN's message board and league chat held what members wrote to each other. This site is public, so those posts are not shown here. ${now?`The ${D.y} message board, league chat and direct messages were saved in full to the league's private archive, which is kept off this site.`:`ESPN only hands back posts for the season being played, so nothing came back for ${D.y}. The ${SD_NOW} board, league chat and direct messages are saved in the league's private archive, kept off this site.`}`)+
+    `<p class="sd-p">What ESPN itself posted to the league (adds, drops, waiver claims, trades) is under <a href="${sdHash(D.y,"league","recentactivity")}">Recent Activity</a>.</p>`)}
+function sdLgEmail(D){return sdPanel(D,"Email League",sdInfo("On ESPN this page was a form for sending one email to every league member: a subject, a message and a Send button. It kept no record of what was sent, so there is nothing from it to save, and nothing can be sent from this copy.")+
+  `<p class="sd-p">The league's managers are listed under <a href="${sdHash(D.y,"league","members")}">Members</a>.</p>`)}
+// ESPN's Transaction Counter: each team's losses, trades, pickups, drops and lineup moves, the league's fee for each, then pickups by matchup
+function sdLgCounter(D){const ts=D.teams.slice().sort((a,b)=>a.id-b.id),f=D.set.fin||{},usd=v=>"$ "+(+v||0).toFixed(2),mps=D.allMp.filter(m=>ts.some(t=>t.tcm&&t.tcm[m]));
+  return sdPanel(D,"Transaction Counter",sdSect("Transaction Counter",`<div class="sd-x">${sdT("t28",238,160,160,160,160,160,160)}<thead><tr><th class="l">Team Name</th><th>Loss</th><th>Trade</th><th>Acq</th><th>Drop</th><th>Activate</th><th>IR</th></tr></thead>
+    <tbody>${ts.map(t=>`<tr><td class="l"><a href="${sdTHref(D,t)}">${esc(t.n)}</a></td><td>${t.r[1]}</td><td>${t.tc[2]}</td><td>${t.tc[0]}</td><td>${t.tc[1]}</td><td>${t.tc[3]}</td><td>${t.tc[4]}</td></tr>`).join("")}</tbody></table></div>`)+
+  sdSect("Cost Per Transaction",`<div class="sd-x">${sdT("s",600,598)}<thead><tr><th class="l">Transaction</th><th class="l b">Cost</th></tr></thead><tbody>${[["League Entry Fee",f.entryFee],["Misc League Fee",f.miscFee],["Cost Per Loss",f.perLoss],["Cost Per Trade",f.perTrade],["Cost Per Acquisition",f.playerAcquisition],["Cost Per Drop",f.playerDrop],["Cost to Move Player to Active",f.playerMoveToActive],["Cost to Move Player to IR",f.playerMoveToIR]].map(r=>`<tr><td class="l">${r[0]}</td><td class="l b">${usd(r[1])}</td></tr>`).join("")}</tbody></table></div>`)+
+  (mps.length?sdSect("Acquisitions By Matchup",`<div class="sd-x">${sdT("t28",238,...mps.map(()=>60),80)}<thead><tr><th class="l">Team Name</th>${mps.map(m=>`<th>${m<=D.reg?"WK "+(D.mps[m]||[m])[0]:"PO "+(m-D.reg)}</th>`).join("")}<th>Total</th></tr></thead>
+    <tbody>${ts.map(t=>`<tr><td class="l"><a href="${sdTHref(D,t)}">${esc(t.n)}</a></td>${mps.map(m=>`<td>${t.tcm?.[m]||"--"}</td>`).join("")}<td>${mps.reduce((n,m)=>n+(t.tcm?.[m]||0),0)}</td></tr>`).join("")}</tbody></table></div>`):""))}
+// ESPN's League History: every season's final order. One small file (data/desk/index.json) carries all of them.
 function sdLgHistory(D){if(SD.IDX===null){SD.IDX=0;fetch("data/desk/index.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SD.IDX=j}).catch(()=>{SD.IDX=-1}).then(()=>{if(SD.tab==="league"&&sdLgPage(SD.arg)==="history")sdRender()})}
-  const X=SD.IDX;if(!X||X===-1)return `<p class="muted sd-load">${X===-1?"The list of seasons didn't load.":"Loading every season…"}</p>`;
-  const own=r=>OWNERS[r[3]]?short(r[3]):(r[4][0]||""),pct=r=>{const n=r[5]+r[6]+r[7];return n?(r[5]+r[7]/2)/n:0},ss=X.seasons.filter(s=>s.hist).sort((a,b)=>b.y-a.y);
-  return `<p style="max-width:74ch;margin:0 0 14px">Every season ESPN holds for the league, newest first. The 2023 season was played in a separate ESPN league, and it is here with the rest.</p>
-  <div class="sd-ctl"><button class="sd-btn" type="button" data-sd="hist:1">Show All</button><button class="sd-btn" type="button" data-sd="hist:0">Hide All</button></div>
+  const X=SD.IDX;if(!X||X===-1)return sdPanel(D,"League History",sdInfo(X===-1?"The list of seasons didn't load.":"Loading every season…"));
+  const own=r=>r[4].join(", ")||(OWNERS[r[3]]?short(r[3]):""),pct=r=>{const n=r[5]+r[6]+r[7];return n?(r[5]+r[7]/2)/n:0},ss=X.seasons.filter(s=>s.hist).sort((a,b)=>b.y-a.y),df=v=>`<td class="${v>0?"up":v<0?"dn":""}">${(v>0?"+":"")+v.toFixed(1)}</td>`;
+  return sdPanel(D,"League History",`<div class="sd-ctl"><button class="sd-btn" type="button" data-sd="hist:1">Show All</button><button class="sd-btn" type="button" data-sd="hist:0">Hide All</button></div>
   ${ss.map(s=>{const fin=s.done&&s.hist.some(r=>r[0]),rows=s.hist.slice().sort(fin?(a,b)=>a[0]-b[0]:(a,b)=>pct(b)-pct(a)||b[8]-a[8]);
-    return `<details class="sd-hist"${s.y===D.y?" open":""}><summary><b>${s.y}</b><span>${esc(s.name)}</span><small>${fin?`Champion: ${esc(rows[0][2])} (${esc(own(rows[0]))})`:"Season in progress"}</small></summary>
-    ${fin?`<div class="sd-pod">${rows.slice(0,3).map((r,i)=>`<div><small>${["Champion","Second Place","Third Place"][i]}</small><b>${esc(r[2])}</b><span>${esc(r[4].join(", ")||own(r))}</span></div>`).join("")}</div>`:""}
-    <div class="sd-h"><h3>${fin?"Final Standings":"Regular Season Standings"}</h3><span class="muted">${s.teams} teams · regular-season records and points</span></div>
-    <div class="tablebox"><table class="sd-t"><thead><tr><th class="n">RK</th><th>Team</th><th class="n">REC</th><th class="n">PCT</th><th class="n">PF</th><th class="n">PA</th><th class="n">PF/G</th><th class="n">PA/G</th><th class="n">DIFF</th><th class="n">Seed</th></tr></thead><tbody>${rows.map((r,i)=>{const n=r[5]+r[6]+r[7]||1;
-      return `<tr><td class="n">${i+1}</td><td><span class="sd-tm"><span><a href="${sdHash(s.y,"teams",r[1])}">${esc(r[2])}</a><small>${esc(own(r))}</small></span></span></td><td class="n">${r[5]}-${r[6]}-${r[7]}</td><td class="n">${pct(r).toFixed(3).replace(/^0/,"")}</td><td class="n">${sdF(r[8])}</td><td class="n">${sdF(r[9])}</td><td class="n">${(r[8]/n).toFixed(1)}</td><td class="n">${(r[9]/n).toFixed(1)}</td><td class="n">${(r[8]-r[9]>0?"+":"")+(r[8]-r[9]).toFixed(2)}</td><td class="n">${r[10]||"–"}</td></tr>`}).join("")}</tbody></table></div>
-    <p class="sd-links"><a href="${sdHash(s.y,"league")}">League Office</a><a href="${sdHash(s.y,"league","draftrecap")}">Draft Recap</a><a href="${sdHash(s.y,"players","leaders")}">Scoring Leaders</a><a href="${sdHash(s.y,"scoreboard")}">View Scoreboard</a><a href="${sdHash(s.y,"standings")}">Show Full Standings</a></p></details>`}).join("")}`}
-function sdLgRosters(D,a){const W=D.status.latest,wk=D.weeks[+a[0]]?+a[0]:W,st=sdStand(D);
-  return `<div class="sd-ctl"><label>Rosters as of<select data-go="1">${Object.keys(D.weeks).map(Number).sort((a,b)=>b-a).map(w=>`<option value="${sdHash(D.y,"league","rosters",w)}"${w===wk?" selected":""}>Week ${w}${w===D.status.final?" (end of season)":""}</option>`).join("")}</select></label></div>
-  <div class="sd-cards">${st.rows.map(x=>`<div class="sd-card"><h4>${sdLogo(D,x.t,26)}<a href="${sdTHref(D,x.t)}" style="color:inherit;text-decoration:none">${esc(x.t.n)}</a></h4><ul>${sdRows(D,x.t.id,wk).map(r=>{const p=sdP(D,r[0]);return `<li><i>${SD_SLOT[r[1]]??""}</i><span>${pn(p[0])}</span><small>${SD_POS[p[1]]||""} · ${esc(sdNfl(D,r[4]))}</small></li>`}).join("")||'<li class="muted">No roster saved</li>'}</ul></div>`).join("")}</div>`}
-function sdLgSchedule(D){const ts=D.teams.slice().sort((a,b)=>sdOwner(a).localeCompare(sdOwner(b))),mps=D.allMp.filter(m=>D.G.some(g=>g.mp===m));
-  const cell=(t,m)=>{const g=D.G.find(g=>g.mp===m&&(g.h===t.id||g.a===t.id));if(!g)return "<td></td>";const home=g.h===t.id,o=D.T[home?g.a:g.h];if(!o)return `<td class="muted">Bye</td>`;
-    const und=g.win==="UNDECIDED",r=und?"":g.win==="TIE"?"T":(g.win==="HOME")===home?"W":"L";
-    return `<td><a href="${sdHash(D.y,"scoreboard",m,g.i)}" style="text-decoration:none;color:inherit" title="${esc(t.n)} ${sdF(sdTot(g,home?"h":"a"))}, ${esc(o.n)} ${sdF(sdTot(g,home?"a":"h"))}">${r?`<span class="sd-${r.toLowerCase()}">${r}</span> `:""}${esc(sdOwner(o))}<br><small>${sdF(sdTot(g,home?"h":"a"))}–${sdF(sdTot(g,home?"a":"h"))}</small></a></td>`};
-  return `<p class="muted" style="margin:0 0 10px">Every game of the season. Tap a result for its box score.</p><div class="tablebox"><table class="sd-t"><thead><tr><th>Team</th>${mps.map(m=>`<th>${m<=D.reg?"Wk "+m:"PO "+(m-D.reg)}</th>`).join("")}</tr></thead><tbody>${ts.map(t=>`<tr><td>${sdTm(D,t,t.n).replace(/<a [^>]*>[^<]*<\/a>/,`<a href="${sdTHref(D,t)}">${esc(sdOwner(t))}</a>`)}</td>${mps.map(m=>cell(t,m)).join("")}</tr>`).join("")}</tbody></table></div>`}
+    return `<details class="sd-hist"${s.y===D.y?" open":""}><summary><b>${s.y}</b><span>${esc(s.name)}</span><small>${fin?`League Champion: ${esc(rows[0][2])} (${esc(own(rows[0]))})`:"Season In Progress"}</small></summary>
+    <h3 class="sd-div">${fin?"Final Standings":"Standings"}</h3>
+    <div class="sd-x">${sdT("s",49,481,87,130,130,101,101,101)}<thead><tr><th>RK</th><th class="l">Team</th><th>REC</th><th>PF</th><th>PA</th><th>PF/G</th><th>PA/G</th><th>DIFF</th></tr></thead><tbody>${rows.map((r,i)=>{const n=r[5]+r[6]+r[7]||1;
+      return `<tr><td>${i+1}</td><td class="l"><span class="sd-tn"><a href="${sdHash(s.y,"teams",r[1])}">${esc(r[2])}</a><i>(${esc(own(r))})</i></span></td><td>${r[5]}-${r[6]}-${r[7]}</td><td>${sdF2(r[8])}</td><td>${sdF2(r[9])}</td><td>${(r[8]/n).toFixed(1)}</td><td>${(r[9]/n).toFixed(1)}</td>${df(Math.round(r[8]/n*10)/10-Math.round(r[9]/n*10)/10)}</tr>`}).join("")}</tbody></table></div>
+    <p class="sd-links"><a href="${sdHash(s.y,"league")}">League Office</a><a href="${sdHash(s.y,"league","draftrecap")}">Draft Recap</a><a href="${sdHash(s.y,"players","leaders")}">Scoring Leaders</a><a href="${sdHash(s.y,"scoreboard")}">Scoreboard</a><a href="${sdHash(s.y,"standings","final")}">Final Standings</a></p></details>`}).join("")}`)}
+// League Rosters: a card for each team with its roster as ESPN last holds it, and how each player was acquired
+function sdLgRosters(D){const st=sdStand(D),ACQ={D:"Draft",T:"Trade"};
+  const acq=(tid,x)=>{if(!x||!D.off?.[tid])return "--";const k=D.off[tid][x.i]?.[2];if(k!=="A")return ACQ[k]||"--";const t=D.tx.find(t=>t[2]===tid&&!t[4]&&t[6].includes(x.r[0]));return t&&t[3]==="WV"?"Waivers":"Free Agency"};
+  const row=(tid,o)=>`<tr><td class="l">${sdSlotN(o.s)||"IR"}</td><td class="l">${o.x?sdPc(D,o.x.r[0],{pt:o.x.r[4]}):"Empty"}</td><td class="l">${o.x?acq(tid,o.x):"--"}</td></tr>`;
+  return sdPanel(D,"League Rosters","")+`<div class="sd-rg">${D.teams.slice().sort((a,b)=>a.id-b.id).map(t=>{const S=sdSlots(D,t.id,"off");
+    return `<div class="sd-panel rc"><div class="rch">${sdLogo(D,t,20)}<a href="${sdTHref(D,t)}">${esc(t.n)}</a><span>${sdRec2(st.R[t.id])}</span></div><table class="sd-e fx"><colgroup><col style="width:16.6%"><col style="width:57.8%"><col style="width:25.6%"></colgroup>
+      <thead><tr><th class="l">Slot</th><th class="l">Player</th><th class="l">Acq</th></tr></thead><tbody>${S.n?[...S.st,...S.bn,...S.ir].map(o=>row(t.id,o)).join(""):'<tr><td colspan="3" class="l">No roster saved</td></tr>'}</tbody></table></div>`}).join("")}</div>`}
+// League Schedule: every matchup of the season, one table for each matchup, away team on the left as ESPN lists it
+function sdLgSchedule(D,a){const tm=D.T[a[0]]||null,st=sdStand(D),mps=D.allMp.filter(m=>D.G.some(g=>g.mp===m&&g.a!=null));
+  const team=t=>`<td class="l">${sdTn(D,t,sdRec2(st.R[t.id]))}</td>`,own=t=>`<td class="l">${esc(t.own.join(", ")||sdOwner(t))}</td>`;
+  const sc=(g,s)=>{const und=g.win==="UNDECIDED",v=sdTot(g,s),w=!und&&((g.win==="HOME")===(s==="h"))&&g.win!=="TIE";return `<td${s==="h"?' class="l"':""}><a href="${sdHash(D.y,"scoreboard",g.mp,g.i)}"${w?' class="w"':""}>${und&&!v?"--":sdF(v)}</a></td>`};
+  const sel=`<div class="sd-fl"><label><span>Season:</span>${sdSeasonSel(D,"league","schedule")}</label><label><span>Team Schedule</span><select data-go="1"><option value="${sdHash(D.y,"league","schedule")}">All</option>${D.teams.slice().sort((x,y)=>x.n.localeCompare(y.n)).map(t=>`<option value="${sdHash(D.y,"league","schedule",t.id)}"${t===tm?" selected":""}>${esc(t.n)}</option>`).join("")}</select></label></div>`;
+  return sdPanel(D,"League Schedule",sel+mps.map(m=>{const gs=D.G.filter(g=>g.mp===m&&g.a!=null&&(!tm||g.h===tm.id||g.a===tm.id));if(!gs.length)return "";
+    return `<h3 class="sd-cap">${sdMpEL(D,m)}</h3><div class="sd-x sch">${sdT("s",279,253,65,65,253,279)}<thead><tr><th class="l">Away Team</th><th class="l">Team Manager(s)</th><th>Score</th><th class="l">Score</th><th class="l">Team Manager(s)</th><th class="l">Home Team</th></tr></thead>
+      <tbody>${gs.map(g=>{const A=D.T[g.a],H=D.T[g.h];return `<tr>${team(A)}${own(A)}${sc(g,"a")}${sc(g,"h")}${own(H)}${team(H)}</tr>`}).join("")}</tbody></table></div>`}).join(""))}
+// Recent Activity: ESPN's list of every add, drop, waiver claim that went through, and trade
 function sdLgActivity(D){const all=sdActs(D),f=SD.act,tm=SD.actT==="all"?null:D.T[SD.actT];
-  const kind={moves:x=>!x.fail,adds:x=>x.k!=="TR"&&!x.fail&&x.add.length,waivers:x=>x.k==="WV"&&!x.fail,drops:x=>x.k!=="TR"&&!x.fail&&x.drop.length,trades:x=>x.k==="TR",failed:x=>!!x.fail}[f]||(x=>!x.fail);
+  const kind={moves:x=>!x.fail,adds:x=>x.k!=="TR"&&!x.fail&&x.add.length,waivers:x=>x.k==="WV"&&!x.fail,drops:x=>x.k!=="TR"&&!x.fail&&x.drop.length,trades:x=>x.k==="TR"}[f]||(x=>!x.fail);
   const acts=all.filter(kind).filter(x=>!tm||(x.k==="TR"?tm.o&&(x.tr.a.o===tm.o||x.tr.b.o===tm.o):x.t===tm.id)),shown=acts.slice(0,SD.actN);
-  return `<div class="sd-ctl"><label>Show<select data-set="act">${[["moves","Every move"],["adds","Pickups"],["waivers","Waiver claims"],["drops","Drops"],["trades","Trades"],["failed","Waiver claims that failed"]].map(([k,l])=>`<option value="${k}"${k===f?" selected":""}>${l}</option>`).join("")}</select></label>
-  <label>Team<select data-set="actT"><option value="all">All teams</option>${D.teams.slice().sort((a,b)=>sdOwner(a).localeCompare(sdOwner(b))).map(t=>`<option value="${t.id}"${tm===t?" selected":""}>${esc(sdOwner(t))} · ${esc(t.n)}</option>`).join("")}</select></label><span class="muted">${acts.length} on file</span></div>
-  ${sdActList(D,shown)}${acts.length>shown.length?`<p style="text-align:center;margin-top:14px"><button class="sd-btn" type="button" data-sd="more:actN">Show ${Math.min(60,acts.length-shown.length)} more</button></p>`:""}`}
-function sdLgDraft(D,a){const pk=D.draft.picks,dr=D.set.draft;if(!pk.length)return `<p class="muted">ESPN has no draft on file for ${D.y}.</p>`;
-  const view=a[0]==="team"||a[0]==="board"?a[0]:"round",rounds=Math.max(...pk.map(p=>p[1])),order=[...new Set(pk.filter(p=>p[1]===1).sort((x,y)=>x[2]-y[2]).map(p=>p[3]))];
+  return sdPanel(D,"Recent Activity",`<div class="sd-fl"><label><span>Team</span><select data-set="actT"><option value="all">All</option>${D.teams.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(t=>`<option value="${t.id}"${tm===t?" selected":""}>${esc(t.n)}</option>`).join("")}</select></label>
+    <label><span>Transaction</span><select data-set="act">${[["moves","All"],["adds","Add"],["drops","Drop"],["waivers","Add (Waivers)"],["trades","Trade"]].map(([k,l])=>`<option value="${k}"${k===f?" selected":""}>${l}</option>`).join("")}</select></label></div>
+  ${sdActT(D,shown)}${acts.length>shown.length?`<p class="sd-morep"><button class="sd-btn" type="button" data-sd="more:actN">Show ${Math.min(60,acts.length-shown.length)} More</button></p>`:""}`)}
+// Draft Recap: the draft's facts, then a card for each round (or each team) with ESPN's NO. | PLAYER | TEAM columns
+function sdLgDraft(D,a){const pk=D.draft.picks,dr=D.set.draft,pick=sdSeasonSel(D,"league","draftrecap"),sel=`<label class="sd-sel"><span>Season:</span>${pick}</label>`;
+  if(!pk.length)return sdPanel(D,"Draft Recap",sdInfo(`ESPN has no draft on file for ${D.y}.`),sel);
+  const view=a[0]==="team"?"team":"round",rounds=Math.max(...pk.map(p=>p[1])),order=[...new Set(pk.filter(p=>p[1]===1).sort((x,y)=>x[2]-y[2]).map(p=>p[3]))];
   D.teams.forEach(t=>{if(!order.includes(t.id))order.push(t.id)});
-  const dt=dr.date?new Date(dr.date):D.draft.done?new Date(D.draft.done*1000):null,pr=q=>q[5]?`${SD_POS[q[1]]||""}${q[5]}`:"–";
-  const tags=p=>`${p[5]?'<span class="tag">Keeper</span>':""}${p[6]?'<span class="tag">Auto pick</span>':""}${p[7]?`<span class="tag">$${p[7]}</span>`:""}`;
-  const head=`<dl class="sd-dl">${[["Draft Date",dt?dt.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"}):"–"],["Time",dt&&dr.date?dt.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}):"–"],["Type",sdEnum(dr.type||"")||"–"],["Seconds Per Pick",dr.timePerSelection??"–"],["Picks",pk.length]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>
-  <div class="sd-sub" style="margin-top:16px"><span class="muted">View:</span>${[["round","By Round"],["team","By Team"],["board","Draft Board"]].map(([k,l])=>`<a href="${sdHash(D.y,"league","draftrecap",k==="round"?null:k)}"${k===view?' aria-current="true"':""}>${l}</a>`).join("")}</div>`;
-  const cell=p=>{const q=sdP(D,p[4]);return `<div><span class="nm">${pn(q[0])}</span><span class="ps">${SD_POS[q[1]]||""} · ${esc(sdNfl(D,q[2]))} · ${p[1]}.${String(p[2]).padStart(2,"0")}${p[5]?" · keeper":""}</span></div>`};
-  if(view==="round")return head+`<div class="tablebox"><table class="sd-t"><thead><tr><th class="n">No.</th><th>Player</th><th>Team</th><th class="n">Pos rank</th><th class="n">Season pts</th><th></th></tr></thead><tbody>${Array.from({length:rounds},(_,i)=>i+1).map(r=>`<tr class="sep"><td colspan="6">Round ${r}</td></tr>`+pk.filter(p=>p[1]===r).map(p=>{const q=sdP(D,p[4]),t=D.T[p[3]];return `<tr><td class="n">${p[0]}</td><td>${sdPl(D,p[4])}</td><td>${t?sdTm(D,t):""}</td><td class="n">${pr(q)}</td><td class="n pt">${sdS(q[3])}</td><td>${tags(p)}</td></tr>`}).join("")).join("")}</tbody></table></div>`;
-  if(view==="team")return head+`<div class="sd-cards">${order.map(id=>{const t=D.T[id];return `<div class="sd-card"><h4>${sdLogo(D,t,26)}<a href="${sdTHref(D,t)}" style="color:inherit;text-decoration:none">${esc(t.n)}</a></h4><ul>${pk.filter(p=>p[3]===id).map(p=>{const q=sdP(D,p[4]);return `<li><i>${p[1]}.${String(p[2]).padStart(2,"0")}</i><span>${pn(q[0])}</span><small>${SD_POS[q[1]]||""} · ${esc(sdNfl(D,q[2]))}</small></li>`}).join("")||'<li class="muted">No picks</li>'}</ul></div>`}).join("")}</div>`;
-  return head+`<div class="tablebox" style="padding:6px"><table class="sd-board"><thead><tr><th></th>${order.map(id=>`<th>${esc(sdOwner(D.T[id]))}</th>`).join("")}</tr></thead><tbody>${Array.from({length:rounds},(_,i)=>i+1).map(r=>`<tr><td class="rd">${r}</td>${order.map(id=>{const v=pk.filter(p=>p[1]===r&&p[3]===id);return v.length?`<td class="pk" style="--pc:${SD_PC[sdP(D,v[0][4])[1]]||"var(--line)"}">${v.map(cell).join("")}</td>`:`<td class="pk empty">traded</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
-function sdLgSettings(D){const s=D.set,dl=rows=>`<dl class="sd-dl">${rows.filter(r=>r&&r[1]!=null&&r[1]!=="").map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`,yn=v=>v?"Yes":"No",dt=ms=>ms?new Date(ms).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):null;
-  const slots=Object.entries(s.slots).sort((a,b)=>SD_SORD.indexOf(+a[0])-SD_SORD.indexOf(+b[0])),starters=slots.filter(([k])=>k!=="20"&&k!=="21").reduce((n,[,v])=>n+v,0);
-  const pts=i=>{const ov=i[2],d=ov[16];return i[1]||d!=null?(i[1]||d):Object.values(ov)[0]??0},num=v=>(v>0?"+":"")+v;
+  const dt=dr.date?new Date(dr.date):D.draft.done?new Date(D.draft.done*1000):null,et=o=>dt.toLocaleString("en-US",{timeZone:"America/New_York",...o});
+  const date=dt?`${et({weekday:"short"})}., ${et({month:"short"})}. ${et({day:"2-digit"})}, ${et({year:"numeric"})}`:"--",type={OFFLINE:"Offline",SNAKE:"Snake",AUCTION:"Salary Cap"}[dr.type]||sdEnumT(dr.type)||"--";
+  const head=`<div class="sd-dd">${[["Draft Date:",date],["Time:",dt&&dr.date?et({hour:"numeric",minute:"2-digit"}):"--"],["Type:",type],["Seconds Per Pick:",dr.timePerSelection??"--"]].map(r=>`<span>${r[0]}<b>${r[1]}</b></span>`).join("")}</div>
+    <div class="sd-view dv"><span>View:</span>${[["round","By Round"],["team","By Team"]].map(([k,l])=>`<a href="${sdHash(D.y,"league","draftrecap",k==="round"?null:k)}"${k===view?' aria-current="true"':""}>${l}</a>`).join("")}</div>`;
+  const pl=p=>{const q=sdP(D,p[4]);return `<td class="l">${pn(q[0])} <span class="tp2">${esc(sdAb(sdNfl(D,q[2])))}, ${SD_POS[q[1]]||""}</span>${p[5]?'<span class="tp2"> · Keeper</span>':""}${p[7]?`<span class="tp2"> · $${p[7]}</span>`:""}</td>`};
+  const card=(title,rows,third,cell)=>`<div class="sd-panel dc"><h3 class="sd-dt">${title}</h3><table class="sd-e fx t28"><colgroup><col style="width:8.8%"><col style="width:46.2%"><col style="width:45%"></colgroup><thead><tr><th>No.</th><th class="l">Player</th><th class="l">${third}</th></tr></thead>
+    <tbody>${rows.map(p=>`<tr><td>${view==="team"?p[0]:p[2]}</td>${pl(p)}<td class="l">${cell(p)}</td></tr>`).join("")||'<tr><td colspan="3" class="l">No picks</td></tr>'}</tbody></table></div>`;
+  return sdPanel(D,"Draft Recap",head,sel)+`<div class="sd-dg">${view==="round"?Array.from({length:rounds},(_,i)=>i+1).map(r=>card("Round "+r,pk.filter(p=>p[1]===r),"Team",p=>{const t=D.T[p[3]];return t?`<a href="${sdTHref(D,t)}">${esc(t.n)}</a>`:""})).join("")
+    :order.map(id=>{const t=D.T[id];return card(`<a href="${sdTHref(D,t)}">${esc(t.n)}</a>`,pk.filter(p=>p[3]===id),"Round",p=>"Round "+p[1])}).join("")}</div>`}
+// League Settings: ESPN's summary page, section by section, then every raw field for the record
+function sdLgSettings(D,a){const s=D.set,yn=v=>v?"Yes":"No",lim=v=>v==null||v<0?"No Limit":v,days=h=>h==null?null:h%24===0?`${h/24} Day${h===24?"":"s"}`:`${h} Hours`;
+  const et=(ms,o)=>new Date(ms).toLocaleString("en-US",{timeZone:"America/New_York",...o}),dts=ms=>ms?`${et(ms,{month:"short",day:"numeric",year:"numeric"})} @ ${et(ms,{hour:"numeric",minute:"2-digit",timeZoneName:"short"})}`:null;
+  const SL={0:"Quarterback (QB)",1:"Team Quarterback (TQB)",2:"Running Back (RB)",3:"Running Back/Wide Receiver (RB/WR)",4:"Wide Receiver (WR)",5:"Wide Receiver/Tight End (WR/TE)",6:"Tight End (TE)",7:"Offensive Player Utility (OP)",16:"Team Defense/Special Teams (D/ST)",17:"Place Kicker (K)",18:"Punter (P)",19:"Head Coach (HC)",20:"Bench (BE)",21:"Injured Reserve (IR)",23:"Flex (FLEX)"},S2P={0:1,2:2,4:3,6:4,17:5,16:16};
+  const ids=[...new Set([0,2,4,6,23,16,17,20,21,...Object.keys(s.slots).map(Number)])].sort((x,y)=>SD_SORD.indexOf(x)-SD_SORD.indexOf(y)),tot=Object.values(s.slots).reduce((x,y)=>x+y,0),bn=s.slots[20]||0,ir=s.slots[21]||0;
+  const pts=i=>{const ov=i[2],d=ov[16];return i[1]||d!=null?(i[1]||d):Object.values(ov)[0]??0},nm=i=>{const n=s.names?.[i[0]];return n?`${esc(n[0])} (${esc(n[1])})`:esc(SD_STAT[i[0]]||"ESPN stat "+i[0])},ord=i=>s.names?.[i[0]]?.[2]??999;
   const groups={};s.items.forEach(i=>(groups[sdGroup(i[0])]??=[]).push(i));
-  const per=i=>[3,24,42].includes(i[0])&&i[1]>0&&i[1]<1?` <small>(1 point every ${Math.round(1/i[1])} yards)</small>`:"";
+  const GO=[["Passing","Passing"],["Rushing","Rushing"],["Receiving","Receiving"],["Kicking","Kicking"],["Team defense and special teams","Team Defense / Special Teams"],["Miscellaneous","Miscellaneous"]];
+  const dn=Math.max(0,...D.divs.map(d=>D.teams.filter(t=>t.div===d[0]).length)),dv=D.divs.map(d=>D.teams.filter(t=>t.div===d[0]).sort((x,y)=>x.id-y.id));
   const flat=(o,p="")=>Object.entries(o).flatMap(([k,v])=>v&&typeof v==="object"&&!Array.isArray(v)?flat(v,p+k+"."):[[p+k,Array.isArray(v)?JSON.stringify(v):String(v)]]);
-  return `<div class="sd-h"><h3>Basics</h3></div>${dl([["League name",esc(D.name)],["Season",D.y],["Teams",D.teams.length],["Format","Head-to-head, points"],["Visible to the public on ESPN",yn(s.public)],["ESPN league number",D.lid],["Divisions",D.divs.map(d=>`${esc(d[1])} (${D.teams.filter(t=>t.div===d[0]).length})`).join(", ")]])}
-  <div class="sd-h"><h3>Roster</h3><span class="muted">${starters} starters, ${Object.values(s.slots).reduce((a,b)=>a+b,0)} spots in all</span></div>${dl(slots.map(([k,v])=>[SD_SLOTL[k]||"Slot "+k,v]))}
-  ${dl([["Lineups lock",s.roster.lineupLocktimeType==="INDIVIDUAL_GAME"?"Each player at his own kickoff":sdEnum(s.roster.lineupLocktimeType||"")],...Object.entries(s.limits).filter(([,v])=>v>0).map(([k,v])=>[`Most ${SD_POS[k]||"position "+k}s on a roster`,v])]).replace('class="sd-dl"','class="sd-dl" style="margin-top:10px"')}
-  <div class="sd-h"><h3>Scoring</h3><span class="muted">${s.scoring.playerRankType==="PPR"?"Points per reception":sdEnum(s.scoring.playerRankType||"")} ranks</span></div>
-  ${Object.entries(groups).map(([g,v])=>`<p class="eyebrow" style="margin:14px 0 6px">${g}</p>${dl(v.map(i=>[(SD_STAT[i[0]]||"ESPN stat "+i[0])+per(i),num(pts(i))]))}`).join("")}
-  <div class="sd-h"><h3>Pickups and waivers</h3></div>${dl([["How players are added",s.acq.isUsingAcquisitionBudget?"Blind bidding with a budget":sdEnum(s.acq.acquisitionType||"")],s.acq.isUsingAcquisitionBudget?["Budget","$"+s.acq.acquisitionBudget]:null,["Time on waivers",(s.acq.waiverHours||0)+" hours"],["Waivers process on",(s.acq.waiverProcessDays||[]).map(d=>sdEnum(d).slice(0,3)).join(", ")],["Process hour",s.acq.waiverProcessHour!=null?s.acq.waiverProcessHour+":00":null],["Waiver order resets each week",yn(s.acq.waiverOrderReset)],["Pickups allowed per season",s.acq.acquisitionLimit<0?"No limit":s.acq.acquisitionLimit],["Pickups allowed per matchup",s.acq.matchupAcquisitionLimit>0?s.acq.matchupAcquisitionLimit:"No limit"]])}
-  <div class="sd-h"><h3>Trades</h3></div>${dl([["Trade deadline",dt(s.trade.deadlineDate)],["Review period",s.trade.revisionHours!=null?s.trade.revisionHours+" hours":null],["Veto votes needed",s.trade.vetoVotesRequired],["Trades allowed",s.trade.max<0?"No limit":s.trade.max]])}
-  <div class="sd-h"><h3>Schedule and playoffs</h3></div>${dl([["Regular season",D.reg+" weeks"],["Playoff teams",D.po],["Weeks per playoff round",s.sched.playoffMatchupPeriodLength],["Playoff seeding tiebreaker",sdEnum(s.sched.playoffSeedingRule||"")],["Bracket reseeds each round",yn(s.sched.playoffReseed)],["Regular-season tie rule",sdEnum(s.scoring.matchupTieRule||"none")],["Playoff tie rule",sdEnum(s.scoring.playoffMatchupTieRule||"none")],["Home team bonus",s.scoring.homeTeamBonus||0]])}
-  <div class="sd-h"><h3>Draft</h3></div>${dl([["Type",sdEnum(s.draft.type||"")],["Date",dt(s.draft.date)||(D.draft.done?sdDate(D.draft.done,1):null)],["Order set",sdEnum(s.draft.orderType||"")],["Seconds per pick",s.draft.timePerSelection],["Keepers",s.draft.keeperCount||0],["Draft order",(s.draft.pickOrder||[]).map(id=>esc(sdOwner(D.T[id]))).join(", ")]])}
-  <details class="sd-raw"><summary>Every setting field as ESPN stores it (${flat(s).length})</summary><div class="tablebox" style="margin-top:8px"><table><tbody>${flat(s).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></details>`}
+  const wd=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"],wdays=(s.acq.waiverProcessDays||[]).slice().sort((x,y)=>wd.indexOf(x)-wd.indexOf(y)).map(d=>d[0]+d.slice(1,3).toLowerCase()).join(", ");
+  const SEC={basic:["Basic Settings",sdKV([["League Name",esc(D.name)],["Number of Teams",D.teams.length],["Scoring Type",s.scoring.scoringType==="H2H_POINTS"?"Head to Head Points":sdEnumT(s.scoring.scoringType)],["Format","League Manager"],["Make League Viewable to Public",yn(s.public)],["ESPN League ID",D.lid]])],
+    draft:["Draft Settings",sdKV([["Draft Type",{OFFLINE:"Offline",SNAKE:"Snake",AUCTION:"Salary Cap"}[s.draft.type]||sdEnumT(s.draft.type)],["Draft Date",dts(s.draft.date)||(D.draft.done?dts(D.draft.done*1000):null)],["Time Per Pick",s.draft.timePerSelection!=null?s.draft.timePerSelection+" seconds":null],["Draft Order",(s.draft.pickOrder||[]).map((id,i)=>`${i+1}. ${esc(D.T[id]?.n||"")}`).join("<br>")]])],
+    roster:["Roster",sdKV([["Roster Size",tot],["Total Starters",tot-bn-ir],["Total on Bench",`${bn}${ir?` (${ir} IR)`:""}`]])+`<div class="sd-x">${sdT("t28 mt",526,335,335)}<thead><tr><th class="l">Position</th><th class="l b">Starters</th><th class="l">Maximums</th></tr></thead><tbody>${ids.map(k=>`<tr><td class="l">${SL[k]||SD_SLOTL[k]||"Slot "+k}</td><td class="l b">${s.slots[k]||0}</td><td class="l">${S2P[k]!=null?lim(s.limits[S2P[k]]):"N/A"}</td></tr>`).join("")}</tbody></table></div>`],
+    scoring:["Scoring",GO.filter(g=>groups[g[0]]).map(g=>`<h4 class="sd-sg">${g[1]}</h4>${sdKV(groups[g[0]].slice().sort((x,y)=>ord(x)-ord(y)).map(i=>[nm(i),pts(i)]))}`).join("")],
+    teams:["Teams And Divisions Settings",`<div class="sd-x"><table class="sd-e t28"><thead><tr>${D.divs.map((d,i)=>`<th class="l${i?" b":""}">${esc(d[1])}</th>`).join("")}</tr></thead><tbody>${Array.from({length:dn},(_,r)=>`<tr>${dv.map((v,i)=>`<td class="l${i?" b":""}">${v[r]?`<a href="${sdTHref(D,v[r])}">${esc(v[r].n)}</a>`:""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`],
+    players:["Player Rules",sdKV([["Observe ESPN's Undroppable Players List",yn(s.roster.isUsingUndroppableList)],["Player Universe","All NFL Players"]])],
+    acq:["Acquisition And Waiver Rules",sdKV([["Lineup Changes",s.roster.lineupLocktimeType==="INDIVIDUAL_GAME"?"Lock Individually at Scheduled Gametime":sdEnumT(s.roster.lineupLocktimeType)],["Player Acquisition System",s.acq.isUsingAcquisitionBudget?"Free Agent Acquisition Budget":s.acq.acquisitionType==="WAIVERS_TRADITIONAL"?"Waivers":sdEnumT(s.acq.acquisitionType)],s.acq.isUsingAcquisitionBudget?["Acquisition Budget","$"+s.acq.acquisitionBudget]:null,
+      ["Season Acquisition Limit",lim(s.acq.acquisitionLimit)],["Matchup Acquisition Limit",s.acq.matchupAcquisitionLimit>0?s.acq.matchupAcquisitionLimit:"No Limit"],["Waiver Period",days(s.acq.waiverHours)],["Waivers Process",wdays],["Waiver Order",s.acq.waiverOrderReset?"Reset Weekly, Inverse Order of Standings":"Move to Last After Claim, Never Reset"]])],
+    trade:["Trade Rules",sdKV([["Trade Limit",lim(s.trade.max)],["Trade Deadline",dts(s.trade.deadlineDate)||"None"],["Trade Review Period",days(s.trade.revisionHours)],["Votes Required to Veto Trade",s.trade.vetoVotesRequired]])],
+    keepers:["Keepers Rules",sdKV([["Keepers Per Team",s.draft.keeperCount||"None"]])],
+    season:["Regular Season Setup",sdKV([["Start of Regular Season","NFL Week "+D.status.first],["Weeks Per Matchup",s.sched.matchupPeriodLength||1],["Regular Season Matchups",D.reg],["Matchup Tie Breaker",sdEnumT(s.scoring.matchupTieRule)||"None"],["Home Field Advantage",s.scoring.homeTeamBonus?"+"+s.scoring.homeTeamBonus:"None"]])],
+    playoffs:["Playoff Bracket Setup",sdKV([["Playoff Teams",D.po],["Weeks Per Playoff Matchup",s.sched.playoffMatchupPeriodLength||1],["Playoff Seeding Tie Breaker",sdEnumT(s.sched.playoffSeedingRule)],["Playoff Home Field Advantage",s.scoring.playoffHomeTeamBonus?"+"+s.scoring.playoffHomeTeamBonus:"None"],["Playoff Matchup Tie Breaker",sdEnumT(s.scoring.playoffMatchupTieRule)||"None"],["Playoff Reseeding",yn(s.sched.playoffReseed)]])]};
+  const V=[["","Summary",Object.keys(SEC)],["basic","Basic Settings",["basic"]],["draft","Draft",["draft"]],["rosters","Rosters",["roster"]],["scoring","Scoring",["scoring"]],["teams","Teams and Divisions",["teams"]],["transactions","Transactions and Keepers",["players","acq","trade","keepers"]],["schedule","Schedule",["season","playoffs"]]],cur=V.find(v=>v[0]===(a[0]||""))||V[0];
+  return sdPanel(D,"League Settings",`<div class="sd-view sv"><span>View:</span>${V.map(v=>`<a href="${sdHash(D.y,"league","settings",v[0]||null)}"${v===cur?' aria-current="true"':""}>${v[1]}</a>`).join("")}</div>
+  ${cur[2].map(k=>sdSect(SEC[k][0],SEC[k][1])).join("")}
+  ${cur===V[0]?`<details class="sd-raw"><summary>Every setting field as ESPN stores it (${flat(s).length})</summary><div class="sd-x"><table class="sd-e kv"><tbody>${flat(s).map(([k,v])=>`<tr><td class="l">${esc(k)}</td><td class="l b">${esc(v)}</td></tr>`).join("")}</tbody></table></div></details>`:""}`)}
 function sdLgArchive(D){if(SD.ARC===null){SD.ARC=0;fetch("archive/espn/index.json").then(r=>r.json()).then(j=>{SD.ARC=j}).catch(()=>{SD.ARC=-1}).then(()=>{if(SD.tab==="league"&&SD.arg[0]==="archive")sdRender()})}
   const A=SD.ARC,kb=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
-  const intro=`<p style="max-width:70ch">Everything ESPN's fantasy system holds for the league is saved in this site's own files, so the history outlives the league's time on ESPN. These pages are drawn from that copy. Each file below is one raw ESPN response, zipped; open it with any tool that reads JSON.</p>
-  <p class="muted" style="max-width:70ch">Left out of the public copy on purpose: ESPN account ids and usernames, league chat and message boards, trade offers that were never accepted, and who voted on a trade. Those are kept in a private copy off this site.</p>`;
-  if(!A)return intro+`<p class="muted">${A===-1?"The file list didn't load.":"Loading the file list…"}</p>`;
+  const intro=sdInfo(`Everything ESPN's fantasy system holds for the league is saved in this site's own files, so the history outlives the league's time on ESPN. These pages are drawn from that copy. Each file below is one raw ESPN response, zipped; open it with any tool that reads JSON.<br><br>Left out of the public copy on purpose: ESPN account ids and usernames, league chat and message boards, trade offers that were never accepted, and who voted on a trade. Those are kept in a private copy off this site.`);
+  if(!A)return sdPanel(D,"Data Archive",intro+`<p class="sd-p">${A===-1?"The file list didn't load.":"Loading the file list…"}</p>`);
   const pre=`${D.lid}/${D.y}/`,files=Object.entries(A.files).filter(([k])=>k.startsWith(pre)||k.startsWith(`nfl/${D.y}/`)),tot=Object.values(A.seasons).reduce((a,s)=>({f:a.f+s.files,b:a.b+s.bytes,g:a.g+s.gz}),{f:0,b:0,g:0});
-  return intro+`<dl class="sd-dl">${[["Last saved from ESPN",new Date(A.saved).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"})],["Files in all",tot.f.toLocaleString()],["Size unzipped",kb(tot.b)],["Size on disk",kb(tot.g)],[`Files for ${D.y}`,files.length]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>
-  <div class="sd-h"><h3>${D.y} files</h3><span class="muted">ESPN league ${D.lid}</span></div>
-  <div class="tablebox"><table class="sd-t"><thead><tr><th>File</th><th>What it holds</th><th class="n">Unzipped</th><th class="n">Download</th></tr></thead><tbody>${files.map(([k,v])=>`<tr><td><a href="archive/espn/${esc(k)}" download>${esc(k.split("/").pop())}</a></td><td style="white-space:normal">${esc(SD_VIEW[k.split("/").pop().replace(/^league_|\.json\.gz$/g,"")]||v.what||"")}</td><td class="n">${kb(v.bytes)}</td><td class="n">${kb(v.gz)}</td></tr>`).join("")}</tbody></table></div>`}
+  return sdPanel(D,"Data Archive",intro+sdSect("Archive",sdKV([["Last Saved From ESPN",new Date(A.saved).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"})],["Files In All",tot.f.toLocaleString()],["Size Unzipped",kb(tot.b)],["Size On Disk",kb(tot.g)],[`Files For ${D.y}`,files.length]]))+
+  sdSect(`${D.y} Files (ESPN League ${D.lid})`,`<div class="sd-x"><table class="sd-e t28 wrap"><thead><tr><th class="l">File</th><th class="l">What It Holds</th><th>Unzipped</th><th>Download</th></tr></thead><tbody>${files.map(([k,v])=>`<tr><td class="l"><a href="archive/espn/${esc(k)}" download>${esc(k.split("/").pop())}</a></td><td class="l">${esc(SD_VIEW[k.split("/").pop().replace(/^league_|\.json\.gz$/g,"")]||v.what||"")}</td><td>${kb(v.bytes)}</td><td>${kb(v.gz)}</td></tr>`).join("")}</tbody></table></div>`))}
 
 const SD_VIEW={mSettings:"League settings: roster, scoring, schedule, playoffs, draft, waivers, trades",mTeam:"Every team: name, logo, owners, record, points, waiver spot, move counts",mStandings:"Standings, playoff seeds and final finish",
   mMatchup:"The full schedule with every matchup's lineups as of the end",mMatchupScore:"The full schedule and every score",mScoreboard:"The scoreboard: schedule, scores, playoff brackets",mSchedule:"The schedule",mDraftDetail:"The draft, pick by pick",
@@ -7728,11 +7825,9 @@ function sdStandings(D,a){const fin=D.status.done&&D.teams.some(t=>t.fin),view=a
   const pick=`<label class="sd-sel"><span>Season</span><select data-go="1">${SD_YEARS.slice().reverse().map(x=>`<option value="${sdHash(x,"standings")}"${x===y?" selected":""}>${x}</option>`).join("")}</select></label>`;
   const grp=1?`<div class="sd-bgl"><div class="sd-bg"><a href="${sdHash(y,"standings")}"${view?"":' aria-current="true"'}>Regular Season</a><a href="${sdHash(y,"standings","final")}"${view?' aria-current="true"':""}>Final Standings</a></div></div>`:"";
   const tm=(t,own)=>`<td class="l"><span class="sd-tn">${sdLogo(D,t,24)}<a href="${sdTHref(D,t)}">${esc(t.n)}</a>${own?`<i>(${esc(t.own.join(", ")||sdOwner(t))})</i>`:""}</span></td>`;
-  const pct=v=>v.toFixed(3).replace(/^0/,""),r3=v=>`${v[0]}-${v[1]}-${v[2]}`;
-  if(!view){const tb=(rows,div)=>`<div><h3 class="sd-div">${div}</h3><div class="sd-x">${sdT("s",48,211,84,66,66,110)}<thead><tr><th>RK</th><th class="l">Team</th><th>W</th><th>L</th><th>T</th><th>PCT</th></tr></thead>
-      <tbody>${rows.map((x,i)=>`<tr><td>${i+1}</td>${tm(x.t)}<td>${x.w}</td><td>${x.l}</td><td>${x.tie}</td><td>${pct(x.pct)}</td></tr>`).join("")}</tbody></table></div></div>`;
-    return sdPanel(D,"Standings",`${grp}<div class="sd-divs${D.divs.length>1?"":" one"}">${D.divs.length>1?D.divs.map(d=>tb(st.byDiv[d[0]]||[],esc(d[1]))).join(""):tb(st.rows,esc(D.divs[0]?.[1]||D.name))}</div>
-    <div class="sd-gl"><b>Standings Glossary</b><span><b>x:</b> Clinched Playoffs</span><span><b>y:</b> Clinched Division</span><span><b>z:</b> Clinched Bye</span><span><b>*:</b> Clinched No. 1 Seed</span><span><b>e:</b> Eliminated From Playoff Contention</span></div>`,pick)}
+  const r3=v=>`${v[0]}-${v[1]}-${v[2]}`;
+  if(!view)return sdPanel(D,"Standings",`${grp}${sdDivTables(D,st)}
+    <div class="sd-gl"><b>Standings Glossary</b><span><b>x:</b> Clinched Playoffs</span><span><b>y:</b> Clinched Division</span><span><b>z:</b> Clinched Bye</span><span><b>*:</b> Clinched No. 1 Seed</span><span><b>e:</b> Eliminated From Playoff Contention</span></div>`,pick);
   // a season still being played has no final order yet: ESPN lists the teams as they stand
   const rk=t=>fin?t.fin:t.seed||st.R[t.id].rk,ts=D.teams.slice().sort((p,q)=>rk(p)-rk(q)),df=v=>`<td class="${v>0?"up":v<0?"dn":""}">${(v>0?"+":"")+v.toFixed(1)}</td>`;
   return sdPanel(D,"Standings",`${grp}${fin?'<h3 class="sd-div">Final Standings</h3>':""}<div class="sd-x">${sdT("s",49,481,87,130,130,101,101,101)}<thead><tr><th>RK</th><th class="l">Team</th><th>REC</th><th>PF</th><th>PA</th><th>PF/G</th><th>PA/G</th><th>DIFF</th></tr></thead>
