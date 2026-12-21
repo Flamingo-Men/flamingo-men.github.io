@@ -2022,163 +2022,256 @@ button.plaque:hover .pl-frame,button.plaque:focus-visible .pl-frame{box-shadow:0
 .got-bn .gb-play{flex:none;display:grid;place-items:center;width:38px;height:38px;margin-left:auto;border-radius:50%;font-size:.9rem;color:#191414;background:#e8c574}
 .got-bn.sk .gb-play{background:#a6e3ec}
 /* ---------- SEASON DESK (the "ESPN" tab) ---------- */
-.sd-years{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
-.sd-years a{flex:none;font-family:var(--f-data);font-size:.85rem;padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:var(--slab);color:var(--ink);text-decoration:none}
-.sd-years a:hover{border-color:var(--flamingo)}
-.sd-years a[aria-current]{background:var(--ink);color:var(--marble);border-color:var(--ink)}
-.sd-tabrow{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:14px}
-.sd-tabs{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none;margin-bottom:-2px}
-.sd-tabs::-webkit-scrollbar{display:none}
-.sd-tabs a{flex:none;font-family:var(--f-display);font-size:1.02rem;letter-spacing:.03em;padding:10px 14px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}
-.sd-tabs a:hover{color:var(--ink)}
-.sd-tabs a[aria-current]{color:var(--ink);border-bottom-color:var(--flamingo)}
-.sd-me{display:flex;align-items:center;gap:8px;font-family:var(--f-data);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.sd-me select{font-size:.9rem;padding:5px 8px;max-width:250px}
-.sd-note{margin:0 0 18px;padding:9px 14px;border-radius:var(--r);background:var(--stone);border-left:4px solid var(--gold);font-size:.95rem}
-.sd-note.live{border-left-color:var(--good)}
-.sd-load{padding:40px 0;text-align:center}
-.sd-foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
-.sd-lg{display:inline-flex;flex:none;--s:34px}
-.sd-lg .tav{--s:inherit}
-.sd-lg .av{width:var(--s);height:var(--s);font-size:calc(var(--s)*.36);border-width:1px}
-.sd-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 10px}
-.sd-h h3{margin:0;font-family:var(--f-display);font-size:1.3rem}
-.sd-h:first-child{margin-top:0}
-.sd-sub{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
-.sd-sub a,.sd-pill{border:1px solid var(--line);background:var(--slab);border-radius:99px;padding:5px 12px;font-family:var(--f-data);font-size:.8rem;color:var(--ink);text-decoration:none;cursor:pointer}
-.sd-sub a:hover,.sd-pill:hover{border-color:var(--flamingo)}
-.sd-sub a[aria-current],.sd-pill[aria-pressed="true"]{background:var(--ink);color:var(--marble);border-color:var(--ink)}
-.sd-btn{display:inline-block;border:1px solid var(--aegean);color:var(--aegean);background:none;border-radius:99px;padding:4px 14px;font-family:var(--f-data);font-size:.76rem;letter-spacing:.04em;text-decoration:none;cursor:pointer}
-.sd-btn:hover{background:var(--aegean);color:var(--slab)}
-.sd-ctl{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:flex-end;margin:0 0 14px}
-.sd-ctl label{display:grid;gap:3px;font-family:var(--f-data);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.sd-ctl select,.sd-ctl input{font:inherit;font-size:.95rem;padding:6px 9px;border-radius:var(--r);border:1px solid var(--line);background:var(--slab);color:var(--ink);max-width:100%}
-.sd-ctl input{width:200px}
+/* Kyle asked (2026-12-21) for this tab to wear an ESPN-style theme, not the site's own: light gray page, white cards, a green accent
+   bar, blue links, plain sans type, dense tables. It is a fan-made look-alike of the league's old ESPN pages, kept for reference.
+   No ESPN logo, wordmark or artwork is used, the site's own header stays on top, and the footer says it isn't ESPN.
+   Everything is scoped to #hall-espn. The site's shared pieces in here (tables, tags, faces, logos) take the theme through the
+   variables remapped on the first rule, so nothing outside this tab changes. */
+#hall-espn{--e-font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --e-bg:#edeef0;--e-card:#fff;--e-ink:#151617;--e-mid:#48494a;--e-sub:#6c6d6f;--e-num:#797b7d;--e-dim:#a5a6a7;--e-line:#dcdddf;--e-line2:#cbccce;--e-soft:#f1f2f3;--e-zebra:#fafafa;
+  --e-link:#06c;--e-btn:#3772df;--e-green:#2ccc2f;--e-neg:#cc0100;--e-pos:#0a8a3c;--e-bar:#2b2c2d;--e-info:#ecfbff;--e-me:#eaf8ea;--e-gold:#f6c244;
+  --marble:var(--e-bg);--slab:var(--e-card);--stone:var(--e-soft);--ink:var(--e-ink);--muted:var(--e-sub);--line:var(--e-line);--aegean:var(--e-link);--flamingo:var(--e-link);--flamingo-soft:#e6f0fa;--gold:#9a7400;--good:var(--e-pos);--bad:var(--e-neg);--r:10px;
+  --f-display:var(--e-font);--f-body:var(--e-font);--f-data:var(--e-font);
+  background:var(--e-bg);color:var(--e-ink);font-family:var(--e-font);font-size:14px;line-height:1.4;letter-spacing:.01em;padding-block:0 36px;overflow-x:clip}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hall-espn{--e-bg:#121213;--e-card:#1d1e1f;--e-ink:#f1f2f3;--e-mid:#cbccce;--e-sub:#a5a6a7;--e-num:#a5a6a7;--e-dim:#6c6d6f;--e-line:#313233;--e-line2:#48494a;--e-soft:#28292a;--e-zebra:#222324;--e-link:#5aa7ff;--e-btn:#7fa6ff;--e-neg:#ff6259;--e-pos:#3ecf6a;--e-bar:#000;--e-info:#12262c;--e-me:#17301a;--flamingo-soft:#18283a;--gold:#e0b84a}}
+:root[data-theme="dark"] #hall-espn{--e-bg:#121213;--e-card:#1d1e1f;--e-ink:#f1f2f3;--e-mid:#cbccce;--e-sub:#a5a6a7;--e-num:#a5a6a7;--e-dim:#6c6d6f;--e-line:#313233;--e-line2:#48494a;--e-soft:#28292a;--e-zebra:#222324;--e-link:#5aa7ff;--e-btn:#7fa6ff;--e-neg:#ff6259;--e-pos:#3ecf6a;--e-bar:#000;--e-info:#12262c;--e-me:#17301a;--flamingo-soft:#18283a;--gold:#e0b84a}
+#hall-espn a{color:var(--e-link);text-decoration:none}
+#hall-espn a:hover{text-decoration:underline}
+#hall-espn :is(.sd-tabs,.sd-years,.sd-sub,.sd-weeks) a:hover,#hall-espn a:is(.sd-btn,.sd-pill,.sd-card):hover{text-decoration:none}
+#hall-espn h2,#hall-espn h3,#hall-espn h4{font-family:var(--e-font);font-weight:700;letter-spacing:0;text-wrap:initial;color:var(--e-ink)}
+#hall-espn .muted{color:var(--e-sub)}
+/* top: the season bar and the page tabs, edge to edge like a site header */
+#hall-espn .sd-top{margin:0 calc(50% - 50vw) 16px;background:var(--e-card);box-shadow:0 1px 3px rgba(0,0,0,.25);position:relative}
+#hall-espn .sd-bar{background:var(--e-bar);color:#fff}
+#hall-espn .sd-bar>div,#hall-espn .sd-tabrow{box-sizing:border-box;max-width:1120px;margin:0 auto;padding-inline:16px;display:flex;align-items:center;justify-content:space-between;gap:2px 18px}
+#hall-espn .sd-bar>div{min-height:40px;padding-block:5px}
+#hall-espn .sd-brand{font-size:13px;color:#cbccce;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#hall-espn .sd-brand b{color:#fff;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-right:10px;padding-right:10px;border-right:1px solid #6c6d6f}
+#hall-espn .sd-years{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:none;max-width:100%}
+#hall-espn .sd-years::-webkit-scrollbar{display:none}
+#hall-espn .sd-years span{flex:none;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#a5a6a7;margin-right:6px}
+#hall-espn .sd-years a{flex:none;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;color:#dcdddf;text-decoration:none}
+#hall-espn .sd-years a:hover{color:#fff;background:rgba(255,255,255,.14)}
+#hall-espn .sd-years a[aria-current]{background:#fff;color:#151617}
+#hall-espn .sd-tabrow{min-height:52px}
+#hall-espn .sd-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;align-self:stretch}
+#hall-espn .sd-tabs::-webkit-scrollbar{display:none}
+#hall-espn .sd-tabs a{flex:none;box-sizing:border-box;display:flex;align-items:center;min-height:52px;padding:0 10px;font-size:15px;color:var(--e-ink);text-decoration:none;border-block:3px solid transparent}
+#hall-espn .sd-tabs a:hover{border-bottom-color:var(--e-line2)}
+#hall-espn .sd-tabs a[aria-current]{border-bottom-color:var(--e-green)}
+#hall-espn .sd-me{flex:none;display:flex;align-items:center;gap:4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--e-num);max-width:100%}
+/* form controls */
+#hall-espn select,#hall-espn input[type=search]{font-family:var(--e-font);font-size:13.5px;font-weight:400;letter-spacing:.01em;text-transform:none;color:var(--e-ink);border:1px solid var(--e-line2);border-radius:99px;padding:8px 16px;background:var(--e-card);max-width:100%;min-width:0}
+#hall-espn select{-webkit-appearance:none;appearance:none;padding-right:36px;cursor:pointer;background:var(--e-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233772df' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+#hall-espn .sd-me select{border-color:transparent;background-color:transparent;background-position:right 8px center;font-size:14px;font-weight:600;padding:6px 28px 6px 6px;max-width:270px;text-overflow:ellipsis}
+#hall-espn input[type=search]{width:200px}
+#hall-espn .sd-ctl{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+#hall-espn .sd-ctl label{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--e-ink);min-width:0}
+#hall-espn .sd-btn,#hall-espn .sd-pill{display:inline-block;border:1px solid var(--e-btn);color:var(--e-btn);background:var(--e-card);border-radius:99px;padding:8px 22px;font-family:var(--e-font);font-size:13px;font-weight:600;letter-spacing:.02em;text-decoration:none;white-space:nowrap;cursor:pointer}
+#hall-espn .sd-btn:hover,#hall-espn .sd-pill:hover{background:var(--e-btn);color:#fff}
+#hall-espn .sd-pill{padding:7px 14px;border-color:var(--e-line2);font-weight:500}
+#hall-espn .sd-t .sd-btn{padding:4px 12px;font-size:12px}
+/* notices, panels, headings */
+#hall-espn .sd-note{margin:0 0 16px;padding:10px 16px;border:0;border-radius:10px;background:var(--e-card);text-align:center;font-size:13.5px}
+#hall-espn .sd-note.live{background:var(--e-info)}
+#hall-espn .sd-note b{font-weight:600}
+#hall-espn .sd-load{padding:70px 0;text-align:center}
+#hall-espn .sd-foot{margin:4px 0 0;padding:12px 8px 0;font-size:12px;color:var(--e-sub);text-align:center}
+#hall-espn .sd-panel{background:var(--e-card);border-radius:12px;padding:18px;margin-bottom:16px}
+#hall-espn .sd-panel.g{border-top:4px solid var(--e-green)}
+#hall-espn .sd-title{display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap;margin-bottom:16px}
+#hall-espn .sd-title h2{font-size:24px;line-height:1.15}
+#hall-espn .sd-title span{font-size:13px;color:var(--e-mid)}
+#hall-espn .sd-h{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:26px 0 12px}
+#hall-espn .sd-h h3{margin:0;font-size:17px}
+#hall-espn .sd-h a{text-decoration:none;font-size:13px}
+#hall-espn .sd-h:first-child{margin-top:0}
+#hall-espn .sd-back{margin:-4px 0 14px;font-size:13px}
+#hall-espn .sd-back a,#hall-espn .sd-raw summary{text-decoration:none}
+#hall-espn .eyebrow{font-family:var(--e-font);font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--e-mid)}
+/* text tabs inside a page */
+#hall-espn .sd-sub{display:flex;gap:0 22px;flex-wrap:wrap;align-items:flex-end;margin:0 0 16px;border-bottom:1px solid var(--e-line)}
+#hall-espn .sd-sub a{padding:9px 2px 8px;margin-bottom:-1px;font-size:14px;font-weight:600;color:var(--e-dim);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+#hall-espn .sd-sub a:hover{color:var(--e-mid)}
+#hall-espn .sd-sub a[aria-current]{color:var(--e-ink);border-bottom-color:var(--e-green)}
+#hall-espn .sd-sub>span{padding-bottom:10px;font-size:12.5px}
+/* logos */
+#hall-espn .sd-lg{display:inline-flex;flex:none;--s:34px}
+#hall-espn .sd-lg .tav{--s:inherit}
+#hall-espn .tav-l{border-radius:50%}
+#hall-espn .sd-lg .av,#hall-espn .av{width:var(--s);height:var(--s);font-size:calc(var(--s)*.36);font-weight:700;border:1px solid var(--e-line);background:var(--e-soft);color:var(--e-mid)}
 /* team header */
-.sd-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
-.sd-id{display:flex;gap:16px;align-items:center;background:var(--slab);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
-.sd-id .sd-lg{--s:76px}
-.sd-id h3{margin:0;font-family:var(--f-display);font-size:1.55rem;line-height:1.15;overflow-wrap:anywhere}
-.sd-rec{font-family:var(--f-data);font-size:1.05rem;margin-top:2px}
-.sd-rec span{color:var(--muted);font-size:.85rem}
-.sd-id .muted{font-size:.9rem}
-.sd-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.tag.sd-gold{background:var(--gold);color:#fff}
-.sd-kpis{display:flex;gap:18px;flex-wrap:wrap;margin-top:9px;font-family:var(--f-data);font-size:.74rem;color:var(--muted)}
-.sd-kpis b{display:block;font-size:1rem;color:var(--ink);font-weight:600}
-/* matchup cards */
-.sd-mus{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.sd-mu{background:var(--slab);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:8px;align-content:start}
-.sd-mu-l{font-family:var(--f-data);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
-.sd-mu-t{display:flex;align-items:center;gap:10px;padding:5px 0}
-.sd-mu-t+.sd-mu-t{border-top:1px solid var(--line)}
-.sd-mu-n{flex:1;min-width:0;display:grid}
-.sd-mu-n a{color:var(--ink);font-weight:600;text-decoration:none;overflow-wrap:anywhere;line-height:1.2}
-.sd-mu-n a:hover{color:var(--flamingo)}
-.sd-mu-n small{color:var(--muted);font-size:.78rem}
-.sd-mu-s{font-family:var(--f-data);font-size:1.15rem;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500;text-align:right;white-space:nowrap}
-.sd-mu-s small{display:block;font-size:.64rem;font-weight:400;color:var(--muted)}
-.sd-mu-t.won .sd-mu-s{color:var(--ink);font-weight:700}
-.sd-mu-t.won .sd-mu-n a::after{content:" ✓";color:var(--good)}
-.sd-mu-f{display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
-.sd-mu.bye .sd-mu-s{display:none}
+#hall-espn .sd-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:16px 28px;align-items:start}
+#hall-espn .sd-id{display:flex;gap:18px;align-items:flex-start;min-width:0}
+#hall-espn .sd-id .sd-lg{--s:72px}
+#hall-espn .sd-id>div{min-width:0}
+#hall-espn .sd-id h3{display:inline;margin:0 10px 0 0;font-size:24px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+#hall-espn .sd-rec{display:inline;font-size:18px;color:var(--e-num);white-space:nowrap}
+#hall-espn .sd-rec span{font-size:14px}
+#hall-espn .sd-own{display:flex;flex-wrap:wrap;row-gap:2px;margin-top:6px;font-size:13.5px;color:var(--e-mid)}
+#hall-espn .sd-own>:not(:last-child){margin-right:10px;padding-right:10px;border-right:1px solid var(--e-line2)}
+#hall-espn .sd-own a{text-decoration:none}
+#hall-espn .sd-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#hall-espn .sd-kpis{display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:14px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--e-num)}
+#hall-espn .sd-kpis b{display:block;font-size:17px;font-weight:700;letter-spacing:0;color:var(--e-ink)}
+/* tags */
+#hall-espn .tag{font-family:var(--e-font);font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:3px;padding:2px 6px;background:var(--e-soft);color:var(--e-mid)}
+#hall-espn .tag.sd-gold{background:var(--e-gold);color:#151617}
+#hall-espn .tag.veto{background:var(--e-neg);color:#fff}
+#hall-espn .tag.wv{background:var(--e-pos);color:#fff}
+#hall-espn .tag.fa{background:var(--e-soft);color:var(--e-ink)}
+/* matchup cards: teams on the left, the box score button on the right, what the game was for underneath */
+#hall-espn .sd-mus{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px}
+#hall-espn .sd-mu{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--e-line);border-radius:10px;background:var(--e-card);overflow:hidden;padding:0;gap:0}
+#hall-espn .sd-mu-ts{grid-column:1;grid-row:1;display:grid;gap:12px;align-content:center;padding:14px 12px 14px 16px;min-width:0}
+#hall-espn .sd-mu-f{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-left:1px solid var(--e-line);font-size:11.5px;color:var(--e-sub);text-align:center}
+#hall-espn .sd-mu-l{grid-column:1/-1;grid-row:2;padding:7px 16px;border-top:1px solid var(--e-line);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--e-dim)}
+#hall-espn .sd-mu-t{display:flex;align-items:center;gap:10px;padding:0;border:0}
+#hall-espn .sd-mu-n{flex:1;min-width:0;display:grid}
+#hall-espn .sd-mu-n a{color:var(--e-ink);font-size:15px;font-weight:500;line-height:1.25;text-decoration:none;overflow-wrap:anywhere}
+#hall-espn .sd-mu-n a:hover{text-decoration:underline}
+#hall-espn .sd-mu-n small{color:var(--e-sub);font-size:12px}
+#hall-espn .sd-mu-s{position:relative;padding-right:13px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--e-ink);text-align:right;white-space:nowrap}
+#hall-espn .sd-mu-s small{display:block;font-size:11px;font-weight:400;color:var(--e-sub)}
+#hall-espn .sd-mu-t.won .sd-mu-s::after{content:"";position:absolute;right:0;top:.3em;border-style:solid;border-width:5px 7px 5px 0;border-color:transparent var(--e-ink) transparent transparent}
+#hall-espn .sd-mu-t.lost .sd-mu-n a,#hall-espn .sd-mu-t.lost .sd-mu-s{color:var(--e-dim)}
+#hall-espn .sd-mu-t.lost .sd-lg{opacity:.75}
+#hall-espn .sd-mu.bye .sd-mu-s{display:none}
+#hall-espn .sd-hero .sd-mu{grid-template-columns:minmax(0,1fr)}
+#hall-espn .sd-hero .sd-mu-l{grid-row:1;border-top:0;border-bottom:1px solid var(--e-line);color:var(--e-num)}
+#hall-espn .sd-hero .sd-mu-ts{grid-row:2}
+#hall-espn .sd-hero .sd-mu-f{grid-column:1;grid-row:3;flex-direction:row-reverse;justify-content:space-between;border-left:0;border-top:1px solid var(--e-line);padding:8px 16px}
+#hall-espn .sd-hero .sd-mu-f .sd-btn{padding:6px 18px}
 /* week strip */
-.sd-weeks{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
-.sd-weeks a,.sd-weeks span{flex:none;min-width:36px;text-align:center;font-family:var(--f-data);font-size:.82rem;padding:5px 8px;border-radius:var(--r);border:1px solid var(--line);background:var(--slab);color:var(--ink);text-decoration:none}
-.sd-weeks a.po{border-color:var(--gold)}
-.sd-weeks a[aria-current]{background:var(--flamingo);border-color:var(--flamingo);color:#fff}
-.sd-weeks span{opacity:.4}
-.sd-weeks .lab{border:0;background:none;color:var(--muted);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;min-width:0;padding-left:0;opacity:1;align-self:center}
+#hall-espn .sd-weeks{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:thin;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--e-line)}
+#hall-espn .sd-weeks a,#hall-espn .sd-weeks span{flex:none;box-sizing:border-box;min-width:34px;padding:6px 8px;text-align:center;font-size:13px;color:var(--e-bar);text-decoration:none;border:1px solid transparent;border-radius:4px}
+#hall-espn .sd-weeks a{color:var(--e-ink)}
+#hall-espn .sd-weeks a:hover{border-color:var(--e-line2)}
+#hall-espn .sd-weeks a.po{background:var(--e-soft)}
+#hall-espn .sd-weeks a[aria-current]{color:var(--e-link);font-weight:800;border-color:var(--e-link);background:none}
+#hall-espn .sd-weeks span{color:var(--e-dim)}
+#hall-espn .sd-weeks .lab{min-width:0;padding-left:0;margin-right:6px;font-size:13.5px;font-weight:600;color:var(--e-ink)}
 /* tables */
-.sd-t{font-size:.92rem}
-.sd-t td,.sd-t th{padding:8px 10px}
-.sd-t .n{text-align:right;font-family:var(--f-data);font-variant-numeric:tabular-nums}
-.sd-t td.sl{font-family:var(--f-data);font-size:.72rem;color:var(--muted);width:1%}
-.sd-t td.op{font-family:var(--f-data);font-size:.76rem;color:var(--muted)}
-.sd-t td.ln{font-size:.82rem;color:var(--muted);white-space:normal;min-width:190px}
-.sd-t td.pt{font-weight:600}
-.sd-t td.pt small{display:block;font-weight:400;font-size:.64rem;letter-spacing:.02em;white-space:nowrap}
-.sd-t tr.tot td{background:var(--stone);font-weight:600}
-.sd-t tr.sep td{background:var(--stone);font-family:var(--f-data);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:5px 10px;white-space:normal}
-.sd-t tr.me td{background:var(--flamingo-soft)}
-.sd-t tr.cut td{border-bottom:2px dashed var(--gold)}
-.sd-t th button{display:inline-flex;gap:3px;align-items:center}
-.sd-t td small{color:var(--muted)}
-.sd-pl{display:flex;align-items:center;gap:8px;min-width:150px}
-.sd-pl>span:last-child{display:grid;line-height:1.2;min-width:0}
-.sd-pl small{font-family:var(--f-data);font-size:.66rem;color:var(--muted);letter-spacing:.04em}
-.sd-pl .pface{width:28px;height:28px}
-.sd-pl small.sl{font-family:var(--f-body);font-size:.76rem;letter-spacing:0;white-space:normal;margin-top:2px}
-.sd-t.tight td,.sd-t.tight th{padding:7px 8px}
-.sd-t.tight td:nth-child(2){white-space:normal}
-.sd-tm{display:flex;align-items:center;gap:9px;min-width:170px}
-.sd-tm>span:last-child{display:grid;line-height:1.2;min-width:0}
-.sd-tm a{color:var(--ink);font-weight:600;text-decoration:none}
-.sd-tm a:hover{color:var(--flamingo)}
-.sd-tm small{color:var(--muted);font-size:.76rem}
-.sd-w{color:var(--good);font-weight:700}.sd-l{color:var(--bad);font-weight:700}
-.sd-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.sd-boxh{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;background:var(--slab);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:14px}
-.sd-boxh .side{display:flex;align-items:center;gap:12px;min-width:0}
-.sd-boxh .side.r{flex-direction:row-reverse;text-align:right}
-.sd-boxh .side .sd-lg{--s:52px}
-.sd-boxh .side div{min-width:0;display:grid}
-.sd-boxh .side a{font-family:var(--f-display);font-size:1.15rem;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
-.sd-boxh .side small{color:var(--muted);font-size:.8rem}
-.sd-boxh .sc{font-family:var(--f-data);font-size:1.7rem;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
-.sd-boxh .sc small{display:block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.sd-boxh .sc b.lose{color:var(--muted);font-weight:400}
+#hall-espn .tablebox{background:none;border:0;border-radius:0}
+#hall-espn table{font-size:13px}
+#hall-espn th,#hall-espn td{padding:7px 10px;border-bottom:1px solid var(--e-soft)}
+#hall-espn th{font-family:var(--e-font);font-size:11px;font-weight:500;letter-spacing:.05em;color:var(--e-ink);background:var(--e-card);border-top:1px solid var(--e-line);border-bottom:1px solid var(--e-line)}
+#hall-espn th[aria-sort]{color:var(--e-link);font-weight:700}
+#hall-espn tr:last-child td{border-bottom:1px solid var(--e-soft)}
+#hall-espn .sd-t tbody tr:nth-child(odd) td{background:var(--e-zebra)}
+#hall-espn .sd-t .n{text-align:right;font-variant-numeric:tabular-nums}
+#hall-espn .sd-t td{color:var(--e-mid)}
+#hall-espn .sd-t td.n{color:var(--e-num)}
+#hall-espn .sd-t td.sl{width:1%;font-size:12px;color:var(--e-num)}
+#hall-espn .sd-t td.op{font-size:12.5px;color:var(--e-num)}
+#hall-espn .sd-t td.ln{font-size:12.5px;color:var(--e-num);white-space:normal;min-width:190px}
+#hall-espn .sd-t td.pt{font-weight:700;color:var(--e-ink)}
+#hall-espn .sd-t td.pt small{display:block;font-weight:400;font-size:11px;white-space:nowrap}
+#hall-espn .sd-t td small{color:var(--e-num)}
+#hall-espn .sd-t tr.tot td{background:var(--e-card);border-top:1px solid var(--e-line);border-bottom:1px solid var(--e-line);font-weight:700;color:var(--e-ink)}
+#hall-espn .sd-t tr.sep td{background:var(--e-card);border-bottom:1px solid var(--e-line);padding:8px 10px 6px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--e-mid);white-space:normal}
+#hall-espn .sd-t tr.me td{background:var(--e-me)}
+#hall-espn .sd-t tr.cut td{border-bottom:2px dashed var(--e-green)}
+#hall-espn .sd-t th button{display:inline-flex;gap:3px;align-items:center}
+#hall-espn .sd-t.tight td,#hall-espn .sd-t.tight th{padding:7px 8px}
+#hall-espn .sd-t.tight td:nth-child(2){white-space:normal}
+#hall-espn .sd-pl{display:flex;align-items:center;gap:10px;min-width:150px}
+#hall-espn .sd-pl>span:last-child{display:grid;line-height:1.25;min-width:0}
+#hall-espn .sd-pl .pface{width:34px;height:34px}
+#hall-espn .pl{color:var(--e-link);text-decoration:none}
+#hall-espn .pl:hover,#hall-espn .pl:focus-visible{color:var(--e-link);text-decoration:underline}
+#hall-espn .sd-pl small{font-size:12px;color:var(--e-num)}
+#hall-espn .sd-pl small b{font-weight:700}
+#hall-espn .sd-pl small.sl{white-space:normal;margin-top:1px}
+#hall-espn .sd-tm{display:flex;align-items:center;gap:10px;min-width:170px}
+#hall-espn .sd-tm>span:last-child{display:grid;line-height:1.25;min-width:0}
+#hall-espn .sd-tm a{font-weight:500;text-decoration:none}
+#hall-espn .sd-tm a:hover{text-decoration:underline}
+#hall-espn .sd-tm small{color:var(--e-num);font-size:12px}
+#hall-espn .sd-w{color:var(--e-pos);font-weight:700}
+#hall-espn .sd-l{color:var(--e-neg);font-weight:700}
+/* box score */
+#hall-espn .sd-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#hall-espn .sd-boxh{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;border:1px solid var(--e-line);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+#hall-espn .sd-boxh .side{display:flex;align-items:center;gap:12px;min-width:0}
+#hall-espn .sd-boxh .side.r{flex-direction:row-reverse;text-align:right}
+#hall-espn .sd-boxh .side .sd-lg{--s:52px}
+#hall-espn .sd-boxh .side div{min-width:0;display:grid}
+#hall-espn .sd-boxh .side a{font-size:17px;font-weight:700;color:var(--e-ink);text-decoration:none;overflow-wrap:anywhere}
+#hall-espn .sd-boxh .side small{color:var(--e-sub);font-size:12.5px}
+#hall-espn .sd-boxh .sc{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
+#hall-espn .sd-boxh .sc small{display:block;font-size:11px;font-weight:400;letter-spacing:.05em;text-transform:uppercase;color:var(--e-sub)}
+#hall-espn .sd-boxh .sc b.lose{color:var(--e-dim);font-weight:700}
 /* team grid, roster cards */
-.sd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.sd-card{background:var(--slab);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-a.sd-card{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none}
-a.sd-card:hover{border-color:var(--flamingo)}
-a.sd-card .sd-lg{--s:48px}
-a.sd-card div{display:grid;min-width:0}
-a.sd-card b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-a.sd-card small{color:var(--muted);font-size:.8rem}
-.sd-card h4{margin:0 0 8px;font-family:var(--f-display);font-size:1.05rem;display:flex;align-items:center;gap:8px}
-.sd-card ul{list-style:none;margin:0;padding:0;font-size:.88rem}
-.sd-card li{display:flex;gap:8px;padding:2px 0;border-bottom:1px dotted var(--line)}
-.sd-card li:last-child{border:0}
-.sd-card li i{font-style:normal;font-family:var(--f-data);font-size:.64rem;color:var(--muted);width:34px;flex:none;padding-top:3px}
-.sd-card li small{margin-left:auto;color:var(--muted);font-family:var(--f-data);font-size:.66rem;padding-top:3px;white-space:nowrap}
+#hall-espn .sd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+#hall-espn .sd-card{background:var(--e-card);border:1px solid var(--e-line);border-radius:10px;padding:14px}
+#hall-espn a.sd-card{display:flex;gap:12px;align-items:center;color:var(--e-ink);text-decoration:none}
+#hall-espn a.sd-card:hover{border-color:var(--e-btn)}
+#hall-espn a.sd-card .sd-lg{--s:46px}
+#hall-espn a.sd-card div{display:grid;min-width:0}
+#hall-espn a.sd-card b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hall-espn a.sd-card small{color:var(--e-sub);font-size:12px}
+#hall-espn .sd-card h4{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+#hall-espn .sd-card ul{list-style:none;margin:0;padding:0;font-size:13px}
+#hall-espn .sd-card li{display:flex;gap:8px;padding:3px 0;border-bottom:1px solid var(--e-soft)}
+#hall-espn .sd-card li:last-child{border:0}
+#hall-espn .sd-card li i{font-style:normal;font-size:11px;color:var(--e-num);width:36px;flex:none;padding-top:2px}
+#hall-espn .sd-card li small{margin-left:auto;color:var(--e-num);font-size:11px;padding-top:2px;white-space:nowrap}
 /* activity */
-.sd-act{list-style:none;margin:0;padding:0;background:var(--slab);border:1px solid var(--line);border-radius:var(--r)}
-.sd-act li{display:grid;grid-template-columns:92px 66px 1fr;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:.92rem;align-items:baseline}
-.sd-act li:last-child{border:0}
-.sd-act .d{font-family:var(--f-data);font-size:.72rem;color:var(--muted)}
-.sd-act .tag.tr{background:var(--aegean);color:var(--slab)}.sd-act .tag.dr{background:var(--stone)}.sd-act .tag.no{border:1px dashed var(--muted);background:none}
+#hall-espn .sd-act{list-style:none;margin:0;padding:0;border-top:1px solid var(--e-line)}
+#hall-espn .sd-act li{display:grid;grid-template-columns:96px 70px 1fr;gap:10px;padding:9px 6px;border-bottom:1px solid var(--e-soft);font-size:13.5px;align-items:baseline;color:var(--e-mid)}
+#hall-espn .sd-act li:nth-child(odd){background:var(--e-zebra)}
+#hall-espn .sd-act b{color:var(--e-ink)}
+#hall-espn .sd-act .d{font-size:12px;color:var(--e-num)}
+#hall-espn .sd-act .tag.tr{background:var(--e-link);color:#fff}
+#hall-espn .sd-act .tag.dr{background:var(--e-soft)}
+#hall-espn .sd-act .tag.no{border:1px dashed var(--e-dim);background:none}
 /* settings */
-.sd-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 22px;margin:0;background:var(--slab);border:1px solid var(--line);border-radius:var(--r);padding:6px 16px}
-.sd-dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line)}
-.sd-dl dt{color:var(--muted);font-size:.9rem}
-.sd-dl dd{margin:0;text-align:right;font-weight:600;font-size:.92rem}
-.sd-raw{margin-top:18px}
-.sd-raw summary{cursor:pointer;color:var(--aegean);font-size:.9rem}
-.sd-raw table{font-size:.8rem;font-family:var(--f-data)}
-.sd-raw td{white-space:normal;overflow-wrap:anywhere}
+#hall-espn .sd-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 24px;margin:0;border:1px solid var(--e-line);border-radius:10px;padding:6px 16px}
+#hall-espn .sd-dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--e-soft)}
+#hall-espn .sd-dl dt{color:var(--e-sub);font-size:13px}
+#hall-espn .sd-dl dd{margin:0;text-align:right;font-weight:600;font-size:13px}
+#hall-espn .sd-raw{margin-top:18px}
+#hall-espn .sd-raw summary{cursor:pointer;color:var(--e-link);font-size:13px}
+#hall-espn .sd-raw table{font-size:12px}
+#hall-espn .sd-raw td{white-space:normal;overflow-wrap:anywhere}
 /* draft board */
-.sd-board{border-collapse:separate;border-spacing:3px;font-size:.78rem;min-width:900px}
-.sd-board th{background:none;text-align:center;padding:4px 2px;position:static;border:0;white-space:normal;font-size:.62rem}
-.sd-board td{border:0}
-.sd-board td.rd{font-family:var(--f-data);color:var(--muted);text-align:center;width:28px;padding:0}
-.sd-board td.pk{min-width:84px;max-width:120px}
-.sd-board td.pk .nm .pl{text-decoration:none}
+#hall-espn .sd-board{border-collapse:separate;border-spacing:3px;font-size:12px;min-width:900px}
+#hall-espn .sd-board th{background:none;text-align:center;padding:4px 2px;position:static;border:0;white-space:normal;font-size:10.5px;font-weight:700}
+#hall-espn .sd-board td{border:0}
+#hall-espn .sd-board td.rd{color:var(--e-num);text-align:center;width:28px;padding:0}
+#hall-espn .sd-board td.pk{min-width:84px;max-width:120px;padding:4px 6px}
+#hall-espn .sd-board td.pk .nm .pl{color:var(--e-ink)}
 @media (max-width:860px){
-  .sd-hero,.sd-two{grid-template-columns:minmax(0,1fr)}
-  .sd-boxh{grid-template-columns:1fr;text-align:center}
-  .sd-boxh .side,.sd-boxh .side.r{flex-direction:row;text-align:left}
+  #hall-espn .sd-hero,#hall-espn .sd-two{grid-template-columns:minmax(0,1fr)}
+  #hall-espn .sd-boxh{grid-template-columns:1fr;text-align:center}
+  #hall-espn .sd-boxh .side,#hall-espn .sd-boxh .side.r{flex-direction:row;text-align:left}
+  #hall-espn .sd-bar>div,#hall-espn .sd-tabrow{flex-wrap:wrap}
+  #hall-espn .sd-me{padding-bottom:6px}
 }
 @media (max-width:640px){
-  .sd-tabs a{padding:9px 11px;font-size:.95rem}
-  .sd-me{width:100%}.sd-me select{flex:1;max-width:none}
-  .sd-id{padding:12px}.sd-id .sd-lg{--s:56px}.sd-id h3{font-size:1.25rem}
-  .sd-t td,.sd-t th{padding:7px 8px}
-  .sd-t td.ln{min-width:150px}
-  .sd-act li{grid-template-columns:1fr auto;gap:2px 8px}.sd-act li>span:last-child{grid-column:1/-1}
-  .sd-ctl input{width:100%}.sd-ctl label{flex:1 1 130px}
-  .sd-mus{grid-template-columns:1fr}
+  #hall-espn .sd-tabs{gap:2px}
+  #hall-espn .sd-tabs a{min-height:46px;padding:0 8px;font-size:14px}
+  #hall-espn .sd-me{width:100%}
+  #hall-espn .sd-me select{flex:1;max-width:none}
+  #hall-espn .sd-panel{padding:14px 12px;border-radius:10px}
+  #hall-espn .sd-title h2{font-size:20px}
+  #hall-espn .sd-id{gap:12px}
+  #hall-espn .sd-id .sd-lg{--s:54px}
+  #hall-espn .sd-id h3{font-size:20px}
+  #hall-espn .sd-t td,#hall-espn .sd-t th{padding:7px 8px}
+  #hall-espn .sd-t td.ln{min-width:150px}
+  #hall-espn .sd-act li{grid-template-columns:1fr auto;gap:2px 8px}
+  #hall-espn .sd-act li>span:last-child{grid-column:1/-1}
+  #hall-espn .sd-ctl label{flex:1 1 100%}
+  #hall-espn .sd-ctl select,#hall-espn .sd-ctl input[type=search]{flex:1;width:auto}
+  #hall-espn .sd-sub{gap:0 16px}
+  #hall-espn .sd-mu{grid-template-columns:minmax(0,1fr)}
+  #hall-espn .sd-mu-f{grid-column:1;grid-row:2;flex-direction:row-reverse;justify-content:space-between;border-left:0;border-top:1px solid var(--e-line);padding:8px 14px}
+  #hall-espn .sd-mu-f .sd-btn{padding:6px 18px}
+  #hall-espn .sd-mu-l{grid-row:3}
+  #hall-espn .sd-hero .sd-mu-l{grid-row:1}
+  #hall-espn .sd-hero .sd-mu-f{grid-row:3}
 }
 /* ---------- /SEASON DESK ---------- */
 </style>
@@ -2422,10 +2515,8 @@ a.sd-card small{color:var(--muted);font-size:.8rem}
 
 <!-- SEASON DESK -->
 <section class="hall" id="hall-espn"><div class="wrap">
-  <div class="hall-head"><span class="eyebrow">The League Office</span><h2>Season Desk</h2>
-  <p>Every season the league played on ESPN, kept here in full: each team's lineups, every box score, the standings, all the players, the drafts and the moves. Pick a season, then a page.</p></div>
   <div id="sdRoot"><div id="sdBar"></div><div id="sdView"></div></div>
-  <p class="sd-foot">Saved from the league's ESPN fantasy football pages, 2018 on, so the history stays with the league. This is the Flamingo Men's own site and isn't affiliated with ESPN. The raw files are listed under League, Data archive.</p>
+  <p class="sd-foot">A fan-made look-alike of the league's old ESPN fantasy pages, kept by the Flamingo Men for reference so the history stays with the league. It is not ESPN and isn't affiliated with or endorsed by ESPN. Every saved file is listed under League, Data archive.</p>
 </div></section>
 <!-- /SEASON DESK -->
 <div class="meander" aria-hidden="true"></div>
@@ -6893,7 +6984,7 @@ function renderPlayer(){const r=PLAYERS.p[plCur],ys=Object.keys(r.y).map(Number)
   $("#plBody").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;plYear=b.dataset.y==="all"?"all":+b.dataset.y;renderPlayer();$("#plDlg").scrollTop=0}}
 
 /* ---------- SEARCH ---------- */
-const PAGES=[["Home","#home","Front page"],["History","#history","Eras, brackets, draft boards, weekly matchups"],["Draft boards","#drafts","Every draft board, in History"],["Teams","#teams","Owner profiles, schedules, rosters"],["Records","#records","League records, stats, all-time and season standings, all moves"],["Rankings","#rankings","Power, drafting, trading, waivers, top 10 trade rapes, pickups, worst drops and seasons"],["Champions","#champions","Every title"],["Sackos","#sackos","Every last place"],["Rules","#rules","League rules, commissioners and votes"],["ESPN","#espn","Season Desk: every ESPN season in full, with lineups, box scores, standings, players, drafts and moves"]];
+const PAGES=[["Home","#home","Front page"],["History","#history","Eras, brackets, draft boards, weekly matchups"],["Draft boards","#drafts","Every draft board, in History"],["Teams","#teams","Owner profiles, schedules, rosters"],["Records","#records","League records, stats, all-time and season standings, all moves"],["Rankings","#rankings","Power, drafting, trading, waivers, top 10 trade rapes, pickups, worst drops and seasons"],["Champions","#champions","Every title"],["Sackos","#sackos","Every last place"],["Rules","#rules","League rules, commissioners and votes"],["ESPN","#espn","Every ESPN season in full: lineups, box scores, standings, players, drafts and moves"]];
 let sSel=0,sItems=[];
 function goTeam(o){current=o;teamYear=null;if(location.hash==="#teams")route();else location.hash="#teams"}
 function goYear(y){histYear=y;histMode="year";histWeek=null;openGame=null;if(location.hash==="#history")route();else location.hash="#history"}
@@ -6921,8 +7012,9 @@ document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("#sres")
 
 /* ---------- SEASON DESK: the "ESPN" tab (Kyle 2026-12-21) ---------- */
 // Every season as ESPN recorded it, so the league keeps its history after it leaves ESPN. Reads data/desk/<year>.json and
-// <year>-players.json, which src/desk.py builds from the raw archive in archive/espn. The page is the league's own design:
-// it carries what ESPN's league pages did (My Team, League, Players, Scoreboard, Standings, Opposing Teams), not their look.
+// <year>-players.json, which src/desk.py builds from the raw archive in archive/espn. It carries what ESPN's league pages did
+// (My Team, League, Players, Scoreboard, Standings, Opposing Teams) in an ESPN-style theme Kyle asked for: a fan-made look-alike
+// for reference, with no ESPN logo, wordmark or artwork, and a footer that says it isn't ESPN.
 const SD={y:null,tab:"team",arg:[],tok:0,D:null,C:{},PL:{},PLp:{},ARC:null,me:null,meT:{},
   pos:"ALL",own:"ALL",q:"",pview:"season",psort:"pts",pdir:-1,pn:50,act:"moves",actT:"all",actN:60,thru:{}};
 const SD_YEARS=[2018,2019,2020,2021,2022,2023,2024,2025,2026],SD_NOW=2026;
@@ -6962,7 +7054,7 @@ const sdTm=(D,t,sub)=>`<span class="sd-tm">${sdLogo(D,t,30)}<span><a href="${sdT
 const sdP=(D,pid)=>D.P[pid]||["Player "+pid,0,0,null,null,0];
 const sdNfl=(D,id)=>D.nfl.t[id]?.[0]||"FA";
 function sdOpp(D,pt,w){const gs=D.nfl.g[w];if(!gs||!D.nfl.t[pt])return "";for(const g of gs){if(g[0]===pt)return "@"+sdNfl(D,g[1]);if(g[1]===pt)return sdNfl(D,g[0])}return "BYE"}
-function sdPl(D,pid,pt,name,pos,line,opp){const p=name?[name,pos,pt]:sdP(D,pid);return `<span class="sd-pl">${faceHTML(p[0],pid)}<span>${pn(p[0])}<small>${esc(sdNfl(D,pt??p[2]))} · ${SD_POS[p[1]]||""}${opp?` · ${esc(opp==="BYE"?"bye":"vs "+opp)}`:""}</small>${line?`<small class="sl">${esc(line)}</small>`:""}</span></span>`}
+function sdPl(D,pid,pt,name,pos,line,opp){const p=name?[name,pos,pt]:sdP(D,pid);return `<span class="sd-pl">${faceHTML(p[0],pid)}<span>${pn(p[0])}<small>${esc(sdNfl(D,pt??p[2]))} <b>${SD_POS[p[1]]||""}</b>${opp?` · ${esc(opp==="BYE"?"bye":"vs "+opp)}`:""}</small>${line?`<small class="sl">${esc(line)}</small>`:""}</span></span>`}
 const sdNarrow=()=>matchMedia("(max-width:760px)").matches;
 // a short stat line from the numbers src/desk.py keeps: skill players, kickers, team defenses
 function sdLine(pos,l){if(!l||!l.length)return "";const g=i=>l[i]||0,o=[];
@@ -7010,19 +7102,21 @@ function sdGameLabel(D,g){if(g.mp<=D.reg)return "";const last=g.mp===D.lastMp,le
 
 /* ----- page frame ----- */
 function sdChrome(D){const y=SD.y,me=D&&sdMine(D);
-  $("#sdBar").innerHTML=`<div class="sd-years" role="group" aria-label="Season">${SD_YEARS.map(x=>`<a href="${sdHash(x,SD.tab,SD.tab==="league"||SD.tab==="standings"?SD.arg[0]:null)}"${x===y?' aria-current="true"':""}>${x}</a>`).join("")}</div>
+  $("#sdBar").innerHTML=`<div class="sd-top"><div class="sd-bar"><div><span class="sd-brand"><b>Fantasy Football</b>${esc(D?D.name:"The Flamingo Men")}</span><div class="sd-years" role="group" aria-label="Season"><span>Season</span>${SD_YEARS.map(x=>`<a href="${sdHash(x,SD.tab,SD.tab==="league"||SD.tab==="standings"?SD.arg[0]:null)}"${x===y?' aria-current="true"':""}>${x}</a>`).join("")}</div></div></div>
   <div class="sd-tabrow"><nav class="sd-tabs" aria-label="Season pages">${SD_TABS.map(([k,l])=>`<a href="${sdHash(y,k)}"${k===SD.tab?' aria-current="page"':""}>${l}</a>`).join("")}</nav>
-  ${D?`<label class="sd-me">My team<select id="sdMe" aria-label="My team">${me?"":`<option value="" selected>Pick a team</option>`}${D.teams.slice().sort((a,b)=>sdOwner(a).localeCompare(sdOwner(b))).map(t=>`<option value="${t.id}"${t===me?" selected":""}>${esc(sdOwner(t))} · ${esc(t.n)}</option>`).join("")}</select></label>`:""}</div>
+  ${D?`<label class="sd-me">My team<select id="sdMe" aria-label="My team">${me?"":`<option value="" selected>Pick a team</option>`}${D.teams.slice().sort((a,b)=>sdOwner(a).localeCompare(sdOwner(b))).map(t=>`<option value="${t.id}"${t===me?" selected":""}>${esc(sdOwner(t))} · ${esc(t.n)}</option>`).join("")}</select></label>`:""}</div></div>
   ${D?sdNote(D):""}`;
   const cur=$("#sdBar .sd-years [aria-current]"),box=cur?.parentElement;if(box&&box.scrollWidth>box.clientWidth)box.scrollLeft=cur.offsetLeft-box.clientWidth/2+cur.offsetWidth/2}
 function sdNote(D){const y=D.y;
   if(D.live)return `<p class="sd-note live"><b>${y} is still being played.</b> This copy was saved from ESPN${D.saved?` on ${new Date(D.saved).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}`:""}, through Week ${D.status.latest}. It catches up with each weekly refresh.</p>`;
   const ch=CHAMPS[y],sk=SACKOS[y];
-  return `<p class="sd-note">You're looking at the <b>${y} season</b> as ESPN recorded it${ch?` · Champion: ${esc(oname(ch.o))}`:""}${sk?` · Sacko: ${esc(oname(sk.o))}`:""}. <a href="${sdHash(SD_NOW,SD.tab)}">Back to ${SD_NOW}</a></p>`}
+  return `<p class="sd-note">You are viewing league history pages from the <b>${y} season</b>${ch?` · Champion: ${esc(oname(ch.o))}`:""}${sk?` · Sacko: ${esc(oname(sk.o))}`:""}. <a href="${sdHash(SD_NOW,SD.tab)}">Return to the ${SD_NOW} season</a></p>`}
 function sdRender(){const D=SD.D;if(!D)return;sdChrome(D);$("#sdView").innerHTML=sdViewHTML(D)}
-function sdViewHTML(D){const a=SD.arg;
-  return ({team:()=>{const t=sdMine(D);return t?sdTeamPage(D,t,a,true):`<p class="muted">${esc(OWNERS[SD.me||"kyle"]?short(SD.me||"kyle"):"That owner")} didn't have a team in ${D.y}. Pick any team in the “My team” menu above, or open one below.</p>${sdTeamGrid(D,null)}`},
-    teams:()=>D.T[a[0]]?sdTeamPage(D,D.T[a[0]],a.slice(1),false):sdTeamGrid(D,sdMine(D)),league:()=>sdLeague(D,a),players:()=>sdPlayers(D),scoreboard:()=>sdScore(D,a),standings:()=>sdStandings(D,a)})[SD.tab]()}
+function sdPanel(D,title,html){return `<div class="sd-panel g">${title?`<div class="sd-title"><h2>${title}</h2><span>${esc(D.name)} · ${D.y}</span></div>`:""}${html}</div>`}
+function sdViewHTML(D){const a=SD.arg,P=(t,h)=>sdPanel(D,t,h),box=a[1]!=null&&D.G[+a[1]]&&D.G[+a[1]].a!=null;
+  return ({team:()=>{const t=sdMine(D);return t?sdTeamPage(D,t,a,true):P("My Team",`<p class="muted">${esc(OWNERS[SD.me||"kyle"]?short(SD.me||"kyle"):"That owner")} didn't have a team in ${D.y}. Pick any team in the “My team” menu above, or open one below.</p>${sdTeamGrid(D,null)}`)},
+    teams:()=>D.T[a[0]]?sdTeamPage(D,D.T[a[0]],a.slice(1),false):P("Opposing Teams",sdTeamGrid(D,sdMine(D))),league:()=>P("League",sdLeague(D,a)),players:()=>P("Players",sdPlayers(D)),
+    scoreboard:()=>P(box?"Box Score":"Scoreboard",sdScore(D,a)),standings:()=>P("Standings",sdStandings(D,a))})[SD.tab]()}
 async function renderDesk(parts=[]){
   let y=+parts[0];if(!SD_YEARS.includes(y))y=SD.y||SD_NOW;
   const tab=SD_TABS.some(t=>t[0]===parts[1])?parts[1]:"team",tok=++SD.tok,moved=SD.y!==y||SD.tab!==tab;
@@ -7036,10 +7130,10 @@ async function renderDesk(parts=[]){
 
 /* ----- matchups, lineups, box scores ----- */
 function sdMu(D,g,lab){const ws=D.mps[g.mp]||[],two=ws.length>1,st=sdStand(D,g.mp),und=g.win==="UNDECIDED";
-  const side=s=>{const t=D.T[g[s]];if(!t)return "";const x=st.R[t.id],pw=s==="h"?g.hw:g.aw,won=!und&&g.win===(s==="h"?"HOME":"AWAY");
-    return `<div class="sd-mu-t${won?" won":""}">${sdLogo(D,t,38)}<div class="sd-mu-n"><a href="${sdTHref(D,t)}">${esc(t.n)}</a><small>${esc(sdOwner(t))} · ${sdRec(x)} (${sdPlace(D,x)})</small></div><b class="sd-mu-s">${g.a==null?"":sdF(sdTot(g,s))}${two&&g.a!=null?`<small>${ws.map(k=>pw[k]!=null?sdF(pw[k]):"–").join(" + ")}</small>`:""}</b></div>`};
+  const side=s=>{const t=D.T[g[s]];if(!t)return "";const x=st.R[t.id],pw=s==="h"?g.hw:g.aw,won=!und&&g.win===(s==="h"?"HOME":"AWAY"),lost=!und&&!won&&g.win!=="TIE"&&g.a!=null;
+    return `<div class="sd-mu-t${won?" won":lost?" lost":""}">${sdLogo(D,t,38)}<div class="sd-mu-n"><a href="${sdTHref(D,t)}">${esc(t.n)}</a><small>(${sdRec(x)}, ${sdPlace(D,x)}) · ${esc(sdOwner(t))}</small></div><b class="sd-mu-s">${g.a==null?"":sdF(sdTot(g,s))}${two&&g.a!=null?`<small>${ws.map(k=>pw[k]!=null?sdF(pw[k]):"–").join(" + ")}</small>`:""}</b></div>`};
   const l=[lab??sdGameLabel(D,g),two?`Weeks ${ws.join(" and ")}`:""].filter(Boolean).join(" · ");
-  return `<article class="sd-mu${g.a==null?" bye":""}">${l?`<div class="sd-mu-l">${l}</div>`:""}<div>${side("a")}${side("h")}</div><div class="sd-mu-f"><span class="muted">${g.a==null?"Bye week":und?"In progress when saved":g.win==="TIE"?"Final · tie":"Final"}</span>${g.a==null?"":`<a class="sd-btn" href="${sdHash(D.y,"scoreboard",g.mp,g.i)}">Box score</a>`}</div></article>`}
+  return `<article class="sd-mu${g.a==null?" bye":""}">${l?`<div class="sd-mu-l">${l}</div>`:""}<div class="sd-mu-ts">${side("a")}${side("h")}</div><div class="sd-mu-f">${g.a==null?"":`<a class="sd-btn" href="${sdHash(D.y,"scoreboard",g.mp,g.i)}">Box Score</a>`}<span>${g.a==null?"Bye week":und?"In progress when saved":g.win==="TIE"?"Final · tie":"Final"}</span></div></article>`}
 function sdRows(D,tid,wk){const o=s=>{const i=SD_SORD.indexOf(s);return i<0?99:i};
   return (D.weeks[wk]?.[tid]||[]).map((r,i)=>({r,i})).sort((a,b)=>o(a.r[1])-o(b.r[1])||a.i-b.i).map(x=>x.r)}
 function sdLineupT(D,tid,wk,tight){const rows=sdRows(D,tid,wk);if(!rows.length)return `<p class="muted">ESPN has no lineup saved for this team in Week ${wk}.</p>`;
@@ -7047,12 +7141,12 @@ function sdLineupT(D,tid,wk,tight){const rows=sdRows(D,tid,wk);if(!rows.length)r
   const bench=r=>r[1]===20||r[1]===21,st=rows.filter(r=>!bench(r)),bn=rows.filter(bench),pj=rows.some(r=>r[3]!=null),n=nar?3:(pj?5:4)+(tight?0:1);
   const tr=r=>{const p=sdP(D,r[0]),ln=sdLine(p[1],r[5]),op=sdOpp(D,r[4],wk);return `<tr><td class="sl">${SD_SLOT[r[1]]??r[1]}</td><td>${sdPl(D,r[0],r[4],null,null,tight?ln:"",nar?op:"")}</td>${nar?"":`<td class="op">${esc(op)}</td>`}${pj&&!nar?`<td class="n">${sdS(r[3])}</td>`:""}<td class="n pt">${sdS(r[2])}${pj&&nar?`<small>proj ${sdS(r[3])}</small>`:""}</td>${tight?"":`<td class="ln">${esc(ln)}</td>`}</tr>`};
   const sum=(v,i)=>v.reduce((a,r)=>a+(r[i]||0),0);
-  return `<div class="tablebox"><table class="sd-t${tight?" tight":""}"><thead><tr><th>Slot</th><th>Player</th>${nar?"":"<th>Opp</th>"}${pj&&!nar?'<th class="n">Proj</th>':""}<th class="n">Pts</th>${tight?"":"<th>Stat line</th>"}</tr></thead><tbody>${st.map(tr).join("")}
+  return `<div class="tablebox"><table class="sd-t${tight?" tight":""}"><thead><tr><th>Slot</th><th>Player</th>${nar?"":"<th>Opp</th>"}${pj&&!nar?'<th class="n">Proj</th>':""}<th class="n">Pts</th>${tight?"":"<th>Stat line</th>"}</tr></thead><tbody><tr class="sep"><td colspan="${n}">Starters</td></tr>${st.map(tr).join("")}
   <tr class="tot"><td></td><td>Starters</td>${nar?"":"<td></td>"}${pj&&!nar?`<td class="n">${sdS(sum(st,3))}</td>`:""}<td class="n pt">${sdF(sum(st,2))}${pj&&nar?`<small>proj ${sdS(sum(st,3))}</small>`:""}</td>${tight?"":"<td></td>"}</tr>${bn.length?`<tr class="sep"><td colspan="${n}">Bench${bn.some(r=>r[1]===21)?" and injured reserve":""} · ${sdS(sum(bn,2))} points left there</td></tr>${bn.map(tr).join("")}`:""}</tbody></table></div>`}
 function sdBox(D,g,w){const ws=(D.mps[g.mp]||[]).filter(k=>D.weeks[k]),wk=ws.includes(w)?w:ws[ws.length-1],und=g.win==="UNDECIDED",st=sdStand(D,g.mp);
   const side=(s,r)=>{const t=D.T[g[s]];return `<div class="side${r?" r":""}">${sdLogo(D,t)}<div><a href="${sdTHref(D,t)}">${esc(t.n)}</a><small>${esc(sdOwner(t))} · ${sdRec(st.R[t.id])}</small></div></div>`};
   const sc=s=>`<b${!und&&g.win!=="TIE"&&g.win!==(s==="h"?"HOME":"AWAY")?' class="lose"':""}>${sdF(sdTot(g,s))}</b>`,lab=sdGameLabel(D,g);
-  return `<div class="sd-sub"><a href="${sdHash(D.y,"scoreboard",g.mp)}">‹ ${esc(sdMpName(D,g.mp))} scoreboard</a></div>
+  return `<div class="sd-back"><a href="${sdHash(D.y,"scoreboard",g.mp)}">‹ ${esc(sdMpName(D,g.mp))} scoreboard</a></div>
   <div class="sd-boxh">${side("a")}<div class="sc"><small>${[lab,und?"In progress when saved":"Final"].filter(Boolean).join(" · ")}</small>${sc("a")} – ${sc("h")}</div>${side("h",1)}</div>
   ${ws.length>1?`<div class="sd-sub">${ws.map(k=>`<a href="${sdHash(D.y,"scoreboard",g.mp,g.i,k)}"${k===wk?' aria-current="true"':""}>Week ${k}: ${sdF(g.aw[k])} – ${sdF(g.hw[k])}</a>`).join("")}</div>`:""}
   ${wk?`<div class="sd-two">${["a","h"].map(s=>`<div><div class="sd-h"><h3>${esc(D.T[g[s]].n)}</h3><span class="muted">Week ${wk}</span></div>${sdLineupT(D,g[s],wk,1)}</div>`).join("")}</div>`:`<p class="muted">ESPN hasn't posted lineups for this game yet.</p>`}`}
@@ -7076,10 +7170,10 @@ function sdTeamPage(D,t,a,mine){const pre=mine?["team"]:["teams",t.id],fin=D.sta
   const st=sdStand(D),x=st.R[t.id],done=D.status.done,champ=done&&CHAMPS[D.y]?.o===t.o&&t.o,sacko=done&&SACKOS[D.y]?.o===t.o&&t.o;
   const badges=[champ?`<span class="tag sd-gold">Champion</span>`:"",sacko?`<span class="tag veto">Sacko</span>`:"",done&&t.fin?`<span class="tag">Finished ${sdOrd(t.fin)} of ${D.teams.length}</span>`:"",t.seed&&t.seed<=D.po&&D.regDone>=D.reg?`<span class="tag">Playoff seed ${t.seed}</span>`:""].filter(Boolean).join("");
   const g=D.G.find(g=>g.mp===D.wk2mp[wk]&&(g.h===t.id||g.a===t.id));
-  const hero=`<div class="sd-hero"><div class="sd-id">${sdLogo(D,t)}<div><h3>${esc(t.n)}</h3><div class="sd-rec">${sdRec(x)} <span>(${sdPlace(D,x)})</span></div>
-   <div class="muted">${esc(D.name)} · ${esc(t.own.join(", ")||sdOwner(t))}${OWNERS[t.o]?` · <a href="#teams" onclick="goTeam('${t.o}');return false">owner page</a>`:""}</div>${badges?`<div class="sd-badges">${badges}</div>`:""}
+  const hero=`<div class="sd-panel g"><div class="sd-hero"><div class="sd-id">${sdLogo(D,t)}<div><h3>${esc(t.n)}</h3> <div class="sd-rec">${sdRec(x)} <span>(${sdPlace(D,x)})</span></div>
+   <div class="sd-own"><a href="${sdHash(D.y,"league")}">${esc(D.name)}</a><span>${esc(t.own.join(", ")||sdOwner(t))}</span>${OWNERS[t.o]?`<a href="#teams" onclick="goTeam('${t.o}');return false">Owner page</a>`:""}</div>${badges?`<div class="sd-badges">${badges}</div>`:""}
    <div class="sd-kpis"><span><b>${sdF(x.pf)}</b>points for</span><span><b>${sdF(x.pa)}</b>points against</span><span><b>${t.tc[0]}</b>pickups</span><span><b>${t.tc[2]}</b>trades</span>${t.tc[5]?`<span><b>$${t.tc[5]}</b>budget spent</span>`:""}</div></div></div>
-   <div>${g?sdMu(D,g,`${sdGameLabel(D,g)||"Matchup"} · ${sdMpName(D,g.mp)}`):`<article class="sd-mu"><div class="sd-mu-l">Week ${wk}</div><p class="muted" style="margin:0">No game this week.</p></article>`}</div></div>`;
+   <div>${g?sdMu(D,g,`${sdGameLabel(D,g)||"Matchup"} · ${sdMpName(D,g.mp)}`):`<article class="sd-mu"><div class="sd-mu-l">Week ${wk}</div><div class="sd-mu-ts"><span class="muted">No game this week.</span></div></article>`}</div></div></div>`;
   const weeks=`<div class="sd-weeks" aria-label="Week"><span class="lab">Week</span>${Array.from({length:fin},(_,i)=>i+1).map(w=>w<=W&&D.weeks[w]?`<a href="${H(w,view)}"${w===wk?' aria-current="true"':""}${D.wk2mp[w]>D.reg?' class="po" title="Playoffs"':""}>${w}</a>`:`<span>${w}</span>`).join("")}</div>`;
   const sub=`<div class="sd-sub">${views.map(([k,l])=>`<a href="${H(wk,k)}"${k===view?' aria-current="true"':""}>${l}</a>`).join("")}</div>`;
   let body="";
@@ -7096,7 +7190,7 @@ function sdTeamPage(D,t,a,mine){const pre=mine?["team"]:["teams",t.id],fin=D.sta
     body=`<p class="muted" style="margin:0 0 10px">${acts.length} moves: ${t.tc[0]} pickups, ${t.tc[1]} drops, ${t.tc[2]} trades, ${t.tc[3]} moves to the lineup and ${t.tc[4]} to injured reserve, by ESPN's count.</p>${sdActList(D,acts)}`}
   else{const pk=D.draft.picks.filter(p=>p[3]===t.id);
     body=pk.length?`<div class="tablebox"><table class="sd-t"><thead><tr><th class="n">Round</th><th class="n">Pick</th><th>Player</th><th class="n">Pos rank</th><th class="n">Season pts</th><th></th></tr></thead><tbody>${pk.map(p=>{const q=sdP(D,p[4]);return `<tr><td class="n">${p[1]}</td><td class="n">${p[0]}</td><td>${sdPl(D,p[4])}</td><td class="n">${q[5]?`${SD_POS[q[1]]||""}${q[5]}`:"–"}</td><td class="n pt">${sdS(q[3])}</td><td>${p[5]?'<span class="tag">Keeper</span>':""}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="muted">ESPN has no draft picks on file for this team.</p>`}
-  return hero+sub+body}
+  return hero+`<div class="sd-panel">${sub}${body}</div>`}
 
 /* ----- moves ----- */
 function sdActs(D){if(D.acts)return D.acts;const out=D.tx.map(t=>({d:t[0],w:t[1],t:t[2],k:t[3],fail:t[4],bid:t[5],add:t[6],drop:t[7]}));
@@ -7187,7 +7281,7 @@ const SD_PCOL={QB:[["C/A",l=>l[1]?`${l[2]||0}/${l[1]}`:"–"],["Pass yds",3],["P
 SD_PCOL.TE=SD_PCOL.FLEX=SD_PCOL.WR;
 function sdOwnAt(D,w){const key="own"+w;if(D[key])return D[key];const m={};Object.entries(D.weeks[w]||{}).forEach(([tid,rows])=>rows.forEach(r=>m[r[0]]=[+tid,r[1],r[3],r[2]]));return D[key]=m}   // pid: team, slot, projection, points
 function sdPlayers(D){const y=D.y,PL=SD.PL[y];
-  if(PL===undefined){sdLoadP(y).then(()=>{if(SD.y===y&&SD.tab==="players")$("#sdView").innerHTML=sdPlayers(D)});return `<p class="muted sd-load">Loading every ${y} player…</p>`}
+  if(PL===undefined){sdLoadP(y).then(()=>{if(SD.y===y&&SD.tab==="players"&&SD.D===D)sdRender()});return `<p class="muted sd-load">Loading every ${y} player…</p>`}
   if(!PL)return `<p class="muted sd-load">The ${y} players file didn't load.</p>`;
   const wks=Object.keys(D.weeks).map(Number).sort((a,b)=>a-b),opt=(v,l,cur)=>`<option value="${v}"${String(cur)===String(v)?" selected":""}>${l}</option>`;
   return `<div class="sd-ctl"><label>Position<select data-set="pos">${["ALL","QB","RB","WR","TE","FLEX","K","D/ST"].map(p=>opt(p,p==="ALL"?"All positions":p==="FLEX"?"Flex (RB/WR/TE)":p,SD.pos)).join("")}</select></label>
