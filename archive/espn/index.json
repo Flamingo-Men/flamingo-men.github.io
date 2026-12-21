@@ -67,49 +67,49 @@
    "gz": 9762248
   },
   "nfl/2018": {
-   "files": 2,
-   "bytes": 103592,
-   "gz": 9495
+   "files": 3,
+   "bytes": 103746,
+   "gz": 9593
   },
   "nfl/2019": {
-   "files": 2,
-   "bytes": 103510,
-   "gz": 9611
+   "files": 3,
+   "bytes": 103664,
+   "gz": 9709
   },
   "nfl/2020": {
-   "files": 2,
-   "bytes": 103514,
-   "gz": 9332
+   "files": 3,
+   "bytes": 103668,
+   "gz": 9430
   },
   "nfl/2021": {
-   "files": 2,
-   "bytes": 108974,
-   "gz": 10162
+   "files": 3,
+   "bytes": 446355,
+   "gz": 33559
   },
   "nfl/2022": {
-   "files": 2,
-   "bytes": 108908,
-   "gz": 10065
+   "files": 3,
+   "bytes": 628264,
+   "gz": 51344
   },
   "nfl/2023": {
-   "files": 2,
-   "bytes": 108908,
-   "gz": 10052
+   "files": 3,
+   "bytes": 363734,
+   "gz": 30932
   },
   "nfl/2024": {
-   "files": 2,
-   "bytes": 108904,
-   "gz": 9984
+   "files": 3,
+   "bytes": 384492,
+   "gz": 32764
   },
   "nfl/2025": {
-   "files": 2,
-   "bytes": 108910,
-   "gz": 10143
+   "files": 3,
+   "bytes": 278797,
+   "gz": 24790
   },
   "nfl/2026": {
-   "files": 2,
-   "bytes": 109006,
-   "gz": 10094
+   "files": 3,
+   "bytes": 296187,
+   "gz": 25271
   }
  },
  "files": {
@@ -4601,6 +4601,12 @@
    "bytes": 203,
    "gz": 171
   },
+  "nfl/2018/stat_corrections.json.gz": {
+   "what": "Stat corrections for every week: each stat ESPN changed after the games, with the value it replaced",
+   "bytes": 154,
+   "gz": 98,
+   "corrections": 0
+  },
   "nfl/2019/pro_team_schedules.json.gz": {
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
    "bytes": 103308,
@@ -4610,6 +4616,12 @@
    "what": "ESPN's season record: dates and current scoring period",
    "bytes": 202,
    "gz": 168
+  },
+  "nfl/2019/stat_corrections.json.gz": {
+   "what": "Stat corrections for every week: each stat ESPN changed after the games, with the value it replaced",
+   "bytes": 154,
+   "gz": 98,
+   "corrections": 0
   },
   "nfl/2020/pro_team_schedules.json.gz": {
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
@@ -4621,6 +4633,12 @@
    "bytes": 202,
    "gz": 168
   },
+  "nfl/2020/stat_corrections.json.gz": {
+   "what": "Stat corrections for every week: each stat ESPN changed after the games, with the value it replaced",
+   "bytes": 154,
+   "gz": 98,
+   "corrections": 0
+  },
   "nfl/2021/pro_team_schedules.json.gz": {
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
    "bytes": 108772,
@@ -4630,6 +4648,12 @@
    "what": "ESPN's season record: dates and current scoring period",
    "bytes": 202,
    "gz": 168
+  },
+  "nfl/2021/stat_corrections.json.gz": {
+   "what": "Stat corrections for every week: each stat ESPN changed after the games, with the value it replaced",
+   "bytes": 337381,
+   "gz": 23397,
+   "corrections": 1380
   },
   "nfl/2022/pro_team_schedules.json.gz": {
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
@@ -4641,6 +4665,12 @@
    "bytes": 202,
    "gz": 168
   },
+  "nfl/2022/stat_corrections.json.gz": {
+   "what": "Stat corrections for every week: each stat ESPN changed after the games, with the value it replaced",
+   "bytes": 519356,
+   "gz": 41279,
+   "corrections": 1809
+  },
   "nfl/2023/pro_team_schedules.json.gz": {
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
    "bytes": 108706,
@@ -4650,6 +4680,12 @@
    "what": "ESPN's season record: dates and current scoring period",
    "bytes": 202,
    "gz": 167
+  },
+  "nfl/2023/stat_corrections.json.gz": {
+   "what": "Stat corrections for every week: each stat ESPN changed after the games, with the value it replaced",
+   "bytes": 254826,
+   "gz": 20880,
+   "corrections": 798
   },
   "nfl/2024/pro_team_schedules.json.gz": {
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
@@ -4661,6 +4697,12 @@
    "bytes": 202,
    "gz": 167
   },
+  "nfl/2024/stat_corrections.json.gz": {
+   "what": "Stat corrections for every week: each stat ESPN changed after the games, with the value it replaced",
+   "bytes": 275588,
+   "gz": 22780,
+   "corrections": 890
+  },
   "nfl/2025/pro_team_schedules.json.gz": {
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
    "bytes": 108708,
@@ -4671,6 +4713,12 @@
    "bytes": 202,
    "gz": 166
   },
+  "nfl/2025/stat_corrections.json.gz": {
+   "what": "Stat corrections for every week: each stat ESPN changed after the games, with the value it replaced",
+   "bytes": 169887,
+   "gz": 14647,
+   "corrections": 523
+  },
   "nfl/2026/pro_team_schedules.json.gz": {
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
    "bytes": 108804,
@@ -4680,6 +4728,12 @@
    "what": "ESPN's season record: dates and current scoring period",
    "bytes": 202,
    "gz": 169
+  },
+  "nfl/2026/stat_corrections.json.gz": {
+   "what": "Stat corrections for every week: each stat ESPN changed after the games, with the value it replaced",
+   "bytes": 187181,
+   "gz": 15177,
+   "corrections": 610
   }
  }
 }

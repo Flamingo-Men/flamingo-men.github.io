@@ -28,6 +28,7 @@ listed under "What was changed" below.
 | `<league>/<season>/players.json.gz` | Every player in the league's pool: weekly stats and projections in league scoring, ownership, ranks |
 | `<league>/<season>/activity_<TYPE>.json.gz` | The league activity feed. ESPN only keeps this for the season being played |
 | `nfl/<season>/season.json.gz`, `pro_team_schedules.json.gz` | The NFL calendar and schedule ESPN scored against (bye weeks, opponents, kickoffs) |
+| `nfl/<season>/stat_corrections.json.gz` | Every stat ESPN changed after the games, week by week, with the value it replaced. ESPN only keeps these from 2021 on, so the 2018 to 2020 files are empty |
 
 League 92604 has no real 2023 season and league 604928347 has no real 2024 or 2025 season. ESPN keeps empty
 renewal shells for those, and they are saved anyway so nothing is missing.
@@ -73,6 +74,9 @@ ESPN_S2=... ESPN_SWID=... python3 src/archive.py --only 2026 --private <a folder
 python3 src/desk.py 2026
 python3 src/build.py
 ```
+
+A normal run also fetches the stat corrections. `python3 src/archive.py --corrections` fetches only those, for every
+season, and leaves the league files and the saved time alone.
 
 `src/desk.py` turns the archive into the small files the Season Desk reads (`data/desk/`), with no network access.
 It prints a check for each season that every weekly team score it built matches ESPN's.

@@ -2,12 +2,13 @@
 # The league is leaving ESPN, and ESPN deletes a league's pages once it is gone, so this is the league's own copy:
 # every season of the main league (92604, 2018 on) and of the separate league that hosted 2023 (604928347).
 #
-# Usage:  ESPN_S2=... ESPN_SWID=... python3 src/archive.py [--fresh] [--only 2025[,2026]] [--private DIR]
+# Usage:  ESPN_S2=... ESPN_SWID=... python3 src/archive.py [--fresh] [--only 2025[,2026]] [--private DIR] [--corrections]
 #   --fresh     download again even when a file is already saved (the season being played is always downloaded again)
 #   --only      just these seasons
 #   --private   also save league chat, message board and direct messages into DIR, plus every trade offer that was never
 #               accepted. Those are people's own words and private dealings, so they never go into this public repo;
 #               DIR must be outside it.
+#   --corrections   only fetch the stat corrections files below and leave every league file as it is
 # The cookies are read from the environment and are never written anywhere.
 #
 # What is saved, one gzipped JSON file per request (see archive/espn/index.json for the full list):
@@ -18,6 +19,8 @@
 #   <league>/<season>/players.json.gz              every player in the league's pool: weekly stats, weekly projections, ownership, ranks
 #   <league>/<season>/activity_<type>.json.gz      the league's activity feed (only ESPN's current season has one)
 #   nfl/<season>/*.json.gz                         the NFL schedule ESPN scored against (bye weeks, opponents)
+#   nfl/<season>/stat_corrections.json.gz          the stats ESPN changed after the games, week by week, with the values they replaced
+#                                                  (18 small requests a season kept in one file)
 # What is changed before saving, because the repo is public: ESPN account ids become "{member:First Last}", ESPN
 # usernames and notification settings are blanked, trade offers that were never accepted are left out (ESPN only ever
 # showed those to the two teams involved), waiver claims that were cancelled or never processed are left out (only the
@@ -37,6 +40,7 @@ WORDS=['CHAT_ALL_MEMBERS','CHAT','CHAT_DIRECT_MESSAGE','MSG_BOARD','MSG_BOARD_GR
 
 args=sys.argv[1:]
 FRESH='--fresh' in args
+CORR='--corrections' in args
 ONLY={int(x) for x in args[args.index('--only')+1].split(',')} if '--only' in args else None
 PRIV=os.path.abspath(args[args.index('--private')+1]) if '--private' in args else None
 if PRIV and os.path.commonpath([PRIV,root])==root: sys.exit('--private must point outside the repo.')
@@ -120,6 +124,7 @@ def count(obj):
     if isinstance(obj,dict):
         for k in ('teams','members','schedule','transactions','players','topics'):
             if isinstance(obj.get(k),list): c[k]=len(obj[k])
+        if isinstance(obj.get('weeks'),dict): c['corrections']=sum(len(v) for v in obj['weeks'].values())
         if isinstance(obj.get('draftDetail'),dict) and obj['draftDetail'].get('picks'): c['picks']=len(obj['draftDetail']['picks'])
     elif isinstance(obj,list): c['items']=len(obj)
     return c
@@ -210,24 +215,38 @@ def nfl(y):
         st,j=get(url)
         if j is not None: keep(rel,what,j)
 
+def corrections(y):
+    # ESPN's Stat Corrections page: every stat it changed after the games, with the value it replaced. Not league data
+    # (the same for every league), so it sits with the NFL files. One request a week; all of a season goes in one file.
+    rel=f'nfl/{y}/stat_corrections.json.gz'; what='Stat corrections for every week: each stat ESPN changed after the games, with the value it replaced'
+    if have(rel,y): reuse(rel,what); return
+    weeks={}
+    for w in range(1,(18 if y>=2021 else 17)+1):
+        st,j=get(f'{B}/seasons/{y}/players/?view=mStatCorrections',{'filterStatCorrectionsForScoringPeriodId':{'value':w},'filterStatsForCurrentSeasonScoringPeriodId':{'value':[w]},'filterStatsForSourceIds':{'value':[0]}})
+        if st!=200 or not isinstance(j,list): return print(f'  ! {y} week {w} stat corrections: HTTP {st}; nothing written, so no file with holes')
+        weeks[str(w)]=j
+    keep(rel,what,dict(seasonId=y,weeks=weeks))
+    print(f'nfl {y}: {sum(len(v) for v in weeks.values())} stat corrections'); sys.stdout.flush()
+
 if __name__=='__main__':
     t0=time.time()
     # every member the league ever had, before anything is written, so ids in old files get a name
-    for lid in LEAGUES:
+    for lid in ([] if CORR else LEAGUES):
         for y in range(FIRST,LAST+1):
             st,j=get(f'{B}/seasons/{y}/segments/0/leagues/{lid}?view=mTeam'); learn(j or {})
-    old={}
-    try: old=json.load(open(os.path.join(OUT,'index.json'))).get('files',{})
+    old={};was=''
+    try: oi=json.load(open(os.path.join(OUT,'index.json'))); old=oi.get('files',{}); was=oi.get('saved','')
     except Exception: pass
     for y in range(FIRST,LAST+1):
         if ONLY and y not in ONLY: continue
-        nfl(y)
+        if CORR: corrections(y); continue          # the league files, and the time they were saved, stay as they are
+        nfl(y); corrections(y)
         for lid in LEAGUES: season(lid,y)
     files={**{k:v for k,v in old.items() if os.path.exists(os.path.join(OUT,k))},**INDEX}
     seasons={}
     for rel,v in files.items():
         a,y=rel.split('/')[:2]; s=seasons.setdefault(f'{a}/{y}',dict(files=0,bytes=0,gz=0)); s['files']+=1;s['bytes']+=v['bytes'];s['gz']+=v['gz']
-    json.dump(dict(saved=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),note='Raw ESPN fantasy API responses for the Flamingo Men, gzipped. See README.md.',
+    json.dump(dict(saved=was if CORR and was else time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),note='Raw ESPN fantasy API responses for the Flamingo Men, gzipped. See README.md.',
                    leagues={'92604':'The Flamingo Men, 2018 on','604928347':'The separate league that hosted the 2023 season'},seasons=dict(sorted(seasons.items())),files=dict(sorted(files.items()))),
               open(os.path.join(OUT,'index.json'),'w'),indent=1,ensure_ascii=False)
     print(f'{len(files)} files, {sum(v["bytes"] for v in files.values())/1e6:.1f} MB of JSON, {sum(v["gz"] for v in files.values())/1e6:.1f} MB gzipped, {time.time()-t0:.0f}s')

@@ -3,8 +3,10 @@
 
 Reads   archive/espn/<league>/<season>/   (written by src/archive.py)
 Writes  data/desk/<season>.json           league, teams, schedule, weekly lineups, draft, moves
-        data/desk/<season>-players.json   every player ESPN listed that season, week by week
-        data/desk/index.json              which seasons exist and how big each file is
+        data/desk/<season>-players.json   every player ESPN listed that season, week by week, plus what NFL teams gave
+                                          up to each position (Points Against) and ESPN's stat corrections
+        data/desk/index.json              which seasons exist, how big each file is, and every season's final order
+                                          (the League History page reads that without opening nine season files)
 
 No network access. Run it again whenever the archive changes:
     python3 src/desk.py            # every season
@@ -25,6 +27,9 @@ OFF = ['210', '0', '1', '3', '4', '20', '23', '24', '25', '53', '58', '42', '43'
 KICK = ['210', '83', '84', '86', '87', '74', '77', '80']
 DST = ['210', '99', '95', '96', '105', '120', '127', '98', '97']
 BENCH = (20, 21)
+SLOT_OF = {1: '0', 2: '2', 3: '4', 4: '6', 5: '17', 16: '16'}      # a position's own lineup slot, for scoring overrides
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'espn_stat_names.json')) as _f:
+    STAT_NAMES = json.load(_f)          # ESPN's own name for each stat id
 
 
 def load(lid, y, name):
@@ -118,6 +123,7 @@ def season(y, site_players):
             'pf': num(o.get('pointsFor', 0)), 'pa': num(o.get('pointsAgainst', 0)), 'gb': num(o.get('gamesBack', 0)),
             'stk': [o.get('streakType', 'NONE'), o.get('streakLength', 0)], 'pts': num(t.get('points', 0)),
             'wv': t.get('waiverRank', 0), 'ddr': t.get('draftDayProjectedRank', 0),
+            'tcm': {k: v for k, v in sorted((tc.get('matchupAcquisitionTotals') or {}).items(), key=lambda kv: int(kv[0])) if v},
             'tc': [tc.get('acquisitions', 0), tc.get('drops', 0), tc.get('trades', 0), tc.get('moveToActive', 0),
                    tc.get('moveToIR', 0), tc.get('acquisitionBudgetSpent', 0)],
             'own': list(dict.fromkeys(members.get(m, m.replace('{member:', '').rstrip('}')) for m in t.get('owners', []))),
@@ -195,6 +201,7 @@ def season(y, site_players):
                         checks[1] += 1
                         odd.append('wk %s team %s: lineup %.2f vs score %.2f' % (k, tid, lt[(tid, k)], pw[k]))
 
+    sc0 = se.get('scoringSettings', {})
     # ---- every player ESPN listed for the league that season
     P = load(lid, y, 'players') or {'players': []}
     prow, tot = [], {}
@@ -232,7 +239,58 @@ def season(y, site_players):
                      pl.get('injuryStatus', ''), pts, avg, rt.get('positionalRanking', 0), rt.get('totalRanking', 0),
                      num(ow.get('percentOwned'), 1), num(ow.get('percentStarted'), 1), num(ow.get('averageDraftPosition'), 1),
                      num(prj.get('appliedTotal', 0)) if prj else None, num(last.get('appliedTotal', 0)) if last else None,
-                     line(pos, sea.get('stats') or {}) if sea else [], wk])
+                     line(pos, sea.get('stats') or {}) if sea else [], wk,
+                     # 18: ESPN-wide trends when the season was saved: change in % rostered, change in average pick,
+                     #     average auction price and its change, and 1 if he is on ESPN's can't-drop list
+                     [num(ow.get('percentChange'), 2) or 0, num(ow.get('averageDraftPositionPercentChange'), 2) or 0,
+                      num(ow.get('auctionValueAverage'), 1) or 0, num(ow.get('auctionValueAverageChange'), 2) or 0,
+                      1 if pl.get('droppable') is False else 0],
+                     # 19: ESPN's projected stat line for the whole season
+                     line(pos, prj.get('stats') or {}) if prj else []])
+    pool = {p[0]: p[2] for p in prow}
+
+    # ---- Points Against: what each NFL team gave up to each position, in this league's scoring
+    PA = {}
+    pr = ((load(lid, y, 'league_mPositionalRatingsStats') or {}).get('positionAgainstOpponent') or {}).get('positionalRatings') or {}
+    for pos, v in pr.items():
+        rows = []
+        for team, o in (v.get('ratingsByOpponent') or {}).items():
+            wkp, tot = {}, {}
+            for s2 in o.get('stats') or []:
+                if s2.get('scoringPeriodId'):
+                    wkp[str(s2['scoringPeriodId'])] = num(s2.get('appliedTotal', 0), 1)
+                else:
+                    tot = s2.get('stats') or {}
+            rows.append([int(team), o.get('rank', 0), num(o.get('average', 0)), dict(sorted(wkp.items(), key=lambda kv: int(kv[0]))),
+                         line(int(pos), tot)])
+        if rows:
+            PA[pos] = sorted(rows, key=lambda r: (r[1] or 99, r[0]))
+
+    # ---- Stat corrections: what ESPN changed after the games, for players in this league's pool
+    items = {str(i['statId']): i for i in sc0.get('scoringItems', [])}
+    base = set(OFF + KICK + DST) - {'210'}
+    SC, stat_ids = {}, set()
+    for w, lst in sorted(((load('nfl', y, 'stat_corrections') or {}).get('weeks') or {}).items(), key=lambda kv: int(kv[0])):
+        out = []
+        for e in lst:
+            pid = e.get('id')
+            if pid not in pool:
+                continue
+            for s2 in e.get('stats') or []:
+                ch, delta = [], 0.0
+                for sid, was in sorted((s2.get('updatedStatOriginalValues') or {}).items(), key=lambda kv: int(kv[0])):
+                    now = (s2.get('stats') or {}).get(sid, 0)
+                    if now == was or not (sid in items or sid in base):
+                        continue
+                    it = items.get(sid)
+                    if it:
+                        delta += (now - was) * (it.get('pointsOverrides') or {}).get(SLOT_OF.get(pool[pid], ''), it.get('points', 0))
+                    ch.append([int(sid), num(was), num(now)])
+                    stat_ids.add(sid)
+                if ch:
+                    out.append([pid, num(delta), ch])
+        if out:
+            SC[w] = out
 
     # ---- draft
     dd = (load(lid, y, 'league_mDraftDetail') or S).get('draftDetail') or {}
@@ -277,7 +335,7 @@ def season(y, site_players):
             n = [sp['n'], {'QB': 1, 'RB': 2, 'WR': 3, 'TE': 4, 'K': 5, 'D/ST': 16}.get(sp.get('pos'), 0), 0] if sp else ['Player %s' % pid, 0, 0]
         pidx[str(pid)] = n + tot.get(pid, [None, None, 0])
 
-    rs, sc = se.get('rosterSettings', {}), se.get('scoringSettings', {})
+    rs, sc = se.get('rosterSettings', {}), sc0
     core = {
         'y': y, 'lid': lid, 'name': se.get('name', ''), 'size': len(teams),
         'status': {'first': st.get('firstScoringPeriod', 1), 'final': final, 'latest': latest, 'mp': st.get('currentMatchupPeriod', 0),
@@ -307,7 +365,7 @@ def season(y, site_players):
             pass
     os.makedirs(OUT, exist_ok=True)
     sizes = []
-    for name, obj in (('%d.json' % y, core), ('%d-players.json' % y, {'y': y, 'P': prow})):
+    for name, obj in (('%d.json' % y, core), ('%d-players.json' % y, {'y': y, 'P': prow, 'PA': PA, 'SC': SC, 'SN': {k: STAT_NAMES.get(k, 'Stat ' + k) for k in sorted(stat_ids, key=int)}})):
         s = json.dumps(obj, separators=(',', ':'), ensure_ascii=False)
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
             f.write(s)
@@ -319,7 +377,9 @@ def season(y, site_players):
     for o in odd:
         print('      ' + o)
     return {'y': y, 'lid': lid, 'name': core['name'], 'teams': len(teams), 'final': final, 'latest': latest, 'done': core['status']['done'],
-            'bytes': sizes}
+            'bytes': sizes,
+            # every team's finish, for League History: finish, team id, name, owner key, owner names, W, L, T, PF, PA, seed
+            'hist': [[t['fin'], t['id'], t['n'], t['o'], t['own']] + t['r'] + [t['pf'], t['pa'], t['seed']] for t in teams]}
 
 
 def main():
