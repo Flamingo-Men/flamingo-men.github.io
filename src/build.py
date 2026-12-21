@@ -106,6 +106,7 @@ if os.path.exists(wf):
     for wk,gs in W['weeks'].items():
         if int(wk)>=cur: continue
         for g in gs:
+            if g.get('tier') or not g.get('b'): continue   # regular season only, so playoff weeks never reach the standings
             for me,op in ((g['a'],g['b']),(g['b'],g['a'])):
                 o,tn=W['teams'][str(me['t'])];r=new.setdefault(o,[0,0,0.0,tn,0])
                 r[0 if me['p']>op['p'] else 1]+=1;r[2]=round(r[2]+me['p'],2)
@@ -119,6 +120,18 @@ for o,(w,l,pts,team,moves) in S2026.items():
 imgs={os.path.splitext(f)[0]:'img/'+f for f in os.listdir(os.path.join(root,'img')) if os.path.isfile(os.path.join(root,'img',f)) and not f.startswith(('draft-','roster-','awards-'))}
 # transparent cutouts for the Champions and Sackos cards
 cuts={os.path.splitext(f)[0]:'img/cut/'+f for f in os.listdir(os.path.join(root,'img','cut'))}
+# points against (Kyle 2026-12-21): what each owner's opponents scored in the regular season, completed weeks only. ESPN's weekly games start in 2018.
+for y in range(2018,2027):
+    W=json.load(open(os.path.join(root,'data','weeks',f'{y}.json')));pa={}
+    for wk,gs in W['weeks'].items():
+        if W.get('cur') and int(wk)>=W['cur']: continue
+        for g in gs:
+            if g.get('tier') or not g.get('b'): continue
+            for me,opp in (('a','b'),('b','a')):
+                o=W['teams'][str(g[me]['t'])][0];pa[o]=pa.get(o,0)+g[opp]['p']
+    for o,v in pa.items():
+        r=league['stats'].get(o,{}).get('seasons',{}).get(str(y))
+        if r: r['pa']=round(v,2)
 t=t.replace('/*DATA*/',json.dumps(league,ensure_ascii=False,separators=(',',':'))).replace('/*IMGS*/',json.dumps(imgs)).replace('/*FLAGS*/',json.dumps(flags)).replace('/*LIVE*/',json.dumps(live)).replace('/*CUTS*/',json.dumps(cuts)).replace('/*DRAFTS*/',open(os.path.join(root,'data','drafts.json')).read())
 # ESPN waiver/roster history and the rebuilt seasons, from src/moves.py
 t=t.replace('/*MOVES*/',open(os.path.join(root,'data','moves.json')).read())
