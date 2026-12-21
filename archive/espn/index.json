@@ -67,49 +67,49 @@
    "gz": 9762248
   },
   "nfl/2018": {
-   "files": 3,
-   "bytes": 103746,
-   "gz": 9593
+   "files": 4,
+   "bytes": 114229,
+   "gz": 11739
   },
   "nfl/2019": {
-   "files": 3,
-   "bytes": 103664,
-   "gz": 9709
+   "files": 4,
+   "bytes": 114145,
+   "gz": 11841
   },
   "nfl/2020": {
-   "files": 3,
-   "bytes": 103668,
-   "gz": 9430
+   "files": 4,
+   "bytes": 114160,
+   "gz": 11600
   },
   "nfl/2021": {
-   "files": 3,
-   "bytes": 446355,
-   "gz": 33559
+   "files": 4,
+   "bytes": 457487,
+   "gz": 35803
   },
   "nfl/2022": {
-   "files": 3,
-   "bytes": 628264,
-   "gz": 51344
+   "files": 4,
+   "bytes": 639405,
+   "gz": 53646
   },
   "nfl/2023": {
-   "files": 3,
-   "bytes": 363734,
-   "gz": 30932
+   "files": 4,
+   "bytes": 374862,
+   "gz": 33234
   },
   "nfl/2024": {
-   "files": 3,
-   "bytes": 384492,
-   "gz": 32764
+   "files": 4,
+   "bytes": 395633,
+   "gz": 35052
   },
   "nfl/2025": {
-   "files": 3,
-   "bytes": 278797,
-   "gz": 24790
+   "files": 4,
+   "bytes": 289932,
+   "gz": 27095
   },
   "nfl/2026": {
-   "files": 3,
-   "bytes": 296187,
-   "gz": 25271
+   "files": 4,
+   "bytes": 307482,
+   "gz": 27464
   }
  },
  "files": {
@@ -4596,6 +4596,12 @@
    "bytes": 103389,
    "gz": 9324
   },
+  "nfl/2018/results.json.gz": {
+   "what": "NFL results: every regular-season game with its final score (from ESPN's public scoreboard)",
+   "bytes": 10483,
+   "gz": 2146,
+   "games": 256
+  },
   "nfl/2018/season.json.gz": {
    "what": "ESPN's season record: dates and current scoring period",
    "bytes": 203,
@@ -4611,6 +4617,12 @@
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
    "bytes": 103308,
    "gz": 9443
+  },
+  "nfl/2019/results.json.gz": {
+   "what": "NFL results: every regular-season game with its final score (from ESPN's public scoreboard)",
+   "bytes": 10481,
+   "gz": 2132,
+   "games": 256
   },
   "nfl/2019/season.json.gz": {
    "what": "ESPN's season record: dates and current scoring period",
@@ -4628,6 +4640,12 @@
    "bytes": 103312,
    "gz": 9164
   },
+  "nfl/2020/results.json.gz": {
+   "what": "NFL results: every regular-season game with its final score (from ESPN's public scoreboard)",
+   "bytes": 10492,
+   "gz": 2170,
+   "games": 256
+  },
   "nfl/2020/season.json.gz": {
    "what": "ESPN's season record: dates and current scoring period",
    "bytes": 202,
@@ -4643,6 +4661,12 @@
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
    "bytes": 108772,
    "gz": 9994
+  },
+  "nfl/2021/results.json.gz": {
+   "what": "NFL results: every regular-season game with its final score (from ESPN's public scoreboard)",
+   "bytes": 11132,
+   "gz": 2244,
+   "games": 272
   },
   "nfl/2021/season.json.gz": {
    "what": "ESPN's season record: dates and current scoring period",
@@ -4660,6 +4684,12 @@
    "bytes": 108706,
    "gz": 9897
   },
+  "nfl/2022/results.json.gz": {
+   "what": "NFL results: every regular-season game with its final score (from ESPN's public scoreboard)",
+   "bytes": 11141,
+   "gz": 2302,
+   "games": 272
+  },
   "nfl/2022/season.json.gz": {
    "what": "ESPN's season record: dates and current scoring period",
    "bytes": 202,
@@ -4675,6 +4705,12 @@
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
    "bytes": 108706,
    "gz": 9885
+  },
+  "nfl/2023/results.json.gz": {
+   "what": "NFL results: every regular-season game with its final score (from ESPN's public scoreboard)",
+   "bytes": 11128,
+   "gz": 2302,
+   "games": 272
   },
   "nfl/2023/season.json.gz": {
    "what": "ESPN's season record: dates and current scoring period",
@@ -4692,6 +4728,12 @@
    "bytes": 108702,
    "gz": 9817
   },
+  "nfl/2024/results.json.gz": {
+   "what": "NFL results: every regular-season game with its final score (from ESPN's public scoreboard)",
+   "bytes": 11141,
+   "gz": 2288,
+   "games": 272
+  },
   "nfl/2024/season.json.gz": {
    "what": "ESPN's season record: dates and current scoring period",
    "bytes": 202,
@@ -4708,6 +4750,12 @@
    "bytes": 108708,
    "gz": 9977
   },
+  "nfl/2025/results.json.gz": {
+   "what": "NFL results: every regular-season game with its final score (from ESPN's public scoreboard)",
+   "bytes": 11135,
+   "gz": 2305,
+   "games": 272
+  },
   "nfl/2025/season.json.gz": {
    "what": "ESPN's season record: dates and current scoring period",
    "bytes": 202,
@@ -4723,6 +4771,12 @@
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
    "bytes": 108804,
    "gz": 9925
+  },
+  "nfl/2026/results.json.gz": {
+   "what": "NFL results: every regular-season game with its final score (from ESPN's public scoreboard)",
+   "bytes": 11295,
+   "gz": 2193,
+   "games": 272
   },
   "nfl/2026/season.json.gz": {
    "what": "ESPN's season record: dates and current scoring period",
