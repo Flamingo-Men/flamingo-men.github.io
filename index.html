@@ -3519,7 +3519,7 @@ function renderOdds(){const d=DASH,W=d.odds.weeks,S_=d.odds.series;if(!W.length)
     tip.innerHTML=`<b>After week ${W[i]}</b>${rows.map(o=>`<div><span><i style="background:${dcol(o)}"></i> ${nm(o)}</span><span class="num">${S_[o][i].toFixed(1)}%</span></div>`).join("")}`;
     tip.hidden=false;const left=x(i)*r.width/w;tip.style.top="0px";tip.style.left=(left>r.width/2?left-tip.offsetWidth-12:left+12)+"px"};
   $("#oddsHit").onpointermove=move;$("#oddsHit").onpointerdown=move;$("#oddsHit").onpointerleave=ev=>{if(ev.pointerType!=="mouse")return;tip.hidden=true;xh.setAttribute("x1",-10);xh.setAttribute("x2",-10)}}
-// ---- Playoff projections, spreads and title / Sacko odds (Kyle 2026-12-22) ----
+// ---- Playoff projections, moneylines and title / Sacko odds (Kyle 2026-12-22) ----
 // A team's numbers for a playoff week: the live scoreboard for this week, else the lineups dashboard.py saved (both carry
 // FantasyPros consensus projections for players yet to play). lf is the share of the projection still to be played.
 function poProj(o,w){const d=DASH;if(!o)return null;const x=w===d.week?(d.live||[]).flat().find(x=>x.o===o):null;return x||d.lineups?.[w]?.[o]||null}
@@ -3560,11 +3560,12 @@ function renderBracketLive(){const d=DASH,B_=d.bracket,sd={};(d.standings||[]).f
   const pct=s=>s.odds==null?"":s.odds>=99.5?">99%":`${s.odds.toFixed(0)}%`;
   // this week's game for an owner, from the live scoreboard: the score once it starts, ESPN's projection before
   const lg=o=>(d.live||[]).find(g=>g.some(x=>x.o===o)),lv=o=>{const g=lg(o),x=g&&g.find(x=>x.o===o),y=d.lineups?.[d.week]?.[o];return x?(d.started?fmt(x.p):`proj ${fmt(x.proj)}`):y?`proj ${fmt(y.proj)}`:""};
-  // Kyle 2026-12-22: each team in an unplayed bracket game shows its spread from the projections, betting style (the
-  // favorite is minus, the underdog plus); once the week starts the live score shows with the spread from the live projections
+  // Kyle 2026-12-22: each team in an unplayed bracket game shows its moneyline from the projections' win odds, betting
+  // style (favorite minus, underdog plus, rounded to 5); once the week starts the live score shows with the live line
   const ln=(a,b,w)=>{const A=poProj(a,w),B=poProj(b,w);if(!a||!b||!A||!B)return["",""];
-    const s=v=>`<em class="brl-ln">${Math.abs(v)<.05?"PK":(v>0?"+":"−")+Math.abs(v).toFixed(1)}</em>`,live=d.started&&w===d.week;
-    return [(live?fmt(A.p)+" ":"")+s(B.proj-A.proj),(live?fmt(B.p)+" ":"")+s(A.proj-B.proj)]};
+    const ml=p=>{p=Math.min(.995,Math.max(.005,p));const v=p>=.5?-100*p/(1-p):100*(1-p)/p,r=Math.round(Math.abs(v)/5)*5;
+      return `<em class="brl-ln">${r<=100?"+100":(v<0?"−":"+")+r}</em>`},pa=poWin(a,b,w),live=d.started&&w===d.week;
+    return [(live?fmt(A.p)+" ":"")+ml(pa),(live?fmt(B.p)+" ":"")+ml(1-pa)]};
   const side=(s,extra="",win=false,lose=false)=>s?(post
       ?`<div class="brl-s big${win?" w":""}${lose?" l":""}"><span class="sd">${s.seed||""}</span>${tav(s.o,d.year)}<span class="nmb"><b>${nm(s.o)}</b><i>${esc(s.rec||"")} · ${esc(s.team||"")}</i></span><small>${extra}</small></div>`
       :`<div class="brl-s${win?" w":""}${lose?" l":""}"><span class="sd">${s.seed||""}</span>${tav(s.o,d.year)}<span title="${esc(s.team||"")} ${s.rec||""}">${nm(s.o)}</span><small>${extra}</small></div>`)
