@@ -3164,9 +3164,9 @@ function tradeHTML(t,extra=""){if(TRI_OF[t.id])return triHTML(TRI_OF[t.id],extra
 
 /* ---------- HOME ---------- */
 // Storylines for the coming week, written by hand each week (Kyle's style). a/b are owners. Each question shows under its game on the home scoreboard.
-const STORYLINES={week:15,games:[
-  {"a": "kyle", "b": "jerry", "motw": true, "q": "A rematch of the 2023 final, which Kyle won over two weeks, 265.7 to 245.98. Kyle is the defending champ, has won four straight and goes in as the 3 seed at 10-4. Jerry snuck in as the 6 seed at 7-7 behind the week's high score, 169.44 over Ghost, and he won the Week 2 meeting 137.72 to 123.72. Kyle leads their regular-season series 4-2. The winner gets Jordan in the semis. Can Jerry get his revenge?"},
-  {"a": "lucas", "b": "dylan", "q": "Sal scored the second-most points in the league, 1,726.3, but he's lost two straight, the last a 6.78-point heartbreaker to Jordan. Dylan, the 2024 champ, ended Sal's six-game win streak two weeks ago, 124.8 to 109.34, then got past Charles with the week's luckiest win. Dylan is 4-1 against Sal in the regular season. The winner gets Floof, who has won 12 straight. Can Sal finally solve Dylan?"}
+const STORYLINES={week:16,games:[
+  {"a": "fluff", "b": "lucas", "motw": true, "q": "Floof is 13-1 and has won 12 straight. The one loss was to Sal, 115.48 to 70.96 back in Week 2. Before that Floof had won five in a row over him, and he leads their regular-season series 9-2. Their only playoff meeting was the 2018 semis, which Floof won on the way to his only ring. Sal survived Dylan 94.48 to 91.66 and is one win from a second straight final. Is Sal the only one who can beat him?"},
+  {"a": "jordan", "b": "jerry", "q": "Jerry, the 6 seed at 7-7, knocked out Kyle, the defending champ, 127.24 to 124.34 behind 32.54 from Josh Allen. Now he gets Jordan, who is about to play the first playoff game of his career after a week off. They're 2-2 in the regular season, and Jordan won the last one big, 145.66 to 73.96 in Week 11. Jerry lost the 2023 final and Jordan has never been this far, so somebody gets a shot at his first ring. Who wants it more?"}
 ]};
 /* ---------- DASHBOARD (home) ---------- */
 // data/dashboard.json comes from src/dashboard.py (ESPN, completed weeks only for odds, awards and storylines)
@@ -3370,8 +3370,14 @@ function renderOdds(){const d=DASH,W=d.odds.weeks,S_=d.odds.series;if(!W.length)
     tip.innerHTML=`<b>After week ${W[i]}</b>${rows.map(o=>`<div><span><i style="background:${dcol(o)}"></i> ${nm(o)}</span><span class="num">${S_[o][i].toFixed(1)}%</span></div>`).join("")}`;
     tip.hidden=false;const left=x(i)*r.width/w;tip.style.top="0px";tip.style.left=(left>r.width/2?left-tip.offsetWidth-12:left+12)+"px"};
   $("#oddsHit").onpointermove=move;$("#oddsHit").onpointerdown=move;$("#oddsHit").onpointerleave=ev=>{if(ev.pointerType!=="mouse")return;tip.hidden=true;xh.setAttribute("x1",-10);xh.setAttribute("x2",-10)}}
+// The Sacko semifinals: 12 v 9 and 11 v 10 in the second playoff week, loser advances (Kyle 2026-11-19). ESPN's consolation
+// ladder pairs teams its own way (2026 Week 16: Rod v Squirm, Charles v Quincy), so each game is scored from the two teams' own week.
+function sackoSemis(){const d=DASH,w=d.bracket.weeks[1],sd={};(d.standings||[]).forEach(s=>{if(s.seed)sd[s.seed]=s.o});
+  const n=Object.keys(sd).length,L=d.lineups?.[w]||{},done=d.week>w;if(n<8||d.last<d.reg)return [];
+  return [[n,n-3],[n-1,n-2]].map(([x,y])=>{const a=sd[x],b=sd[y],pa=L[a]?.p,pb=L[b]?.p,fin=done&&pa!=null&&pb!=null&&pa!==pb;
+    return {a,b,w,pa:done?pa:null,pb:done?pb:null,win:fin?(pa>pb?"a":"b"):null,lose:fin?(pa>pb?b:a):null}})}
 function renderBracketLive(){const d=DASH,B_=d.bracket,sd={};(d.standings||[]).forEach(s=>{if(s.seed)sd[s.seed]=s});B_.seeds.forEach(s=>sd[s.seed]={...sd[s.seed],...s});
-  const act=B_.actual||{},real=Object.keys(act).length>0,sact=B_.sacko||{};
+  const act=B_.actual||{},real=Object.keys(act).length>0;
   // post: the regular season is over and the seeds are final (Kyle 2026-12-14: the bracket is the main display, no odds)
   const post=d.last>=d.reg;
   $("#brHead").textContent=post?`${d.year} playoffs`:"Playoff bracket";
@@ -3404,13 +3410,13 @@ function renderBracketLive(){const d=DASH,B_=d.bracket,sd={};(d.standings||[]).f
   // the trophy hangs under the title game, outside the flow, so the final stays centered between the semis
   if(trophy)cols[2]=[`<div class="brl-fin">${cols[2][0]}${trophy}</div>`];
   // Sacko bracket (Kyle 2026-11-19): just the bottom four over two rounds, lined up with the semifinals and the final.
-  // Semis are 12 v 9 and 11 v 10, the LOSER advances, and the Sacko game loser takes the Sacko. Real games are ESPN's losers ladder
-  // games in those two weeks (an earlier ESPN round, if the league's ladder still has one, is left off).
-  const n=Object.keys(sd).length,S=k=>sd[k],r=s=>post?"":s?.rec||"",skW=[w2,w3].map(String);
-  const sact2=Object.fromEntries(Object.entries(sact).filter(([k])=>skW.includes(k))),sreal=Object.keys(sact2).length>0;
+  // Semis are 12 v 9 and 11 v 10, the LOSER advances, and the Sacko game loser takes the Sacko (sackoSemis has the scores).
+  const n=Object.keys(sd).length,S=k=>sd[k],r=s=>post?"":s?.rec||"",sm=sackoSemis();
   let scols;
-  if(sreal){scols=realCols(sact2,true);if(scols.length<2)scols.push([m(null,null,"","Semi losers",0,0,"Loser takes the Sacko"," sk")])}
-  else scols=n>=8?[[m(S(n),S(n-3),r(S(n)),r(S(n-3)),0,0,"Loser advances"," sk",post?w2:""),m(S(n-1),S(n-2),r(S(n-1)),r(S(n-2)),0,0,"Loser advances"," sk",post?w2:"")],
+  if(sm.length){const ex=(o,p,w)=>p!=null?fmt(p):d.week===w?lv(o):"",[l1,l2]=sm.map(g=>g.lose),L3=d.lineups?.[w3]||{},ov=d.week>w3,p1=ov?L3[l1]?.p:null,p2=ov?L3[l2]?.p:null;
+    scols=[sm.map(g=>m(bySeed(g.a),bySeed(g.b),ex(g.a,g.pa,w2),ex(g.b,g.pb,w2),g.win==="a",g.win==="b","Loser advances"," sk",w2)),
+      [l1&&l2?m(bySeed(l1),bySeed(l2),ex(l1,p1,w3),ex(l2,p2,w3),p1>p2,p2>p1,"Loser takes the Sacko"," sk",w3):m(null,null,"","Semi losers",0,0,"Loser takes the Sacko"," sk")]]}
+  else scols=n>=8?[[m(S(n),S(n-3),r(S(n)),r(S(n-3)),0,0,"Loser advances"," sk"),m(S(n-1),S(n-2),r(S(n-1)),r(S(n-2)),0,0,"Loser advances"," sk")],
     [m(null,null,"","Semi losers",0,0,"Loser takes the Sacko"," sk")]]:null;
   // how the seeds were settled: byes for the division winners, and any tie on record that points broke
   let how="";
@@ -3422,7 +3428,7 @@ function renderBracketLive(){const d=DASH,B_=d.bracket,sd={};(d.standings||[]).f
   const slH=sl.length?`<div class="brl-sl">${sl.map(g=>{const A=bySeed(g.a),B=bySeed(g.b);return `<div class="brl-slg">${tav(g.a,d.year)}${tav(g.b,d.year)}<p><b>${A.seed} ${nm(g.a)} vs ${B.seed} ${nm(g.b)}</b> ${esc(g.q)}</p></div>`}).join("")}</div>`:"";
   $("#bracketLive").innerHTML=tree(cols,H)+slH+how
     +(!post&&!real&&B_.bubble.length?`<p class="brl-bub">First ones out: ${B_.bubble.map(s=>`${nm(s.o)} (${s.rec}, ${pct(s)})`).join(", ")}. Percentages are playoff odds; byes go to the two division winners${sd[1]?.div&&sd[2]?.div?` (${esc(sd[1].div)} and ${esc(sd[2].div)})`:""}.</p>`:"")
-    +(scols?`<div class="brl-sk-h"><img class="sk-ic" src="img/sacko.png" alt=""><h3>Sacko bracket</h3><span class="dsub">${sreal||post?"Bottom four · loser advances":"Bottom four · loser advances · if the season ended today"}</span></div>${tree(scols,[`Semifinals · Wk ${w2}`,`Sacko game · Wk ${w3}`])}`:"")
+    +(scols?`<div class="brl-sk-h"><img class="sk-ic" src="img/sacko.png" alt=""><h3>Sacko bracket</h3><span class="dsub">${post?"Bottom four · loser advances":"Bottom four · loser advances · if the season ended today"}</span></div>${tree(scols,[`Semifinals · Wk ${w2}`,`Sacko game · Wk ${w3}`])}`:"")
     +'<p class="brl-bub brl-swipe">Swipe sideways to see every round.</p>';
   const bl=$("#bracketLive"),go=e=>{const t=e.target.closest(".brl-m.tap");if(t)openBracketGame(t.dataset.a,t.dataset.b,+t.dataset.w)};
   bl.onclick=go;bl.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}}}
@@ -3785,16 +3791,17 @@ function acroPO(){const d=DASH,B=d&&d.bracket;if(!B||!B.weeks||!B.seeds)return n
   const sd={},seed={};(d.standings||[]).forEach(s=>{if(s.seed)sd[s.seed]=s.o});B.seeds.forEach(s=>sd[s.seed]=s.o);
   Object.keys(sd).forEach(k=>seed[sd[k]]=+k);
   const n=Object.keys(sd).length;if(n<10||[1,2,3,4,5,6,n-3,n-2,n-1,n].some(k=>!sd[k]||!OWNERS[sd[k]]))return null;
-  let r=force||(d.last>=d.reg&&d.last<d.reg+3?d.last-d.reg+1:0);if(!r)return null;
-  const [w1,w2]=B.weeks,act=B.actual||{},sk=B.sacko||{};
-  const gm=(A,w,o)=>(A[w]||[]).find(g=>g.b&&(g.a.o===o||g.b.o===o)),W=g=>g&&g.win?g[g.win].o:null,Lo=g=>g&&g.b&&g.win?g[g.win==="a"?"b":"a"].o:null;
+  // the round is the playoff week being played (d.last stops at the end of the regular season, so it can't say)
+  let r=force||(d.last>=d.reg&&d.week>d.reg&&d.week<=d.reg+3?d.week-d.reg:0);if(!r)return null;
+  const [w1,w2]=B.weeks,act=B.actual||{};
+  const gm=(A,w,o)=>(A[w]||[]).find(g=>g.b&&(g.a.o===o||g.b.o===o)),W=g=>g&&g.win?g[g.win].o:null;
   const sacko=[n-3,n-2,n-1,n].map(k=>sd[k]);
   const s1=W(gm(act,w1,sd[4]))||(force?sd[4]:null),s2=W(gm(act,w1,sd[3]))||(force?sd[3]:null);
   if(r>1&&!(s1&&s2))r=1;
   const f1=W(gm(act,w2,sd[1]))||(force?sd[1]:null),f2=W(gm(act,w2,sd[2]))||(force?sd[2]:null);
   if(r>2&&!(f1&&f2))r=2;
   let skf=null;
-  if(r===3){const L=[...new Set((sk[w2]||[]).map(Lo).filter(o=>sacko.includes(o)))];skf=L.length===2?L:force?[sd[n],sd[n-1]]:null}
+  if(r===3){const L=sackoSemis().map(g=>g.lose).filter(Boolean);skf=L.length===2?L:force?[sd[n],sd[n-1]]:null}
   return {r,seed,byes:[sd[1],sd[2]],r1:[[sd[4],sd[5]],[sd[3],sd[6]]],semis:[[sd[1],s1],[sd[2],s2]],fin:[f1,f2],sacko,skf,sk:acroSk(),
     key:["po",r,sd[1],sd[2],s1,s2,f1,f2,sacko.join(),skf&&skf.join()].join("|")}}
 const apAt=(x,y,inner,k=1)=>`<g transform="translate(${x-52*k} ${y-147*k})${k!==1?` scale(${k})`:""}">${inner}</g>`;
@@ -4463,9 +4470,8 @@ function schSacko(y,D){const key=(w,a,b)=>`${w}|${[a,b].sort().join("|")}`,out={
 // the current season's games that aren't in the weekly file yet: this week's scoreboard, else the known bracket games
 function schNext(o,D){const d=DASH,out=[],seen=new Set(Object.keys(D.weeks).map(Number)),add=(w,a,b,k,lab)=>{if(!seen.has(+w)&&w>d.last&&(a===o||b===o)&&!out.some(x=>x.w===+w))out.push({y:+d.year,w:+w,v:a===o?b:a,k,lab,next:1})};
   const sd={},post=d.last>=d.reg;(d.standings||[]).forEach(s=>{if(s.seed)sd[s.seed]=s.o});const n=Object.keys(sd).length,[w1,w2,w3]=d.bracket.weeks,seed=x=>+Object.keys(sd).find(k=>sd[k]===x);
-  const poN={[w1]:"Round 1",[w2]:"Semifinal",[w3]:"Championship"},act=d.bracket.actual||{},sk=d.bracket.sacko||{};
+  const poN={[w1]:"Round 1",[w2]:"Semifinal",[w3]:"Championship"},act=d.bracket.actual||{};
   for(const w in act)act[w].forEach(g=>{if(g.b)add(w,g.a.o,g.b.o,"po",poN[w])});
-  if((sk[w2]||[]).length)sk[w2].forEach(g=>{if(g.b&&Math.min(seed(g.a.o),seed(g.b.o))>n-4)add(w2,g.a.o,g.b.o,"sk","Sacko semifinal")});
   if(post&&n>=8){[[4,5],[3,6]].forEach(([a,b])=>add(w1,sd[a],sd[b],"po","Round 1"));[[n,n-3],[n-1,n-2]].forEach(([a,b])=>add(w2,sd[a],sd[b],"sk","Sacko semifinal"))}
   (d.live||[]).forEach(g=>{if(g[0]&&g[1])add(d.week,g[0].o,g[1].o,post?"co":"reg",post?"Consolation":"")});
   return out}
