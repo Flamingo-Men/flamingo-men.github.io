@@ -2179,6 +2179,30 @@ html.espn-on .topbar,html.espn-on header.site,html.espn-on body>.meander{display
 #hall-espn .sd-menu .tm{padding-block:6px}
 #hall-espn .sd-menu .tm>span:last-child{display:grid;min-width:0;max-width:210px;white-space:normal;overflow-wrap:anywhere}
 #hall-espn .sd-menu .tm small{font-size:11px;font-weight:400;line-height:13px;color:var(--e-sub)}
+/* The pop-up that asks whose team "My Team" is, on a first visit: an ESPN-style card over the dimmed page, the season's teams
+   in two columns. (On a phone it is the app's dark sheet, further down.) The page behind it doesn't scroll while it is up. */
+html.espn-on:has(#sdAsk:not([hidden])){overflow:hidden}
+#hall-espn .sd-ask{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:16px;font-family:var(--e-font)}
+#hall-espn .sd-ask[hidden]{display:none}
+#hall-espn .sd-ask .bg{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+#hall-espn .sd-askb{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:620px;max-height:100%;overflow:hidden;background:var(--e-card);border-top:5px solid var(--e-green);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.45);color:var(--e-ink);outline:0}
+#hall-espn .sd-ask .hd{padding:14px 20px 14px;border-bottom:1px solid var(--e-line)}
+#hall-espn .sd-ask .hd span{display:block;font-size:11px;font-weight:600;line-height:15px;text-transform:uppercase;color:var(--e-mid)}
+#hall-espn .sd-ask .hd h2{margin:2px 0 4px;font-family:var(--e-font);font-size:24px;font-weight:700;line-height:32px;letter-spacing:normal;text-transform:none;color:var(--e-ink)}
+#hall-espn .sd-ask .hd p{margin:0;font-size:13px;line-height:18px;color:var(--e-sub)}
+#hall-espn .sd-ask .ls{display:grid;grid-template-columns:1fr 1fr;min-height:0;margin-bottom:-1px;overflow-y:auto;overscroll-behavior:contain}
+#hall-espn .sd-ask button{margin:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;color:inherit;cursor:pointer}
+#hall-espn .sd-ask .tm{display:flex;align-items:center;gap:12px;box-sizing:border-box;min-width:0;min-height:56px;padding:8px 16px 8px 17px;border-left:3px solid transparent;border-bottom:1px solid var(--e-soft);font-size:14px;font-weight:600;line-height:18px;text-align:left}
+#hall-espn .sd-ask .tm:nth-child(odd){border-right:1px solid var(--e-soft)}
+#hall-espn .sd-ask .tm>span:last-child{display:grid;min-width:0;overflow-wrap:anywhere}
+#hall-espn .sd-ask .tm small{font-size:11px;font-weight:400;line-height:14px;color:var(--e-sub)}
+#hall-espn .sd-ask .tm:is(:hover,:focus-visible){background:var(--e-soft);border-left-color:var(--e-green);color:var(--e-link);outline:0}
+#hall-espn .sd-ask .ft{position:relative;padding:8px 16px;border-top:1px solid var(--e-line);background:var(--e-card);text-align:center}
+#hall-espn .sd-ask .ft button{padding:6px 10px;font-size:12px;font-weight:600;line-height:16px;color:var(--e-link)}
+#hall-espn .sd-ask .ft button:is(:hover,:focus-visible){text-decoration:underline;outline:0}
+#hall-espn .sd-pick{line-height:32px}
+#hall-espn .sd-pick .sd-btn{margin:0 4px;cursor:pointer}
+@media (max-width:520px){#hall-espn .sd-ask .ls{grid-template-columns:1fr}#hall-espn .sd-ask .tm:nth-child(odd){border-right:0}}
 /* League History, small colour cues */
 #hall-espn .sd-hist{border:1px solid var(--e-line);border-radius:10px;margin:0 0 12px;background:var(--e-card)}
 #hall-espn .sd-hist>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:12px 16px;cursor:pointer;font-size:14px;line-height:19px}
@@ -2711,6 +2735,20 @@ html.espn-on .topbar,html.espn-on header.site,html.espn-on body>.meander{display
 #hall-espn.sd-app .sd-menu .yrs{flex:1 1 100%;display:flex;gap:8px;box-sizing:border-box;min-width:0;margin-bottom:12px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
 #hall-espn.sd-app .sd-menu .yrs a{flex:none;display:flex;align-items:center;box-sizing:border-box;width:auto;min-height:0;height:32px;padding:0 13px;border:1px solid #3b3b3b;border-radius:16px;background:#000;font-size:11px;font-weight:700;line-height:16px;color:#a2a2a2}
 #hall-espn.sd-app .sd-menu .yrs a[aria-current]{padding:0 12px;border:2px solid #fff;background:#2b2c2d;color:#fff}
+/* the pop-up that asks whose team "My Team" is: the app's dark sheet, rising from the bottom, one team to a row */
+#hall-espn.sd-app .sd-ask{align-items:flex-end;padding:0}
+#hall-espn.sd-app .sd-ask .bg{background:rgba(0,0,0,.7)}
+#hall-espn.sd-app .sd-askb{max-width:none;max-height:calc(100% - 44px);padding-bottom:env(safe-area-inset-bottom,0px);border-top:0;border-radius:14px 14px 0 0;background:#1d1e1f;box-shadow:none;color:#fff}
+#hall-espn.sd-app .sd-ask .hd{padding:18px 16px 14px;border-bottom:var(--ap-hl) solid #3a3b3c}
+#hall-espn.sd-app .sd-ask .hd span{--ap-w:66%;font:700 13.2px/16px var(--ap-cond);letter-spacing:.2px;color:#a1a2a3}
+#hall-espn.sd-app .sd-ask .hd h2{--ap-w:66%;margin:2px 0 6px;font:800 20.9px/24px var(--ap-cond);letter-spacing:0;text-transform:uppercase;color:#fff}
+#hall-espn.sd-app .sd-ask .hd p{font-size:13.2px;line-height:17px;color:#a1a2a3}
+#hall-espn.sd-app .sd-ask .ls{grid-template-columns:1fr;margin-bottom:0}
+#hall-espn.sd-app .sd-ask .tm{min-height:54px;padding:7px 16px 7px 13px;border-right:0;border-bottom:var(--ap-hl) solid #3a3b3c;font-size:13.2px;font-weight:500;line-height:17px;letter-spacing:.07px;color:#fff}
+#hall-espn.sd-app .sd-ask .tm:is(:hover,:focus-visible){background:#252627;color:#fff}
+#hall-espn.sd-app .sd-ask .tm small{font-size:11.2px;line-height:14px;letter-spacing:-.2px;color:#a1a2a3}
+#hall-espn.sd-app .sd-ask .ft{padding:8px 16px 10px;border-top:0;background:#1d1e1f}
+#hall-espn.sd-app .sd-ask .ft button{font-size:13.2px;line-height:17px;color:#588ff5}
 /* behind the app's black bar when a phone pulls the page down */
 html.espn-on:has(#hall-espn.sd-app),html.espn-on:has(#hall-espn.sd-app) body{background:#000}
 /* ---------- /SEASON DESK ---------- */
@@ -2955,7 +2993,7 @@ html.espn-on:has(#hall-espn.sd-app),html.espn-on:has(#hall-espn.sd-app) body{bac
 
 <!-- SEASON DESK -->
 <section class="hall" id="hall-espn"><div class="wrap">
-  <div id="sdRoot"><div id="sdBar"></div><div id="sdMenu" class="sd-menu" role="menu" hidden></div><div id="sdNoteBox"></div><div id="sdView"></div></div>
+  <div id="sdRoot"><div id="sdBar"></div><div id="sdMenu" class="sd-menu" role="menu" hidden></div><div id="sdAsk" class="sd-ask" hidden></div><div id="sdNoteBox"></div><div id="sdView"></div></div>
   <p class="sd-foot">A fan-made look-alike of the league's old ESPN fantasy pages, kept by the Flamingo Men for reference so the history stays with the league. It is not ESPN and isn't affiliated with or endorsed by ESPN. Every saved file is listed in the <a href="#espn/2026/league/archive">data archive</a>.</p>
 </div></section>
 <!-- /SEASON DESK -->
@@ -7483,7 +7521,7 @@ const SD_ALIAS={overview:"",managers:"members",draft:"draftrecap",activity:"rece
 const sdLgPage=a=>{const k=Object.hasOwn(SD_ALIAS,a[0]??"")?SD_ALIAS[a[0]]:a[0]??"";return k==="archive"||SD_LG.some(s=>s[0]===k)?k:""};
 const sdPlPage=a=>SD_PLG.some(s=>s[0]===a[0])?a[0]:"add";
 const SD_CARET=`<svg class="car" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-let sdMenuClose=()=>{};
+let sdMenuClose=()=>{},sdAskOpen=()=>{};
 const SD_SLOT={0:"QB",1:"TQB",2:"RB",3:"RB/WR",4:"WR",5:"WR/TE",6:"TE",7:"OP",16:"D/ST",17:"K",18:"P",19:"HC",20:"Bench",21:"IR",23:"FLEX"};
 const SD_SLOTL={0:"Quarterback",1:"Team quarterback",2:"Running back",3:"Running back / wide receiver",4:"Wide receiver",5:"Wide receiver / tight end",6:"Tight end",7:"Any offensive player",16:"Team defense and special teams",17:"Kicker",18:"Punter",19:"Head coach",20:"Bench",21:"Injured reserve",23:"Flex (RB, WR or TE)"};
 const SD_POS={1:"QB",2:"RB",3:"WR",4:"TE",5:"K",16:"D/ST"};
@@ -7513,7 +7551,19 @@ const sdTot=(g,s)=>g.win==="UNDECIDED"?sdSum(s==="h"?g.hw:g.aw):(s==="h"?g.hp:g.
 // Team photo only (Kyle, 2026-12-21: "Dont put the people's photos in the corner of their team photo, just do the team photo
 // just like ESPN does"): that season's logo in a circle, or a plain gray shield when no logo was saved or the link died.
 function sdLogo(D,t,s){const L=logoOf(t.o,D.y),ph=(t.ab||"?").slice(0,4);return `<span class="sd-lg"${s?` style="--s:${s}px"`:""}>${L?logoImg(L,"sd-ph",ph):`<span class="sd-ph ph" aria-hidden="true">${esc(ph)}</span>`}</span>`}
-function sdMine(D){if(SD.meT[D.y]!=null&&D.T[SD.meT[D.y]])return D.T[SD.meT[D.y]];let o=SD.me;if(!o){try{o=localStorage.getItem("fm-sd-me")}catch(e){}}o=o||"kyle";return D.teams.find(t=>t.o===o)||null}
+// Whose team "My Team" is. Nobody is assumed to be anybody (Kyle, 2026-12-22: the tab should not open on the Monglers by
+// default; "Ask the person to select their team with a pop-up"). The pick is kept on the device by owner, so it follows the
+// person through every season. Until there is one, the first visit asks; skipping lasts for the visit, and the team menu
+// changes the pick at any time.
+const sdMeKey=()=>{if(SD.me)return SD.me;try{return localStorage.getItem("fm-sd-me")||null}catch(e){return null}};
+function sdMine(D){if(SD.meT[D.y]!=null&&D.T[SD.meT[D.y]])return D.T[SD.meT[D.y]];const o=sdMeKey();return o?D.teams.find(t=>t.o===o)||null:null}
+const sdAskDone=()=>{SD.asked=true;try{sessionStorage.setItem("fm-sd-ask","1")}catch(e){}};
+const sdNeedAsk=D=>{if(SD.asked||sdMeKey()||SD.meT[D.y]!=null)return false;try{return sessionStorage.getItem("fm-sd-ask")!=="1"}catch(e){return true}};
+function sdAskHTML(D){const ts=D.teams.slice().sort((a,b)=>a.n.localeCompare(b.n));
+  return `<div class="bg" data-ask="skip"></div><div class="sd-askb" role="dialog" aria-modal="true" aria-labelledby="sdAskT" aria-describedby="sdAskP" tabindex="-1">
+    <div class="hd"><span>${esc(D.name)}</span><h2 id="sdAskT">Select Your Team</h2><p id="sdAskP">Pick your team and My Team opens on it in every season. You can switch any time from the team menu.</p></div>
+    <div class="ls">${ts.map(t=>`<button type="button" class="tm" data-mine="${t.id}">${sdLogo(D,t,36)}<span>${esc(t.n)}<small>${esc(sdOwner(t))}</small></span></button>`).join("")}</div>
+    <div class="ft"><button type="button" data-ask="skip">Not in the league? Just look around</button></div></div>`}
 const sdTHref=(D,t)=>sdMine(D)===t?sdHash(D.y,"team"):sdHash(D.y,"teams",t.id);
 const sdP=(D,pid)=>D.P[pid]||["Player "+pid,0,0,null,null,0];
 const sdNfl=(D,id)=>D.nfl.t[id]?.[0]||"FA";
@@ -7584,7 +7634,8 @@ function sdRender(){const D=SD.D;if(!D)return;sdChrome(D);$("#sdView").innerHTML
 function sdPanel(D,title,html,right){return `<div class="sd-panel g">${title?`<div class="sd-title"><h2>${title}</h2><span>${esc(D.name)}</span>${right?`<div class="rt">${right}</div>`:""}</div>`:""}${html}</div>`}
 function sdViewHTML(D){if(sdPhone()){const m=sdViewM(D);if(m!=null)return m}
   const a=SD.arg,P=(t,h)=>sdPanel(D,t,h),box=a[1]!=null&&D.G[+a[1]]&&D.G[+a[1]].a!=null,lg=sdLgPage(a),pg=sdPlPage(a);
-  return ({team:()=>{const t=sdMine(D);return t?sdTeamPage(D,t,a,true):P("My Team",`<p class="muted">${esc(OWNERS[SD.me||"kyle"]?short(SD.me||"kyle"):"That owner")} didn't have a team in ${D.y}. Pick any team in the team menu above, or open one below.</p>${sdTeamGrid(D,null)}`)},
+  return ({team:()=>{const t=sdMine(D),o=sdMeKey();return t?sdTeamPage(D,t,a,true):P("My Team",(o?`<p class="muted">${esc(OWNERS[o]?short(o):"That owner")} didn't have a team in ${D.y}. Pick any team in the team menu above, or open one below.</p>`
+      :`<p class="muted sd-pick">No team is picked yet. <button type="button" class="sd-btn" data-ask="open">Select your team</button> to see its roster here, or open any team below.</p>`)+sdTeamGrid(D,null))},
     teams:()=>D.T[a[0]]?sdTeamPage(D,D.T[a[0]],a.slice(1),false):P("Opposing Teams",sdTeamGrid(D,sdMine(D))),
     league:()=>sdLeague(D,lg,a.slice(1)),
     players:()=>sdPlayers(D,pg,a.slice(1)),
@@ -7602,7 +7653,7 @@ async function renderDesk(parts=[]){
   if(!SD.D||SD.D.y!==y){SD.D=null;sdChrome(null);$("#sdView").innerHTML=`<p class="muted sd-load">Opening the ${y} season…</p>`}
   const D=await sdLoad(y);if(tok!==SD.tok)return;
   if(!D){$("#sdView").innerHTML=`<p class="muted sd-load">The ${y} season file didn't load. Check the connection and try again.</p>`;return}
-  SD.D=D;sdRender();
+  SD.D=D;sdRender();sdAskOpen(true);
   if(moved){const top=$("#sdRoot").getBoundingClientRect().top,pad=(document.querySelector("header.site")?.offsetHeight||0)+10;if(top<pad-4)window.scrollBy(0,top-pad)}}   // a new season or page starts at the top of the desk
 
 /* ----- how ESPN writes a roster table: slots, player cells, opponents, results ----- */
@@ -8341,7 +8392,7 @@ function sdViewM(D){const a=SD.arg,t=SD.tab;
   const hall=$("#hall-espn"),chrome=()=>document.documentElement.classList.toggle("espn-on",hall.classList.contains("on"));   // on this tab the FLAMINGOS bar stands in for the site's header
   new MutationObserver(chrome).observe(hall,{attributes:true,attributeFilter:["class"]});chrome();
   matchMedia("(max-width:640px)").addEventListener?.("change",()=>{if(!hall.classList.contains("on"))return;if(SD.D)sdRender();else sdChrome(null)});   // the phone layout comes and goes with the width
-  const pick=id=>{const D=SD.D,t=D&&D.T[id];if(!t)return;if(t.o){SD.me=t.o;SD.meT={};try{localStorage.setItem("fm-sd-me",t.o)}catch(err){}}else SD.meT[D.y]=t.id;
+  const pick=id=>{const D=SD.D,t=D&&D.T[id];if(!t)return;sdAskDone();if(t.o){SD.me=t.o;SD.meT={};try{localStorage.setItem("fm-sd-me",t.o)}catch(err){}}else SD.meT[D.y]=t.id;
     if(SD.tab==="teams"&&SD.arg.length)location.hash=sdHash(D.y,"team");else sdRender()};
   // The dropdown menus. One panel, filled for whichever tab asks. A mouse opens it by pointing and a click on the tab still goes
   // to the tab's first page, as on ESPN; a finger opens it with a tap; the keyboard opens it with the down arrow.
@@ -8351,6 +8402,17 @@ function sdViewM(D){const a=SD.arg,t=SD.tab;
     menu.className="sd-menu "+k;menu.innerHTML=sdMenuHTML(D,k);menu.dataset.k=k;menu.hidden=false;tab.setAttribute("aria-expanded","true");sdCenter("#sdMenu .yrs");
     const r=tab.getBoundingClientRect(),row=tab.closest(".sd-tabrow,.ap-bar").getBoundingClientRect(),vw=document.documentElement.clientWidth,w=menu.offsetWidth;
     menu.style.top=Math.round(row.bottom)+"px";menu.style.left=Math.round(Math.max(8,Math.min(k==="mine"?r.right-w:r.left,vw-w-8)))+"px"};
+  // The pop-up that asks whose team "My Team" is. It opens by itself on a first visit (auto) and from the button on an empty
+  // My Team page; Escape, the dimmed page and the last button all skip it. It is redrawn if the season changes under it.
+  const ask=$("#sdAsk");let askBack=null;
+  const askClose=()=>{if(ask.hidden)return;ask.hidden=true;ask.innerHTML="";sdAskDone();if(askBack&&document.contains(askBack))askBack.focus({preventScroll:true});askBack=null};
+  sdAskOpen=auto=>{const D=SD.D;if(!D)return;const was=!ask.hidden;if(was?+ask.dataset.y===D.y:auto&&!sdNeedAsk(D))return;
+    close();if(!was)askBack=auto?null:document.activeElement;ask.innerHTML=sdAskHTML(D);ask.dataset.y=D.y;ask.hidden=false;ask.querySelector(".sd-askb").focus({preventScroll:true})};
+  document.addEventListener("keydown",e=>{if(ask.hidden||!hall.classList.contains("on"))return;
+    if(e.key==="Escape"){e.preventDefault();askClose();return}
+    const it=[...ask.querySelectorAll("button")],n=it.length,i=it.indexOf(document.activeElement),inside=ask.contains(document.activeElement);
+    if(e.key==="Tab"){if(!inside||(e.shiftKey?i<=0:i===n-1)){e.preventDefault();it[e.shiftKey?n-1:0].focus()}}
+    else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const d=e.key==="ArrowDown";it[i<0?(d?0:n-1):(i+(d?1:-1)+n)%n].focus()}});
   root.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"||e.pointerType==="pen")touchAt=Date.now()},true);
   root.addEventListener("mouseover",e=>{if(touch())return;const t=e.target.closest("[data-menu]");if(t)open(t);else if(e.target.closest("#sdMenu"))clearTimeout(mt)});
   root.addEventListener("mouseout",e=>{if(menu.hidden||touch()||!e.target.closest("[data-menu],#sdMenu"))return;const to=e.relatedTarget?.closest?.("[data-menu],#sdMenu");
@@ -8373,7 +8435,8 @@ function sdViewM(D){const a=SD.arg,t=SD.tab;
     if(t){const isOpen=!menu.hidden&&menu.dataset.k===t.dataset.menu,btn=t.tagName==="BUTTON";
       if(touch()||(btn&&e.detail===0)){e.preventDefault();isOpen?close():open(t)}else if(btn)open(t);
       return}
-    const m=e.target.closest("[data-mine]");if(m){close();pick(m.dataset.mine);return}
+    const m=e.target.closest("[data-mine]");if(m){if(!SD.D)return;close();askClose();pick(m.dataset.mine);return}
+    const q=e.target.closest("[data-ask]");if(q){q.dataset.ask==="open"?sdAskOpen():askClose();return}
     if(!e.target.closest("#sdMenu")||e.target.closest("#sdMenu a"))close();
     const b=e.target.closest("[data-sd]");if(!b||!SD.D)return;const [k,v,x]=b.dataset.sd.split(":"),box=$("#sdPlT"),redraw=()=>{if(box)box.innerHTML=sdPlTable(SD.D);else sdRender()};
     if(k==="more"){SD[v]+=60;sdRender()}
