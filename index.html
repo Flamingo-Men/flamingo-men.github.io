@@ -1610,6 +1610,18 @@ dialog.stdlg{max-height:none;height:100dvh;margin:0;border-radius:0;font-size:15
 .brl-m.sk{border-color:color-mix(in srgb,var(--flamingo) 35%,var(--line))}
 .brl-m.sk .brl-s.w{font-weight:400;color:var(--muted)}
 .brl-m.sk .brl-s.l{font-weight:600;color:var(--flamingo)}
+.brl-ln{font-style:normal;font-family:var(--f-data);font-weight:600;color:var(--ink)}
+.po-odds{margin-top:18px}
+.po-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+.po-card{border:1px solid var(--line);border-radius:var(--r);background:var(--marble);padding:12px 14px}
+.po-card h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:1rem}
+.po-card .sk-ic{height:20px;margin:0}.po-card .sch-mk.crown{font-size:1.1rem;line-height:1;color:var(--gold)}
+.po-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:5px 0}
+.po-nm{display:flex;flex-direction:column;gap:4px;min-width:0}
+.po-nm b{font-size:.9rem}
+.po-bar{display:block;height:6px;border-radius:3px;background:var(--stone);overflow:hidden}
+.po-bar u{display:block;height:100%;border-radius:3px}
+.po-pc{font-family:var(--f-data);font-size:1rem;min-width:3.2em;text-align:right}
 .brl-sk-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
 .brl-sk-h h3{font-size:1.1rem}
 .brl-bub{font-size:.78rem;color:var(--muted);margin:8px 0 0}
@@ -3461,7 +3473,9 @@ function openMatchup(i){const d=DASH,g=d.live[i];if(!g)return;muCur=i;const[a,b]
   const hd=(x,k)=>({o:x.o,y:d.year,team:x.team,sub:`${nm(x.o)} · ${rec(x.o)}`,score:fmt(tot(x)),ssub:live?"proj "+fmt(x.proj):"proj",win:live&&lead===k});
   muShow({k:`Week ${d.week} · ${live?"Live":"Projected"}${bowlName(d.year,d.week,a.o,b.o)?" · "+bowlName(d.year,d.week,a.o,b.o):""}`,A:hd(a,0),B:hd(b,1),
     a:a.r,b:b.r,bench:r=>r[2]==="BE",pts:r=>live?r[3]:r[4],psub:live?r=>fmt(r[4]):null,
-    note:live?"Big number is points so far, small is ESPN's projection. ":"ESPN projected points. "})}
+    note:live?`Big number is points so far, small is the projection (${projSrc(d.week)} for players yet to play, ESPN's live estimate once a game starts). `:`${projSrc(d.week)} projected points, half PPR. `})}
+// where a week's game projections come from (Kyle 2026-12-22: FantasyPros consensus; src/fpros.py, Sleeper if FantasyPros hasn't posted the week)
+const projSrc=w=>DASH?.projsrc?.[w]||"ESPN";
 // One matchup pop-up for the home scoreboard and History week by week (Kyle 2026-11-23): both lineups side by side, slot by slot, with player photos.
 // Rows are [name, pos, slot, ...]; starters pair up by slot (QB with QB, the first RB with the first RB) so an empty slot can't shift the rows.
 function muShow(c){let dlg=$("#muDlg");
@@ -3505,6 +3519,32 @@ function renderOdds(){const d=DASH,W=d.odds.weeks,S_=d.odds.series;if(!W.length)
     tip.innerHTML=`<b>After week ${W[i]}</b>${rows.map(o=>`<div><span><i style="background:${dcol(o)}"></i> ${nm(o)}</span><span class="num">${S_[o][i].toFixed(1)}%</span></div>`).join("")}`;
     tip.hidden=false;const left=x(i)*r.width/w;tip.style.top="0px";tip.style.left=(left>r.width/2?left-tip.offsetWidth-12:left+12)+"px"};
   $("#oddsHit").onpointermove=move;$("#oddsHit").onpointerdown=move;$("#oddsHit").onpointerleave=ev=>{if(ev.pointerType!=="mouse")return;tip.hidden=true;xh.setAttribute("x1",-10);xh.setAttribute("x2",-10)}}
+// ---- Playoff projections, moneylines and title / Sacko odds (Kyle 2026-12-22) ----
+// A team's numbers for a playoff week: the live scoreboard for this week, else the lineups dashboard.py saved (both carry
+// FantasyPros consensus projections for players yet to play). lf is the share of the projection still to be played.
+function poProj(o,w){const d=DASH;if(!o)return null;const x=w===d.week?(d.live||[]).flat().find(x=>x.o===o):null;return x||d.lineups?.[w]?.[o]||null}
+const poCdf=z=>{const t=1/(1+.3275911*Math.abs(z)/Math.SQRT2),e=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z/2);return z>=0?(1+e)/2:(1-e)/2};
+// P(a beats b) in week w: the final result once the week is over, else the projected margin over how far scores usually
+// land from projections (sig, about 23 points a team, shrinking as the team's players play)
+function poWin(a,b,w){const d=DASH,A=poProj(a,w),B=poProj(b,w);if(!A||!B)return .5;
+  if(d.week>w)return A.p>B.p?1:A.p<B.p?0:.5;
+  const sg=d.sig||22.6,v=sg*sg*((A.lf??1)+(B.lf??1));if(v<=0)return A.proj>B.proj?1:A.proj<B.proj?0:.5;
+  return poCdf((A.proj-B.proj)/Math.sqrt(v))}
+// every way the bracket can go: the chance each team wins the title, and the chance each takes the Sacko (12 v 9 and
+// 11 v 10, loser advances, the Sacko game's loser takes it). No reseeding: 1 gets the 4 v 5 winner, 2 gets 3 v 6.
+function poOdds(){const d=DASH,sd={};(d.standings||[]).forEach(s=>{if(s.seed)sd[s.seed]=s.o});const n=Object.keys(sd).length;if(n<8||d.last<d.reg)return null;
+  const[w1,w2,w3]=d.bracket.weeks,T=o=>({[o]:1});
+  const g=(X,Y,w,lose)=>{const o={};for(const[a,pa] of Object.entries(X))for(const[b,pb] of Object.entries(Y)){const q=poWin(a,b,w),qa=lose?1-q:q;o[a]=(o[a]||0)+pa*pb*qa;o[b]=(o[b]||0)+pa*pb*(1-qa)}return o};
+  return {champ:g(g(T(sd[1]),g(T(sd[4]),T(sd[5]),w1),w2),g(T(sd[2]),g(T(sd[3]),T(sd[6]),w1),w2),w3),
+    sacko:g(g(T(sd[n]),T(sd[n-3]),w2,1),g(T(sd[n-1]),T(sd[n-2]),w2,1),w3,1)}}
+function poOddsHTML(){const O=poOdds(),d=DASH;if(!O)return "";
+  const pc=p=>p>=.995&&p<1?">99%":p>0&&p<.005?"<1%":`${Math.round(p*100)}%`;
+  const card=(h,ic,M,done)=>{const rows=Object.entries(M).filter(([,p])=>p>0).sort((a,b)=>b[1]-a[1]);
+    return `<div class="po-card"><h3>${ic}${h}</h3>${rows.map(([o,p])=>`<div class="po-row">${tav(o,d.year)}<span class="po-nm"><b>${nm(o)}</b><i class="po-bar"><u style="width:${Math.max(1.5,p*100)}%;background:${dcol(o)}"></u></i></span><b class="po-pc">${pc(p)}</b></div>`).join("")}</div>`};
+  const ws=d.bracket.weeks.filter(w=>w>=d.week),ss=[...new Set(ws.map(projSrc))],src=ss.length<2?ss[0]:ws.map(w=>`Week ${w}: ${projSrc(w)}${/Sleeper/.test(projSrc(w))?" until FantasyPros posts that week":""}`).join("; ");
+  return `<div class="po-odds"><div class="brl-sk-h"><h3>Title and Sacko odds</h3><span class="dsub">From the projections · every way the bracket can still go</span></div>
+    <div class="po-grid">${card("Champion",'<span class="po-ic">\u{1F3C6}</span>',O.champ)}${card("Sacko",'<img class="sk-ic" src="img/sacko.png" alt="">',O.sacko)}</div>
+    <p class="brl-bub">Each game's odds come from the two teams' projected scores (${esc(src||"final scores")}, half PPR). A team's week usually lands within about ${Math.round(d.sig||23)} points of its projection, so a 10-point favorite wins about ${Math.round(poCdf(10/((d.sig||22.6)*Math.SQRT2))*100)}% of the time. Finished games count as they went, and live games use the live score plus what's left to play.</p></div>`}
 // The Sacko semifinals: 12 v 9 and 11 v 10 in the second playoff week, loser advances (Kyle 2026-11-19). ESPN's consolation
 // ladder pairs teams its own way (2026 Week 16: Rod v Squirm, Charles v Quincy), so each game is scored from the two teams' own week.
 function sackoSemis(){const d=DASH,w=d.bracket.weeks[1],sd={};(d.standings||[]).forEach(s=>{if(s.seed)sd[s.seed]=s.o});
@@ -3520,13 +3560,20 @@ function renderBracketLive(){const d=DASH,B_=d.bracket,sd={};(d.standings||[]).f
   const pct=s=>s.odds==null?"":s.odds>=99.5?">99%":`${s.odds.toFixed(0)}%`;
   // this week's game for an owner, from the live scoreboard: the score once it starts, ESPN's projection before
   const lg=o=>(d.live||[]).find(g=>g.some(x=>x.o===o)),lv=o=>{const g=lg(o),x=g&&g.find(x=>x.o===o),y=d.lineups?.[d.week]?.[o];return x?(d.started?fmt(x.p):`proj ${fmt(x.proj)}`):y?`proj ${fmt(y.proj)}`:""};
+  // Kyle 2026-12-22: each team in an unplayed bracket game shows its moneyline from the projections' win odds, betting
+  // style (favorite minus, underdog plus, rounded to 5); once the week starts the live score shows with the live line
+  const ln=(a,b,w)=>{const A=poProj(a,w),B=poProj(b,w);if(!a||!b||!A||!B)return["",""];
+    const ml=p=>{p=Math.min(.995,Math.max(.005,p));const v=p>=.5?-100*p/(1-p):100*(1-p)/p,r=Math.round(Math.abs(v)/5)*5;
+      return `<em class="brl-ln">${r<=100?"+100":(v<0?"−":"+")+r}</em>`},pa=poWin(a,b,w),live=d.started&&w===d.week;
+    return [(live?fmt(A.p)+" ":"")+ml(pa),(live?fmt(B.p)+" ":"")+ml(1-pa)]};
   const side=(s,extra="",win=false,lose=false)=>s?(post
       ?`<div class="brl-s big${win?" w":""}${lose?" l":""}"><span class="sd">${s.seed||""}</span>${tav(s.o,d.year)}<span class="nmb"><b>${nm(s.o)}</b><i>${esc(s.rec||"")} · ${esc(s.team||"")}</i></span><small>${extra}</small></div>`
       :`<div class="brl-s${win?" w":""}${lose?" l":""}"><span class="sd">${s.seed||""}</span>${tav(s.o,d.year)}<span title="${esc(s.team||"")} ${s.rec||""}">${nm(s.o)}</span><small>${extra}</small></div>`)
     :`<div class="brl-s tbd"><span class="sd"></span><span></span><span>${esc(extra)}</span><small></small></div>`;
   const m=(a,b,ea,eb,wa,wb,lab="",cls="",w="")=>`<div class="brl-m${cls}${a&&b&&w?" tap":""}"${a&&b&&w?` data-a="${a.o}" data-b="${b.o}" data-w="${w}" role="button" tabindex="0" aria-label="Open ${esc(short(a.o))} vs ${esc(short(b.o))}"`:""}>${lab?`<div class="brl-lab">${esc(lab)}</div>`:""}${side(a,ea,wa,wb&&cls)}${side(b,eb,wb,wa&&cls)}</div>`;
   const bySeed=o=>Object.values(sd).find(s=>s.o===o)||{o,seed:""};
-  const realCols=(A,sacko)=>Object.keys(A).sort((a,b)=>a-b).map(k=>(A[k]||[]).map(g=>m(bySeed(g.a.o),g.b?bySeed(g.b.o):null,g.a.pts==null?lv(g.a.o):fmt(g.a.pts),g.b?(g.b.pts==null?lv(g.b.o):fmt(g.b.pts)):"Bye",g.win==="a",g.win==="b","",sacko?" sk":"",k)));
+  const realCols=(A,sacko)=>Object.keys(A).sort((a,b)=>a-b).map(k=>(A[k]||[]).map(g=>{const L=d.week>+k||!g.b?null:ln(g.a.o,g.b.o,+k);
+    return m(bySeed(g.a.o),g.b?bySeed(g.b.o):null,L?L[0]:g.a.pts==null?"":fmt(g.a.pts),g.b?(L?L[1]:g.b.pts==null?"":fmt(g.b.pts)):"Bye",g.win==="a",g.win==="b","",sacko?" sk":"",k)}));
   const tree=(cols,heads)=>`<div class="brl-scroll"><div class="brl-tree">${cols.map((c,i)=>{const nx=cols[i+1],j=!nx?"":nx.length===c.length?" j-str":nx.length*2===c.length?" j-pair":"";
     return `<div class="brl-col${j}"><h4>${heads[i]||""}</h4><div class="brl-games">${c.join("")}</div></div>`}).join("")}</div></div>`;
   const[w1,w2,w3]=B_.weeks,H=[`Round 1 · Wk ${w1}`,`Semifinals · Wk ${w2}`,`Final · Wk ${w3}`];
@@ -3536,7 +3583,7 @@ function renderBracketLive(){const d=DASH,B_=d.bracket,sd={};(d.standings||[]).f
   const trophy=post&&champ?`<div class="brl-champ">${champ?`<span class="eyebrow">${d.year} champion</span>${tav(champ,d.year)}<b>${nm(champ)}</b>`:`<span class="eyebrow">Champion</span><b>To be crowned Week ${w3}</b>`}</div>`:"";
   let cols;
   if(real){cols=realCols(act);if(cols.length<2)cols.push([m(sd[1],null,"Bye","Winner of 4 v 5"),m(sd[2],null,"Bye","Winner of 3 v 6")]);if(cols.length<3)cols.push([m(null,null,"","Semi winners")])}
-  else if(post)cols=[[m(sd[4],sd[5],lv(sd[4]?.o),lv(sd[5]?.o),0,0,"","",w1),m(sd[3],sd[6],lv(sd[3]?.o),lv(sd[6]?.o),0,0,"","",w1)],
+  else if(post)cols=[[m(sd[4],sd[5],...ln(sd[4]?.o,sd[5]?.o,w1),0,0,"","",w1),m(sd[3],sd[6],...ln(sd[3]?.o,sd[6]?.o,w1),0,0,"","",w1)],
     [m(sd[1],null,"Bye","Winner of 4 v 5"),m(sd[2],null,"Bye","Winner of 3 v 6")],
     [m(null,null,"","Semi winners","","","Championship")]];
   else cols=[[m(sd[4],sd[5],pct(sd[4]),pct(sd[5])),m(sd[3],sd[6],pct(sd[3]),pct(sd[6]))],
@@ -3548,9 +3595,9 @@ function renderBracketLive(){const d=DASH,B_=d.bracket,sd={};(d.standings||[]).f
   // Semis are 12 v 9 and 11 v 10, the LOSER advances, and the Sacko game loser takes the Sacko (sackoSemis has the scores).
   const n=Object.keys(sd).length,S=k=>sd[k],r=s=>post?"":s?.rec||"",sm=sackoSemis();
   let scols;
-  if(sm.length){const ex=(o,p,w)=>p!=null?fmt(p):d.week===w?lv(o):"",[l1,l2]=sm.map(g=>g.lose),L3=d.lineups?.[w3]||{},ov=d.week>w3,p1=ov?L3[l1]?.p:null,p2=ov?L3[l2]?.p:null;
-    scols=[sm.map(g=>m(bySeed(g.a),bySeed(g.b),ex(g.a,g.pa,w2),ex(g.b,g.pb,w2),g.win==="a",g.win==="b","Loser advances"," sk",w2)),
-      [l1&&l2?m(bySeed(l1),bySeed(l2),ex(l1,p1,w3),ex(l2,p2,w3),p1>p2,p2>p1,"Loser takes the Sacko"," sk",w3):m(null,null,"","Semi losers",0,0,"Loser takes the Sacko"," sk")]]}
+  if(sm.length){const ex=(a,b,pa,pb,w)=>pa!=null&&pb!=null?[fmt(pa),fmt(pb)]:ln(a,b,w),[l1,l2]=sm.map(g=>g.lose),L3=d.lineups?.[w3]||{},ov=d.week>w3,p1=ov?L3[l1]?.p:null,p2=ov?L3[l2]?.p:null;
+    scols=[sm.map(g=>m(bySeed(g.a),bySeed(g.b),...ex(g.a,g.b,g.pa,g.pb,w2),g.win==="a",g.win==="b","Loser advances"," sk",w2)),
+      [l1&&l2?m(bySeed(l1),bySeed(l2),...ex(l1,l2,p1,p2,w3),p1>p2,p2>p1,"Loser takes the Sacko"," sk",w3):m(null,null,"","Semi losers",0,0,"Loser takes the Sacko"," sk")]]}
   else scols=n>=8?[[m(S(n),S(n-3),r(S(n)),r(S(n-3)),0,0,"Loser advances"," sk"),m(S(n-1),S(n-2),r(S(n-1)),r(S(n-2)),0,0,"Loser advances"," sk")],
     [m(null,null,"","Semi losers",0,0,"Loser takes the Sacko"," sk")]]:null;
   // how the seeds were settled: byes for the division winners, and any tie on record that points broke
@@ -3564,7 +3611,7 @@ function renderBracketLive(){const d=DASH,B_=d.bracket,sd={};(d.standings||[]).f
   $("#bracketLive").innerHTML=tree(cols,H)+slH+how
     +(!post&&!real&&B_.bubble.length?`<p class="brl-bub">First ones out: ${B_.bubble.map(s=>`${nm(s.o)} (${s.rec}, ${pct(s)})`).join(", ")}. Percentages are playoff odds; byes go to the two division winners${sd[1]?.div&&sd[2]?.div?` (${esc(sd[1].div)} and ${esc(sd[2].div)})`:""}.</p>`:"")
     +(scols?`<div class="brl-sk-h"><img class="sk-ic" src="img/sacko.png" alt=""><h3>Sacko bracket</h3><span class="dsub">${post?"Bottom four · loser advances":"Bottom four · loser advances · if the season ended today"}</span></div>${tree(scols,[`Semifinals · Wk ${w2}`,`Sacko game · Wk ${w3}`])}`:"")
-    +'<p class="brl-bub brl-swipe">Swipe sideways to see every round.</p>';
+    +'<p class="brl-bub brl-swipe">Swipe sideways to see every round.</p>'+(post?poOddsHTML():"");
   const bl=$("#bracketLive"),go=e=>{const t=e.target.closest(".brl-m.tap");if(t)openBracketGame(t.dataset.a,t.dataset.b,+t.dataset.w)};
   bl.onclick=go;bl.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}}}
 // A bracket game in the matchup pop-up (Kyle 2026-12-14): this week's live game when ESPN has posted it, else the lineups
@@ -3576,7 +3623,7 @@ function openBracketGame(a,b,w){const d=DASH,i=w===d.week?(d.live||[]).findIndex
   const rd=w===d.bracket.weeks[0]?"Round 1":w===d.bracket.weeks[1]?"Semifinal":"Final",sk=sd(a).seed>6;
   const hd=(o,k)=>({o,y:d.year,team:sd(o).team||short(o),sub:`${sd(o).seed||""} seed · ${nm(o)} · ${sd(o).rec||""}`,score:fmt(tot(L[o])),ssub:done?"final":"proj",win:done&&lead===k});
   muShow({k:`Week ${w} · ${sk?"Sacko bracket":"Playoffs"} · ${sk&&rd==="Final"?"Sacko game":rd}${done?"":" · Projected"}`,A:hd(a,0),B:hd(b,1),a:L[a].r,b:L[b].r,bench:r=>r[2]==="BE",
-    pts:r=>done?r[3]:r[4],psub:null,note:done?"Final scores. ":"ESPN's projections from today's rosters, until ESPN posts the week's games. "})}
+    pts:r=>done?r[3]:r[4],psub:null,note:done?"Final scores. ":`${projSrc(w)} projected points (half PPR) for today's rosters. `})}
 let ssAll=false;
 function renderSeason(){const L_=DASH.stories,n=ssAll?L_.length:Math.min(6,L_.length);
   $("#seasonSub").textContent=`Through week ${DASH.last}`;
