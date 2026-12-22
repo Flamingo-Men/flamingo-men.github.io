@@ -141,11 +141,42 @@ def lineups(w):
     return [[dict(o=s['o'],p=s['p'],r=[x[:4] for x in s['r']]) for s in g] for g in parse_box(get(f'?view=mBoxscore&view=mMatchupScore&scoringPeriodId={w}',f'box_{Y}_{w}.json'),w)]
 LU={w:lineups(w) for w in done}
 
+# ---- FantasyPros consensus projections for games not played yet (Kyle 2026-12-22, src/fpros.py) ----
+# A player whose game hasn't kicked off gets the consensus number; one whose game has started keeps ESPN's live estimate
+# (ESPN's team total already mixes points scored with what's left). lf = the share of a team's projection still to play,
+# which the win odds use to shrink the uncertainty as the week goes on.
+import fpros,math,time
+FP={};FPSRC={};NOW=time.time()
+SIG_T=22.6  # how far one team's week typically lands from its projection (margin sigma ~32, fit on ESPN's 2019-2026 games)
+def fpw(w):
+    if w not in FP:
+        FP[w],s=fpros.load(Y,w,CACHE)
+        if s: FPSRC[str(w)]=s
+    return FP[w]
+def consensus(side,w):
+    m=fpw(w);adj=0.0;left=0.0
+    for r in side['r']:
+        e=fpros.find(m,r[0],r[1]) if m else None
+        started=(e['ko']<=NOW) if e and e.get('ko') else bool(r[3])
+        if e and not started:
+            if r[2] not in('BE','IR'): adj+=e['p']-r[4]
+            r[4]=e['p']
+        if not started and r[2] not in('BE','IR'): left+=r[4]
+    side['proj']=round(side['proj']+adj,1)
+    side['lf']=round(min(1,left/side['proj']),3) if side['proj']>0 else 0
+    return side
+def winp(a,b):
+    v=SIG_T*SIG_T*(a.get('lf',1)+b.get('lf',1))
+    if v<=0: return 1.0 if a['proj']>b['proj'] else 0.0 if a['proj']<b['proj'] else 0.5
+    return 0.5*(1+math.erf((a['proj']-b['proj'])/math.sqrt(2*v)))
+
 # ---- this week's scoreboard (live) ----
 live=[]
 if CUR<=17:
     for g in parse_box(get(f'?view=mBoxscore&view=mMatchupScore&scoringPeriodId={CUR}',f'dash_box_{CUR}.json',fresh=True),CUR):
-        live.append([dict(o=s['o'],team=TEAM[s['o']],p=s['p'],proj=s['proj'],wp=s['wp'],r=[x for x in s['r'] if x[2]!='IR']) for s in g])
+        g=[consensus(s,CUR) for s in g]
+        if len(g)==2: g[0]['wp']=round(winp(g[0],g[1]),3);g[1]['wp']=round(1-g[0]['wp'],3)
+        live.append([dict(o=s['o'],team=TEAM[s['o']],p=s['p'],proj=s['proj'],lf=s['lf'],wp=s['wp'],r=[x for x in s['r'] if x[2]!='IR']) for s in g])
 started=any(s['p'] for g in live for s in g)
 
 # ---- lineups behind the bracket pop-ups (Kyle 2026-12-14: tap a bracket matchup to see it) ----
@@ -160,7 +191,7 @@ if CUR>REG:
                 for x in g: wk[x['o']]=dict(p=x['p'],proj=x['proj'],r=[r for r in x['r'] if r[2]!='IR'])
         elif w==CUR and live:
             for g in live:
-                for x in g: wk[x['o']]=dict(p=x['p'],proj=x['proj'],r=x['r'])
+                for x in g: wk[x['o']]=dict(p=x['p'],proj=x['proj'],lf=x['lf'],r=x['r'])
         else:
             RS=get(f'?view=mRoster&scoringPeriodId={w}',f'dash_roster_{w}.json',fresh=True)
             for t in RS['teams']:
@@ -171,7 +202,8 @@ if CUR>REG:
                     prj=[x for x in pl.get('stats',[]) if x.get('scoringPeriodId')==w and x.get('statSourceId')==1]
                     ro.append([pl['fullName'],POS.get(pl.get('defaultPositionId'),''),sl,0,round(prj[0]['appliedTotal'],1) if prj else 0])
                 ro.sort(key=lambda r:ORDER.index(r[2]) if r[2] in ORDER else 9)
-                wk[OW[t['id']]]=dict(p=0,proj=round(sum(r[4] for r in ro if r[2] not in('BE','IR')),1),r=ro)
+                x=dict(p=0,proj=round(sum(r[4] for r in ro if r[2] not in('BE','IR')),1),r=ro)
+                consensus(x,w);x['lf']=1;wk[OW[t['id']]]=x
         if wk: blu[str(w)]=wk
 
 # ---- weekly awards for the last completed week ----
@@ -362,6 +394,7 @@ out=dict(updated=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d
     bracket=bracket)
 if paths: out['paths']=paths
 if blu: out['lineups']=blu
+if FPSRC: out['projsrc']=FPSRC;out['sig']=SIG_T
 try:   # keep the old timestamp when nothing changed, so the game-day refresh job only commits real updates
     old=json.load(open(D('data','dashboard.json')))
     if {k:v for k,v in old.items() if k!='updated'}=={k:v for k,v in out.items() if k!='updated'}: out['updated']=old['updated']
