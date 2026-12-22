@@ -148,6 +148,7 @@ def season(y, site_players):
             'tc': [tc.get('acquisitions', 0), tc.get('drops', 0), tc.get('trades', 0), tc.get('moveToActive', 0),
                    tc.get('moveToIR', 0), tc.get('acquisitionBudgetSpent', 0)],
             'own': list(dict.fromkeys(members.get(m, m.replace('{member:', '').rstrip('}')) for m in t.get('owners', []))),
+            'oc': len(t.get('owners', [])),     # how many ESPN accounts own the team (the app's "+1" beside a co-owned team)
         })
 
     # ---- schedule
@@ -165,6 +166,10 @@ def season(y, site_players):
     latest = min(st.get('latestScoringPeriod') or final, final)
     weeks, checks, lt, swapped, odd = {}, [0, 0], {}, set(), []
     BX = {}             # week -> team -> one {stat id: fantasy points} per lineup row, in the same order as the lineup
+    PJ = {}             # week -> team -> the starters' projected total, added up before rounding (as ESPN's app shows it)
+    def ptot(both):
+        v = [b[2] for b in both if b[0][1] not in BENCH and b[2] is not None]
+        return num(sum(v)) if v else None
     N = nfl(y)
     lastwk = {}         # NFL team -> the last week it has a final score for (ESPN's LAST column is that game)
     for w, gs in N['g'].items():
@@ -189,10 +194,10 @@ def season(y, site_players):
                 num(act['appliedTotal']) if act else None,
                 num(proj['appliedTotal']) if proj else None,
                 (act or proj or {}).get('proTeamId') or pl.get('proTeamId', 0),
-                line(pos, act.get('stats') or {}) if act else []], ap
+                line(pos, act.get('stats') or {}) if act else []], ap, (proj or {}).get('appliedTotal')
     for w in range(1, latest + 1):
         box = load(lid, y, 'week_%02d_boxscore' % w)
-        out, bx = {}, {}
+        out, bx, pj = {}, {}, {}
         if box:
             for g in box.get('schedule', []):
                 if g.get('matchupPeriodId') != wk2mp.get(w):
@@ -206,6 +211,7 @@ def season(y, site_players):
                     rows = [b[0] for b in both]
                     out[str(s['teamId'])] = rows
                     bx[str(s['teamId'])] = [b[1] for b in both]
+                    pj[str(s['teamId'])] = ptot(both)
                     if rows:
                         lt[(s['teamId'], str(w))] = sum(x[2] or 0 for x in rows if x[1] not in BENCH)
         ros = load(lid, y, 'week_%02d_roster' % w)
@@ -215,9 +221,13 @@ def season(y, site_players):
                     both = [row(e, w) for e in t['roster']['entries']]
                     out[str(t['id'])] = [b[0] for b in both]
                     bx[str(t['id'])] = [b[1] for b in both]
+                    pj[str(t['id'])] = ptot(both)
         if out:
             weeks[str(w)] = out
             BX[str(w)] = bx
+            pj = {k: v for k, v in pj.items() if v is not None}
+            if pj:
+                PJ[str(w)] = pj
 
     # ESPN labels the two weekly scores of a few two-week rounds the wrong way round (the 2018 final round);
     # the lineups are right, so trust them and swap the labels back.
@@ -411,7 +421,7 @@ def season(y, site_players):
             'names': {str(i['statId']): [STAT_NAMES.get(str(i['statId']), 'Stat %s' % i['statId'])] + STAT_ABBR.get(str(i['statId']), ['', 999])
                       for i in sc.get('scoringItems', [])},
         },
-        'teams': teams, 'games': games, 'weeks': weeks, 'off': off, 'P': pidx, 'draft': draft, 'tx': tx, 'nfl': N,
+        'teams': teams, 'games': games, 'weeks': weeks, 'pj': PJ, 'off': off, 'P': pidx, 'draft': draft, 'tx': tx, 'nfl': N,
         # ESPN's OPRK: where each NFL team ranks in fantasy points given up to a position ({position: {NFL team: rank}})
         'oprk': {pos: {str(r[0]): r[1] for r in rows if r[1]} for pos, rows in PA.items()},
     }

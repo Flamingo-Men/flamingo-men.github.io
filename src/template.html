@@ -2456,14 +2456,25 @@ html.espn-on .topbar,html.espn-on header.site,html.espn-on body>.meander{display
 }
 /* ----- the phone version: the ESPN Fantasy app's look. The script puts class sd-app on the tab at 640px and under.
    Kyle, 2026-12-21: "The phone version should look identical to the ESPN app for iphone. Almost identical (this is a parody of theres)".
-   Colors and sizes were measured from the app's App Store screens: black bars, a #252627 chip strip, #1d1e1f cards and rows on a
-   #101113 page, #2b2c2d chips, white type with #a1a2a3 beneath it, #5990f6 links and buttons, #2dcc30 and #41ba42 greens, #f35858 red.
-   The app's own typeface is not used: headings and scores take a condensed system face, the rest the system font. */
+   Kyle, 2026-12-22, with three screenshots of the app on his iPhone: "It's too zoomed in on the iPhone and doesn't perfectly match."
+   Every size, gap and color below was measured from those screenshots, a point in the app to a pixel here: a 44px bar and 37px
+   tabs with a 3px #41f235 line, 60px lineup rows (52 by 24 slot pill, 44px face, a 13.2px name over two 11.2px lines), 50px
+   matchup rows 4px apart, 46px standings rows, 56px round buttons; #1d1e1f and #252627 rows on a #101113 page, two-thirds-of-a-
+   pixel #3a3b3c lines, #2b2c2d and #414243 chips, white type with #a1a2a3 beneath it, #588ff5 links and buttons, #41ba42 green,
+   #fe7f7e red. Type sizes come from the height of the app's capitals (9.3 points for names, 8 for the small lines, 14.7 for
+   headings, 21.3 for scores) and line heights from where its baselines sit.
+   The app's own typeface is not used: everything is the phone's own font, narrowed to the app's widths. */
 :root:root #hall-espn.sd-app{--e-bg:#101113;--e-card:#1d1e1f;--e-ink:#fff;--e-mid:#cbccce;--e-sub:#a1a2a3;--e-num:#a1a2a3;--e-dim:#6c6d6f;--e-line:#303133;--e-line2:#3a3b3c;--e-soft:#2b2c2d;--e-zebra:#232425;
-  --e-link:#5990f6;--e-btn:#5990f6;--e-green:#2dcc30;--e-neg:#f35858;--e-pos:#41ba42;--e-bar:#000;--e-info:#252627;--e-me:#1c2a1d;--e-blk:#fff;--e-body:#e3e3e3;--e-sh:#cbccce;--e-rec:#a1a2a3;--e-lab:#a1a2a3;--e-own:#a1a2a3;--e-hair:#303133;--e-sel:#000;--e-tint:rgba(89,144,246,.08);--e-gl:#a1a2a3;--e-pill:#000;--e-pillt:#fff;--flamingo-soft:#18283a;--gold:#e0b84a;
-  --ap-cond:"Avenir Next Condensed","DIN Condensed","HelveticaNeue-CondensedBold","Roboto Condensed","Arial Narrow",var(--e-font);
-  --ap-car:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E");
+  --e-link:#588ff5;--e-btn:#588ff5;--e-green:#41f235;--e-neg:#fe7f7e;--e-pos:#41ba42;--e-bar:#000;--e-info:#252627;--e-me:#212730;--e-blk:#fff;--e-body:#e3e3e3;--e-sh:#cbccce;--e-rec:#a1a2a3;--e-lab:#a1a2a3;--e-own:#a1a2a3;--e-hair:#303133;--e-sel:#000;--e-tint:rgba(88,143,245,.08);--e-gl:#a1a2a3;--e-pill:#000;--e-pillt:#fff;--flamingo-soft:#18283a;--gold:#e0b84a;
+  --e-font:system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--ap-cond:var(--e-font);--ap-w:75%;--ap-hl:1px;
   padding-block:0 24px}
+/* The app's lettering is narrow: a name there takes about a sixth less room than the same name in a phone's own font at the
+   same height. The phone's font can be narrowed to the same widths (75% for text, about 65% for the heavy headings and scores),
+   so every piece of type gets its width from --ap-w. Where a browser cannot narrow its font the script adds class ap-nw, and
+   the type is drawn a little closer together with a condensed face for the headings instead. */
+:root:root:root #hall-espn.sd-app,:root:root:root #hall-espn.sd-app *{font-stretch:var(--ap-w)}
+:root:root #hall-espn.sd-app.ap-nw{--ap-cond:"Avenir Next Condensed","HelveticaNeue-CondensedBold","Roboto Condensed","Arial Narrow",var(--e-font)}
+#hall-espn.ap-nw *{letter-spacing:-.03em}
 #hall-espn.sd-app .wrap{padding-inline:0}
 #hall-espn.sd-app #sdBar{margin:0;background:#000}
 #hall-espn.sd-app #sdView{display:flow-root}
@@ -2471,149 +2482,235 @@ html.espn-on .topbar,html.espn-on header.site,html.espn-on body>.meander{display
 #hall-espn.sd-app .sd-load{padding:70px 16px}
 #hall-espn.sd-app em{font-style:normal}
 #hall-espn.sd-app em.up{color:#41ba42}
-#hall-espn.sd-app em.dn{color:#f35858}
-/* the black bar: back, the team's name with a caret, the season */
-#hall-espn.sd-app .ap-bar{display:grid;grid-template-columns:84px minmax(0,1fr) 84px;align-items:center;height:44px;background:#000}
-#hall-espn.sd-app .ap-back{display:grid;place-items:center;width:44px;height:44px;color:#a1a2a3}
-#hall-espn.sd-app .ap-back svg{width:26px;height:26px}
-#hall-espn.sd-app .ap-title{justify-self:center;display:flex;align-items:center;gap:7px;box-sizing:border-box;min-width:0;max-width:100%;height:44px;margin:0;padding:0 6px;border:0;border-radius:0;background:none;box-shadow:none;color:#fff;font:700 21px/24px var(--ap-cond);letter-spacing:.2px;cursor:pointer}
-#hall-espn.sd-app .ap-title>span:not(.sd-lg){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#hall-espn.sd-app .ap-title .car{flex:none;width:10px;height:6px}
-#hall-espn.sd-app .ap-year{justify-self:end;margin-right:10px}
-#hall-espn.sd-app .ap-year select{height:28px;padding:0 24px 0 10px;border:1px solid #3a3b3c;border-radius:14px;background:#000 var(--ap-car) no-repeat right 9px center;color:#fff;font-size:13px;font-weight:600;line-height:16px}
+#hall-espn.sd-app em.dn{color:#fe7f7e}
+/* An iPhone zooms the whole page in when a menu or box with type under 16px takes the cursor, and stays zoomed. So every
+   menu and box here is 16px; the app's small labels are drawn as text, with the menu lying unseen over them. */
+:root:root #hall-espn.sd-app :is(select,input){font-size:16px}
+#hall-espn.sd-app :is(label.sel,.ap-wk label,.ap-rnd){position:relative}
+#hall-espn.sd-app :is(label.sel,.ap-wk label,.ap-rnd)>select{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;-webkit-appearance:none;appearance:none;cursor:pointer}
+#hall-espn.sd-app .dn{flex:none;width:8.7px;height:5px}
+/* the black bar: back, the league's shield and the team's name with a caret, two round buttons */
+#hall-espn.sd-app .ap-bar{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:center;height:44px;background:#000}
+#hall-espn.sd-app .ap-back{display:flex;align-items:center;box-sizing:border-box;width:44px;height:44px;padding-left:13px;color:#fff}
+#hall-espn.sd-app .ap-back svg{width:8px;height:14px}
+#hall-espn.sd-app .ap-title{--ap-w:66%;justify-self:center;display:flex;align-items:center;box-sizing:border-box;min-width:0;max-width:100%;height:44px;margin:0;padding:0 0 2.4px;border:0;border-radius:0;background:none;box-shadow:none;color:#fff;font:800 20.9px/24px var(--ap-cond);letter-spacing:0;text-transform:uppercase;cursor:pointer}
+#hall-espn.sd-app .ap-title .shd{flex:none;width:22px;height:22px;margin-right:9px}
+#hall-espn.sd-app .ap-title>span{flex:0 1 auto;min-width:0;max-width:124px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hall-espn.sd-app .ap-title .car{flex:none;width:10px;height:5px;margin-left:16px}
+#hall-espn.sd-app .ap-acts{justify-self:end;display:flex;gap:10px;margin-right:7px}
+#hall-espn.sd-app .ap-rnd{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#292929;color:#fff}
+#hall-espn.sd-app .ap-rnd b{--ap-w:66%;font:800 15.5px/16px var(--ap-cond);letter-spacing:0}
+#hall-espn.sd-app .ap-rnd svg{width:19px;height:19px}
 /* the four tabs */
-#hall-espn.sd-app .ap-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:44px;padding:0 6px;background:#000}
-#hall-espn.sd-app .ap-tabs a{display:flex;align-items:center;justify-content:center;border-block:3px solid transparent;font-size:15px;font-weight:500;line-height:18px;color:#a1a2a3}
+#hall-espn.sd-app .ap-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#000}
+#hall-espn.sd-app .ap-tabs a{display:flex;align-items:center;justify-content:center;height:34px;padding-top:1px;box-sizing:border-box;border-bottom:3px solid transparent;font-size:13.2px;font-weight:600;line-height:16px;letter-spacing:.25px;text-transform:uppercase;color:#a1a2a3}
+#hall-espn.sd-app .ap-tabs a{height:37px}
 #hall-espn.sd-app .ap-tabs a:hover{text-decoration:none}
-#hall-espn.sd-app .ap-tabs a[aria-current]{color:#fff;border-bottom-color:#fff}
-/* the chip strip */
-#hall-espn.sd-app .ap-chips{display:flex;align-items:center;gap:8px;height:60px;padding:0 10px;overflow-x:auto;scrollbar-width:none;background:#252627;border-bottom:1px solid #303133}
-#hall-espn.sd-app .ap-chips::-webkit-scrollbar{display:none}
-#hall-espn.sd-app .ch{flex:none;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;height:34px;margin:0;padding:0 13px;border:2px solid transparent;border-radius:17px;background:#2b2c2d;box-shadow:none;color:#a1a2a3;font:600 13px/16px var(--e-font);white-space:nowrap;cursor:pointer}
+#hall-espn.sd-app .ap-tabs a[aria-current]{color:#fff;border-bottom-color:#41f235}
+/* the chip strip (Matchup and Players) */
+#hall-espn.sd-app .ap-chips{display:flex;align-items:center;gap:10px;box-sizing:content-box;height:56px;padding:0 16px;overflow-x:auto;scrollbar-width:none;background:#252627;border-bottom:var(--ap-hl) solid #3a3b3c}
+#hall-espn.sd-app .ap-chips::-webkit-scrollbar,#hall-espn.sd-app .ap-qk::-webkit-scrollbar,#hall-espn.sd-app .ap-circ::-webkit-scrollbar,#hall-espn.sd-app .sd-menu .yrs::-webkit-scrollbar{display:none}
+#hall-espn.sd-app .ch{flex:none;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:32px;margin:0;padding:0 16px;border:1px solid #3b3b3b;border-radius:16px;background:#000;box-shadow:none;color:#a2a2a2;font:700 10.6px/16px var(--e-font);letter-spacing:0;white-space:nowrap;cursor:pointer}
 #hall-espn.sd-app a.ch:hover{text-decoration:none}
-#hall-espn.sd-app .ch[aria-current]{background:#000;border-color:#fff;color:#fff}
-#hall-espn.sd-app .ch b{font-weight:600;color:#e3e3e3}
-#hall-espn.sd-app .ch i{font-style:normal;font-size:12px;font-weight:400;color:#a1a2a3}
-#hall-espn.sd-app .ch svg{width:18px;height:18px}
-#hall-espn.sd-app .ap-chips .bar{flex:none;width:1px;height:34px;background:#3a3b3c}
-#hall-espn.sd-app .ch.sel{padding:0;border:1px solid #3a3b3c;background:#000}
-#hall-espn.sd-app .ch.sel select{height:32px;padding:0 28px 0 13px;border:0;border-radius:17px;background:transparent var(--ap-car) no-repeat right 11px center;color:#fff;font-size:13px;font-weight:600;line-height:16px}
+#hall-espn.sd-app .ch[aria-current]{padding:0 15px;border:2px solid #fff;background:#2b2c2d;color:#fff}
+#hall-espn.sd-app .ch i{font-style:normal;font-size:11px;font-weight:400}
+#hall-espn.sd-app .ch.bye span{font-size:11px}
+#hall-espn.sd-app .ch.ls{gap:14px;padding-inline:12.7px 22.7px}
+#hall-espn.sd-app .ch.ls[aria-current]{padding-inline:11.7px 21.7px}
+#hall-espn.sd-app .ch.ls .ic{width:18px;height:18px}
+#hall-espn.sd-app .ch.bye span{font-weight:400}
+#hall-espn.sd-app .ch.sel,#hall-espn.sd-app button.ch{font-size:11.3px}
+#hall-espn.sd-app .ch.sel{color:#fff}
+#hall-espn.sd-app .ap-chips .bar{flex:none;width:1px;height:32px;margin:0 -1.7px;background:#3a3b3c}
 /* cards and headings */
-#hall-espn.sd-app .sd-panel,#hall-espn.sd-app .ap-card{margin:10px;padding:14px 12px;border:0;border-radius:14px;background:#1d1e1f}
-#hall-espn.sd-app .sd-title h2,#hall-espn.sd-app .sd-st,#hall-espn.sd-app .sd-sec,#hall-espn.sd-app .ap-h,#hall-espn.sd-app .ap-ch h3,#hall-espn.sd-app .ap-th h2,#hall-espn.sd-app .sd-bcap span,#hall-espn.sd-app .sd-gl>b,#hall-espn.sd-app .rch{font-family:var(--ap-cond);font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:#fff}
-#hall-espn.sd-app .sd-title h2{font-size:21px;line-height:25px}
+#hall-espn.sd-app .sd-panel,#hall-espn.sd-app .ap-card{margin:6px 0 0;padding:14px 12px;border:0;border-radius:10px;background:#1d1e1f}
+#hall-espn.sd-app .ap-in{padding:0;overflow:hidden}
+#hall-espn.sd-app .ap-in>.sd-panel{margin:0;border-radius:0;background:none}
+#hall-espn.sd-app .sd-title h2,#hall-espn.sd-app .sd-st,#hall-espn.sd-app .sd-sec,#hall-espn.sd-app .ap-ch h3,#hall-espn.sd-app .sd-bcap span,#hall-espn.sd-app .sd-gl>b,#hall-espn.sd-app .rch{--ap-w:64%;font-family:var(--ap-cond);font-weight:700;text-transform:uppercase;letter-spacing:0;color:#fff}
+#hall-espn.sd-app .sd-title h2{font-size:18px;line-height:22px}
 #hall-espn.sd-app .sd-title>span{display:none}
 #hall-espn.sd-app .sd-title .rt,#hall-espn.sd-app .sd-title .rt .sd-sel{min-width:0;max-width:100%}
-#hall-espn.sd-app .sd-st,#hall-espn.sd-app .sd-sec{font-size:18px;line-height:22px}
-#hall-espn.sd-app .ap-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:16px 14px 6px;font-size:20px;line-height:24px}
-#hall-espn.sd-app .ap-h.sm{margin-top:18px;font-size:17px;line-height:22px}
-#hall-espn.sd-app .ap-h span{flex:none;font:400 12px/16px var(--e-font);letter-spacing:0;text-transform:none;white-space:nowrap;color:#a1a2a3}
+#hall-espn.sd-app .sd-st,#hall-espn.sd-app .sd-sec{font-size:16px;line-height:20px}
 #hall-espn.sd-app .sd-pk{display:none}
 #hall-espn.sd-app .sd-none{margin:4px 0}
-#hall-espn.sd-app .ap-list>.sd-none{margin:0 10px 10px}
-/* a matchup: logos, the two scores in big figures, the names, owners and records */
-#hall-espn.sd-app .ap-g .lab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed #303133;font:700 17px/22px var(--ap-cond);letter-spacing:.3px;text-transform:uppercase;color:#fff}
-#hall-espn.sd-app .ap-g .lab em{padding:3px 10px;border-radius:12px;background:#2b2c2d;font:600 12px/16px var(--e-font);letter-spacing:0;text-transform:none;color:#a1a2a3}
-#hall-espn.sd-app .ap-g .scs,#hall-espn.sd-app .ap-g .nms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-#hall-espn.sd-app .ap-g .sc{display:flex;align-items:center;gap:10px;min-width:0}
-#hall-espn.sd-app .ap-g .sc.r{justify-content:flex-end}
-#hall-espn.sd-app .ap-g .sc b{font:700 36px/40px var(--ap-cond);letter-spacing:.4px;color:#fff}
-#hall-espn.sd-app .ap-g .sc.lost b{color:#a1a2a3}
-#hall-espn.sd-app .ap-g .nms{margin-top:8px}
-#hall-espn.sd-app .ap-g .nm{min-width:0}
-#hall-espn.sd-app .ap-g .nm.r{text-align:right}
-#hall-espn.sd-app .ap-g .nm>a,#hall-espn.sd-app .ap-g .nm>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:500;line-height:21px;color:#cbccce}
-#hall-espn.sd-app .ap-g .nm small{display:block;font-size:13px;line-height:17px;color:#a1a2a3}
-#hall-espn.sd-app .ap-g .nm small i{font-style:normal;margin:0 5px}
-#hall-espn.sd-app .ap-btns{display:flex;gap:10px;margin-top:14px}
-#hall-espn.sd-app .ap-btns.out{margin:12px 10px}
-#hall-espn.sd-app .ap-btn{flex:1;display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:36px;margin:0;padding:0 12px;border:1px solid #5990f6;border-radius:18px;background:none;box-shadow:none;color:#5990f6;font:500 15px/18px var(--e-font);cursor:pointer}
+#hall-espn.sd-app .ap-none{margin:0;padding:22px 16px;background:#1d1e1f;font-size:13.2px;line-height:18px;color:#a1a2a3}
+#hall-espn.sd-app .ap-band{display:flex;justify-content:space-between;align-items:center;box-sizing:content-box;height:29px;padding:1px 16.7px 0;background:#1d1e1f;border-bottom:.67px solid #3a3b3c;font-size:11.3px;font-weight:700;line-height:14px;letter-spacing:0;text-transform:uppercase;color:#fff}
+/* the outlined buttons, two to a row */
+#hall-espn.sd-app .ap-two{display:flex;gap:6px;padding:12px 16px;background:#252627;border-bottom:.67px solid #3a3b3c}
+#hall-espn.sd-app .ap-two.out{margin-top:8px;border:0;background:none}
+#hall-espn.sd-app .ap-btn{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8.7px;box-sizing:border-box;min-width:0;height:28px;margin:0;padding:0 12px;border:1px solid #588ff5;border-radius:14px;background:none;box-shadow:none;color:#588ff5;font:500 13.2px/16px var(--e-font);letter-spacing:0;white-space:nowrap;cursor:pointer}
 #hall-espn.sd-app a.ap-btn:hover{text-decoration:none}
-/* Roster: the team card, the week, the lineup rows */
-#hall-espn.sd-app .ap-th .top{display:flex;align-items:center;gap:12px}
-#hall-espn.sd-app .ap-th .top>div{min-width:0}
-#hall-espn.sd-app .ap-th h2{margin:0;font-size:22px;line-height:26px;overflow-wrap:anywhere}
-#hall-espn.sd-app .ap-th p{margin:1px 0 0;font-size:13px;line-height:17px;color:#a1a2a3}
-#hall-espn.sd-app .ap-th p i{font-style:normal;margin:0 6px}
-#hall-espn.sd-app .ap-th .ap-g{margin-top:14px;padding-top:12px;border-top:1px solid #303133}
-#hall-espn.sd-app .ap-ctl{display:flex;align-items:center;gap:10px;margin:10px}
-#hall-espn.sd-app .ap-pill{flex:none;display:block}
-#hall-espn.sd-app .ap-pill select{height:34px;padding:0 30px 0 14px;border:1px solid #3a3b3c;border-radius:17px;background:#000 var(--ap-car) no-repeat right 12px center;color:#fff;font-size:14px;font-weight:600;line-height:16px}
-#hall-espn.sd-app .ap-seg{flex:1;display:flex;height:34px;border-radius:17px;background:#3a3b3c}
-#hall-espn.sd-app .ap-seg a{flex:1;display:flex;align-items:center;justify-content:center;border-radius:17px;font-size:13px;font-weight:600;line-height:16px;color:#e3e3e3}
-#hall-espn.sd-app .ap-seg a:hover{text-decoration:none}
-#hall-espn.sd-app .ap-seg a[aria-current]{background:#000;box-shadow:inset 0 0 0 1px #3a3b3c;color:#fff}
-#hall-espn.sd-app .ap-list{margin-top:10px}
-#hall-espn.sd-app .ap-band{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 12px;font-size:13px;font-weight:700;line-height:16px;text-transform:uppercase;color:#fff}
-#hall-espn.sd-app .ap-row{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:66px;margin-bottom:3px;padding:8px 12px;background:#1d1e1f}
-#hall-espn.sd-app .ap-row .sl{flex:none;width:34px;text-align:center;font-size:12px;font-weight:700;line-height:16px;color:#a1a2a3}
-#hall-espn.sd-app .ap-row .hs{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#2b2c2d;overflow:hidden}
-#hall-espn.sd-app .ap-row .hs .pface{width:44px;height:44px;border-radius:50%;background-color:transparent}
-#hall-espn.sd-app .ap-row .hs:empty{background:#2b2c2d url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><circle cx='22' cy='17' r='8' fill='%236c6d6f'/><path d='M6 44c1-10 7-15 16-15s15 5 16 15z' fill='%236c6d6f'/></svg>") center/cover no-repeat}
-#hall-espn.sd-app .ap-row .ap-who{flex:1;min-width:0}
-#hall-espn.sd-app .n{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;min-width:0;font-size:16px;font-weight:700;line-height:21px;color:#fff}
-#hall-espn.sd-app .n .pl{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;text-decoration:none}
-#hall-espn.sd-app .n i{flex:none;font-style:normal;font-size:12px;font-weight:400;line-height:16px;color:#a1a2a3}
-#hall-espn.sd-app .n .inj{font-weight:700;color:#f35858}
-#hall-espn.sd-app .s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:17px;color:#a1a2a3}
-#hall-espn.sd-app .s i{font-style:normal;margin:0 5px;color:#48494a}
+#hall-espn.sd-app .ap-btn.off{opacity:.38;cursor:default}
+#hall-espn.sd-app .ap-btn>span{overflow:hidden;text-overflow:ellipsis}
+/* the week between two arrows */
+#hall-espn.sd-app .ap-wk{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;box-sizing:content-box;height:43px;background:#1d1e1f;border-bottom:var(--ap-hl) solid #3a3b3c}
+#hall-espn.sd-app .ap-wk>a{display:grid;place-items:center;height:43px;padding-bottom:3px;box-sizing:border-box;color:#588ff5}
+#hall-espn.sd-app .ap-wk>a svg{width:9px;height:16px}
+#hall-espn.sd-app .ap-wk label{justify-self:center;display:flex;align-items:center;max-width:100%;height:43px;padding:0 14px;font-size:13.2px;font-weight:500;line-height:16px;white-space:nowrap;color:#588ff5}
+/* Roster: the team line with its score, the shortcut cards */
+#hall-espn.sd-app .ap-hd{padding:12px 0 23px;background:#1d1e1f;border-bottom:var(--ap-hl) solid #3a3b3c}
+#hall-espn.sd-app .ap-hd .top{display:flex;align-items:center;gap:8.3px;height:36px;padding:0 17px 0 16px}
+#hall-espn.sd-app .ap-hd .ap-tw{flex:1;min-width:0}
+#hall-espn.sd-app .ap-hd h2{--ap-w:66%;display:flex;align-items:center;gap:6.7px;margin:0;font:800 20.9px/24px var(--ap-cond);letter-spacing:0;text-transform:uppercase;color:#fff}
+#hall-espn.sd-app .ap-hd h2>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hall-espn.sd-app .ap-hd .inf{flex:none;display:flex;margin-top:2.6px;color:#588ff5}
+#hall-espn.sd-app .ap-hd .inf svg{width:13.3px;height:13.3px;stroke-width:2}
+#hall-espn.sd-app .ap-hd p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.2px;line-height:15px;color:#a1a2a3}
+#hall-espn.sd-app .ap-hd p i{font-style:normal;margin:0 3px}
+#hall-espn.sd-app .ap-hd .ap-ts{flex:none;text-align:right}
+#hall-espn.sd-app .ap-hd .ap-ts b{--ap-w:66%;display:block;font:800 20.9px/24px var(--ap-cond);letter-spacing:0;color:#fff}
+#hall-espn.sd-app .ap-hd .ap-ts small{display:block;font-size:11.2px;line-height:15px;color:#a1a2a3}
+#hall-espn.sd-app .ap-qk{display:flex;gap:5.5px;margin-top:10px;padding:0 16.5px;overflow-x:auto;scrollbar-width:none}
+#hall-espn.sd-app .ap-qk a{flex:none;display:block;box-sizing:border-box;height:48px;padding:7.6px 8px 0;border-radius:4px;background:#2b2c2d;color:#fff}
+#hall-espn.sd-app .ap-qk a:hover{text-decoration:none}
+#hall-espn.sd-app .ap-qk b{display:flex;align-items:center;gap:2px;font-size:13.2px;font-weight:600;line-height:16px;white-space:nowrap}
+#hall-espn.sd-app .ap-qk b svg{width:16px;height:16px;stroke-width:1.3}
+#hall-espn.sd-app .ap-qk span{display:block;margin-top:3.4px;font-size:11.2px;line-height:14px;white-space:nowrap}
+/* a player row: slot pill, face, name over two lines, points over projection */
+#hall-espn.sd-app .ap-row{display:flex;align-items:center;box-sizing:border-box;height:60px;padding:0 17px 0 16px;background:#1d1e1f}
+#hall-espn.sd-app .ap-rows>.ap-row:nth-child(even){background:#252627}
+#hall-espn.sd-app .ap-row .sl{flex:none;display:grid;place-items:center;box-sizing:border-box;width:52px;height:24px;margin-right:8px;border:1px solid #588ff5;border-radius:12px;font-size:11.5px;font-weight:700;line-height:14px;color:#588ff5}
+#hall-espn.sd-app .hs{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:8px;border-radius:50%;background:#2b2c2d}
+#hall-espn.sd-app .hs .pface{width:44px;height:44px;border-radius:50%;overflow:hidden;background-color:transparent}
+#hall-espn.sd-app .hs:empty{background:#2b2c2d url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><circle cx='22' cy='17' r='8' fill='%236c6d6f'/><path d='M6 44c1-10 7-15 16-15s15 5 16 15z' fill='%236c6d6f'/></svg>") center/cover no-repeat}
+#hall-espn.sd-app .hs .ap-tag{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);height:16px;padding:0 4px;border-radius:4px;background:#fe7f7e;font:800 10px/16px var(--e-font);font-style:normal;letter-spacing:0;color:#101113}
+#hall-espn.sd-app .ap-who{position:relative;top:-.7px;flex:1;min-width:0}
+#hall-espn.sd-app .n{display:flex;align-items:center;gap:5px;min-width:0;font-size:13.2px;font-weight:500;line-height:16px;color:#fff}
+#hall-espn.sd-app .n .pl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;text-decoration:none}
+#hall-espn.sd-app .n .ap-nl{flex:none;width:11px;height:11px;margin:2px 0 0 1px;object-fit:contain}
+#hall-espn.sd-app .n i{flex:none;font-style:normal;font-size:11.5px;font-weight:700;line-height:14px;color:#a1a2a3}
+#hall-espn.sd-app .n .inj{flex:none;font-size:11.5px;font-weight:700;line-height:14px;color:#fe7f7e}
+#hall-espn.sd-app .s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.2px;line-height:14px;color:#a1a2a3}
+#hall-espn.sd-app .s i{font-style:normal;margin:0 4px;color:#56575a}
 #hall-espn.sd-app .s u{text-decoration:none}
-#hall-espn.sd-app .ap-row .pts{flex:none;min-width:54px;text-align:right}
-#hall-espn.sd-app .ap-row .pts b{display:block;font-size:18px;font-weight:600;line-height:22px;color:#fff}
-#hall-espn.sd-app .ap-row .pts small{display:block;font-size:11px;line-height:14px;color:#a1a2a3}
+#hall-espn.sd-app .ap-row .pts{flex:none;min-width:44px;margin:0 0 2.6px 8px;text-align:right}
+#hall-espn.sd-app .ap-row .pts b{display:block;font-size:13.2px;font-weight:400;line-height:15.3px;color:#fff}
+#hall-espn.sd-app .ap-row .pts small{display:block;font-size:13.2px;font-weight:300;line-height:15.3px;color:#a1a2a3}
 #hall-espn.sd-app .ap-row.e .n{font-weight:400;color:#6c6d6f}
-#hall-espn.sd-app .ap-row.tot{min-height:46px;background:#252627}
-#hall-espn.sd-app .ap-row.tot .n,#hall-espn.sd-app .ap-mr.tot .ap-pc{font-family:var(--ap-cond);font-size:16px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#fff}
-/* Matchup: the two lineups facing each other, the slot between them */
-#hall-espn.sd-app .ap-mr{display:grid;grid-template-columns:minmax(0,1fr) 54px 34px 54px minmax(0,1fr);align-items:stretch;min-height:66px;margin-bottom:3px}
-#hall-espn.sd-app .ap-mr>*{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;min-width:0;background:#1d1e1f}
-#hall-espn.sd-app .ap-mr .ap-pc{padding:8px 2px 8px 10px}
-#hall-espn.sd-app .ap-mr .ap-pc.r{padding:8px 10px 8px 2px;align-items:flex-end;text-align:right}
-#hall-espn.sd-app .ap-mr .ap-pc.r .n{justify-content:flex-end}
-#hall-espn.sd-app .ap-mr .ap-pc .n{max-width:100%;font-size:15px;line-height:20px}
-#hall-espn.sd-app .ap-mr .ap-pc .s{max-width:100%;white-space:normal;overflow:visible;font-size:12px;line-height:16px}
-#hall-espn.sd-app .ap-mr .ap-pc.e{font-size:14px;color:#6c6d6f}
-#hall-espn.sd-app .ap-mr .pt{align-items:flex-end;padding-right:7px;font-size:16px;font-weight:600;line-height:22px;color:#fff}
-#hall-espn.sd-app .ap-mr .sl+.pt{align-items:flex-start;padding:0 0 0 7px}
-#hall-espn.sd-app .ap-mr .sl{align-items:center;background:#101113;font-size:11px;font-weight:700;line-height:14px;color:#a1a2a3}
-#hall-espn.sd-app .ap-mr.tot{min-height:44px}
-#hall-espn.sd-app .ap-mr.tot>*{background:#252627}
-#hall-espn.sd-app .ap-mr.tot .sl{background:#101113}
-#hall-espn.sd-app .ap-mr.tot .ap-pc.r{font-size:16px}
-/* Players: the search and filter card, then the list */
-#hall-espn.sd-app .ap-flt .sd-q{width:100%;margin-bottom:12px}
-#hall-espn.sd-app .ap-flt .sd-q svg{top:11px;left:13px}
-#hall-espn.sd-app .ap-flt .sd-q input{height:38px;padding-left:38px;border-color:#3a3b3c;border-radius:19px;background:#000;font-size:15px;color:#fff}
+/* Matchup: both scores over the names and the win bars */
+#hall-espn.sd-app .ap-mh{padding:8px 0 10.7px;background:#1d1e1f;border-bottom:var(--ap-hl) solid #3a3b3c}
+#hall-espn.sd-app .lab{--ap-w:66%;margin:2px 12px 6px;font:700 13.2px/16px var(--ap-cond);letter-spacing:.2px;text-transform:uppercase;color:#a1a2a3}
+#hall-espn.sd-app .scs{display:flex;justify-content:space-between;gap:8px;padding:0 12px}
+#hall-espn.sd-app .sc{display:flex;align-items:flex-start;gap:8px;min-width:0}
+#hall-espn.sd-app .sc.r{text-align:right}
+#hall-espn.sd-app .sc b{--ap-w:62.5%;display:block;margin-top:6.3px;font:900 30.2px/26px var(--ap-cond);letter-spacing:0;color:#fff}
+#hall-espn.sd-app.ap-nw .sc b{letter-spacing:-1.4px}
+#hall-espn.sd-app .sc small{display:block;margin-top:3.3px;font-size:11.2px;line-height:13px;color:#a1a2a3}
+#hall-espn.sd-app .sc.bye b{margin-top:14px;font-size:20px;line-height:20px;color:#a1a2a3}
+#hall-espn.sd-app .nms{display:flex;justify-content:space-between;gap:12px;margin-top:6.1px;padding:0 12.3px}
+#hall-espn.sd-app .nm{min-width:0}
+#hall-espn.sd-app .nm.r{text-align:right}
+#hall-espn.sd-app .nm>a,#hall-espn.sd-app .nm>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.2px;font-weight:500;line-height:15px;color:#fff}
+#hall-espn.sd-app .nm small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.2px;line-height:12px;color:#a1a2a3}
+#hall-espn.sd-app .nm small i{font-style:normal;margin:0 3px}
+#hall-espn.sd-app .ap-wp{display:flex;align-items:center;height:24px;margin:3.3px 0 -2.7px;padding:0 12.3px;font-size:11.2px;line-height:14px;color:#fff}
+#hall-espn.sd-app .ap-wp .h{flex:1 1 0;display:flex;align-items:center;min-width:0}
+#hall-espn.sd-app .ap-wp .h span{letter-spacing:.3px}
+#hall-espn.sd-app .ap-wp .bar{flex:1;height:6px;margin:0 18.3px 0 4.1px;border-radius:3px;background:#3a3b3c;overflow:hidden}
+#hall-espn.sd-app .ap-wp .h.r .bar{margin:0 4.4px 0 18.3px}
+#hall-espn.sd-app .ap-wp .bar u{display:block;height:100%;border-radius:3px;background:#41f235}
+#hall-espn.sd-app .ap-wp .h.r .bar u{margin-left:auto}
+#hall-espn.sd-app .ap-wp .pill{flex:none;display:flex;align-items:center;justify-content:center;width:83px;height:24px;padding-bottom:1.4px;border-radius:12px;background:#588ff5;font-size:13.2px;font-weight:600;line-height:16px;color:#101113}
+/* the two lineups facing each other, the slot between them */
+#hall-espn.sd-app .ap-ml{margin-top:12px;border-top:var(--ap-hl) solid #3a3b3c}
+#hall-espn.sd-app .ap-ml .ap-band{margin-bottom:4px;border-top:var(--ap-hl) solid #3a3b3c}
+#hall-espn.sd-app .ap-mr{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);height:50px;margin-bottom:4px}
+#hall-espn.sd-app .ap-mr>.sd{display:flex;align-items:center;box-sizing:border-box;min-width:0;padding:0 8.7px 0 18.3px;background:#1d1e1f}
+#hall-espn.sd-app .ap-mr>.sd.r{flex-direction:row-reverse;padding:0 17.7px 0 8.4px}
+#hall-espn.sd-app .ap-pc{flex:1;min-width:0}
+#hall-espn.sd-app .sd.r .ap-pc{text-align:right}
+#hall-espn.sd-app .sd.r .n{justify-content:flex-end}
+#hall-espn.sd-app .ap-mr .n{line-height:15.4px}
+#hall-espn.sd-app .ap-mr .sd.fin .n,#hall-espn.sd-app .ap-mr .sd.e .n{color:#a1a2a3}
+#hall-espn.sd-app .ap-mr .pt{flex:none;min-width:34px;margin-left:6px;text-align:right}
+#hall-espn.sd-app .sd.r .pt{margin:0 6px 0 0;text-align:left}
+#hall-espn.sd-app .ap-mr .pt b{display:block;font-size:13.2px;font-weight:600;line-height:15.4px;color:#fff}
+#hall-espn.sd-app .ap-mr .pt small{display:block;font-size:11.2px;line-height:13.4px;color:#a1a2a3}
+#hall-espn.sd-app .ap-mr>.sl{display:grid;place-items:center;font-size:11.5px;font-weight:700;line-height:14px;color:#a1a2a3}
+#hall-espn.sd-app .ap-mr>.sl.ap-sm{font-size:9px;letter-spacing:-.1px}
+/* League Scores: a card a game */
+#hall-espn.sd-app .ap-gm{display:block;margin-top:6px;padding:10px 0 11px;background:#1d1e1f;color:inherit}
+#hall-espn.sd-app a.ap-gm:hover{text-decoration:none}
+#hall-espn.sd-app .ap-gm .sc{align-items:center}
+#hall-espn.sd-app .ap-gm .sc b{margin-top:0;font-size:26px;line-height:26px}
+#hall-espn.sd-app .ap-gm .nms{margin-top:6px}
+/* the long buttons: Standings, Scoreboard, Playoffs */
+#hall-espn.sd-app .ap-seg{display:flex;height:32px;margin:16px 16px 8px;border-radius:16px;background:#48494a}
+#hall-espn.sd-app .ap-seg.wk{margin:10px 16px 0}
+#hall-espn.sd-app .ap-seg a{flex:1;display:flex;align-items:center;justify-content:center;border-radius:16px;font-size:12.2px;font-weight:500;line-height:16px;color:#fff}
+#hall-espn.sd-app .ap-seg a:hover{text-decoration:none}
+#hall-espn.sd-app .ap-seg a[aria-current]{background:#101113;box-shadow:2px 0 6px rgba(0,0,0,.3)}
+/* League: the league's name over the round buttons */
+#hall-espn.sd-app .ap-lg{margin-top:8px;padding:20.4px 0 15.8px}
+#hall-espn.sd-app .ap-lg h2{--ap-w:62.5%;margin:0 16.5px;padding-bottom:12.6px;border-bottom:1px dotted #3a3b3c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15.4px/18px var(--ap-cond);letter-spacing:0;text-transform:uppercase;color:#fff}
+#hall-espn.sd-app .ap-circ{display:flex;gap:16.3px;margin-top:11.7px;padding:0 24.3px;overflow-x:auto;scrollbar-width:none}
+#hall-espn.sd-app .ap-circ a{flex:none;width:56px;color:#a1a2a3;text-align:center}
+#hall-espn.sd-app .ap-circ a:hover{text-decoration:none}
+#hall-espn.sd-app .ap-circ i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#414243;color:#fff}
+#hall-espn.sd-app .ap-circ i svg{width:32px;height:32px;stroke-width:1.05}
+#hall-espn.sd-app .ap-circ span{display:block;margin:8.2px -9px 0;font-size:11px;font-weight:700;line-height:12px;letter-spacing:-.2px}
+#hall-espn.sd-app .ap-circ a[aria-current] i{box-shadow:inset 0 0 0 2px #fff}
+#hall-espn.sd-app .ap-circ a[aria-current]{color:#fff}
+/* Standings: a table a division */
+#hall-espn.sd-app .ap-st{padding:0;overflow:hidden}
+/* the number columns are the app's widths on a 402pt phone and close up on a narrower one, so the team names keep their room */
+#hall-espn.sd-app .ap-tb .th,#hall-espn.sd-app .ap-tb .tr{--ap-n:max(0px,402px - 100vw);display:grid;grid-template-columns:18px 10px 28px minmax(0,1fr) max(52px,71px - var(--ap-n)*.5) max(44px,54px - var(--ap-n)*.25) max(40px,54px - var(--ap-n)*.25);align-items:center;padding:0 33.7px 0 10px}
+#hall-espn.sd-app .ap-tb .th{box-sizing:content-box;height:23px;border-block:var(--ap-hl) solid #3a3b3c;background:#1d1e1f;font-size:11.3px;font-weight:700;line-height:14px;letter-spacing:0;text-transform:uppercase;color:#fff}
+#hall-espn.sd-app .ap-tb .th span:first-child{grid-column:1/5;padding-left:.7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hall-espn.sd-app .ap-tb .th span+span,#hall-espn.sd-app .ap-tb .v{text-align:right}
+#hall-espn.sd-app .ap-tb .tr{height:46px;background:#252627}
+#hall-espn.sd-app .ap-tb .tr:nth-child(odd){background:#1d1e1f}
+#hall-espn.sd-app .ap-tb .tr.me{background:#212730}
+/* the clinch mark and the rank are one centred group, so a longer mark pushes the rank right as it does in the app */
+#hall-espn.sd-app .ap-tb .cr{grid-column:1/3;position:relative;left:.8px;display:flex;justify-content:center;gap:5.2px;margin-bottom:2.4px;white-space:nowrap;font-size:13.2px;line-height:16px}
+#hall-espn.sd-app .ap-tb .cr i{font-style:normal;color:#a1a2a3}
+#hall-espn.sd-app .ap-tb .cr b{font-weight:400;color:#fff}
+#hall-espn.sd-app .ap-tb .sd-lg{margin-left:4px}
+#hall-espn.sd-app .ap-tb .tm{min-width:0;margin-bottom:1px;padding-left:10.5px}
+#hall-espn.sd-app .ap-tb .tm a{display:block;margin-right:-8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.2px;font-weight:500;line-height:17px;letter-spacing:.1px;color:#588ff5}
+#hall-espn.sd-app .ap-tb .tm a.uc{letter-spacing:.65px}
+#hall-espn.sd-app .ap-tb .tm small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.2px;line-height:14.4px;color:#a1a2a3}
+#hall-espn.sd-app .ap-tb .v{font-size:13.2px;font-weight:300;line-height:16px;color:#a1a2a3}
+#hall-espn.sd-app .ap-tb .v{margin-bottom:2.4px}
+#hall-espn.sd-app .nm>:is(a,span):not(.uc){letter-spacing:.07px}
+#hall-espn.sd-app .uc{letter-spacing:.65px}
+#hall-espn.sd-app .nm.r .uc{margin-right:-.65px}
+#hall-espn.sd-app :is(.ap-hd p,.nm small,.ap-tb .tm small){letter-spacing:-.2px}
+#hall-espn.sd-app .ap-st .gl{margin:0;padding:12px 16px 14px;border-top:var(--ap-hl) solid #3a3b3c;font-size:11.2px;line-height:15px;color:#a1a2a3}
+#hall-espn.sd-app .ap-st .gl b{margin-right:3px;color:#fff}
+#hall-espn.sd-app .ap-st .gl i{font-style:normal;margin:0 5px}
+/* Players: the search and filters, then the list */
+#hall-espn.sd-app .ap-flt{padding:12px 16px;background:#252627;border-bottom:var(--ap-hl) solid #3a3b3c}
+#hall-espn.sd-app .ap-flt .sd-q{width:100%;margin-bottom:10px}
+#hall-espn.sd-app .ap-flt .sd-q svg{top:9px;left:12px}
+#hall-espn.sd-app .ap-flt .sd-q input{height:34px;padding-left:36px;border-color:#3b3b3b;border-radius:17px;background:#000;color:#fff}
 #hall-espn.sd-app .ap-flt .sd-fl{margin:0}
-#hall-espn.sd-app .ap-pl{padding:0;overflow:hidden}
-#hall-espn.sd-app .ap-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 12px 12px}
-#hall-espn.sd-app .ap-ch h3{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:19px;line-height:24px}
-#hall-espn.sd-app .ap-lh{display:grid;grid-template-columns:minmax(0,1fr) 52px 40px;gap:6px;padding:8px 12px;border-block:1px solid #303133;font-size:12px;font-weight:700;line-height:16px;text-transform:uppercase;color:#a1a2a3}
+#hall-espn.sd-app .ap-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#1d1e1f}
+#hall-espn.sd-app .ap-ch h3{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15.4px;line-height:18px}
+#hall-espn.sd-app .ap-ch .ap-btn{flex:none}
+#hall-espn.sd-app .ap-lh{display:grid;grid-template-columns:minmax(0,1fr) 46px 36px;gap:6px;align-items:center;box-sizing:content-box;height:30px;padding:0 17px 0 16.7px;background:#1d1e1f;border-block:var(--ap-hl) solid #3a3b3c;font-size:11.3px;font-weight:700;line-height:14px;letter-spacing:0;text-transform:uppercase;color:#fff}
 #hall-espn.sd-app .ap-lh span+span{text-align:right}
-#hall-espn.sd-app .ap-row.ap-pr{gap:6px;min-height:64px;margin:0}
-#hall-espn.sd-app .ap-row.ap-pr .hs{margin-right:2px}
-#hall-espn.sd-app .ap-row.ap-pr .s{font-size:12px;line-height:16px}
-#hall-espn.sd-app .ap-row.ap-pr .s i{margin:0 4px}
-#hall-espn.sd-app .ap-row.ap-pr:nth-child(odd){background:#232425}
-#hall-espn.sd-app .ap-row .ap-num{flex:none;width:52px;text-align:right;font-size:14px;line-height:18px;color:#a1a2a3}
-#hall-espn.sd-app .ap-row .ap-num+.ap-num{width:40px}
-#hall-espn.sd-app .ap-row .ap-num b{font-weight:600;color:#fff}
-#hall-espn.sd-app .ap-pl .sd-pg{margin:14px 0}
-#hall-espn.sd-app .ap-pl .sd-none{margin:12px}
+#hall-espn.sd-app .ap-row .ap-num{flex:none;width:46px;margin-left:6px;text-align:right;font-size:13.2px;font-weight:300;line-height:16px;color:#a1a2a3}
+#hall-espn.sd-app .ap-row .ap-num+.ap-num{width:36px}
+#hall-espn.sd-app .ap-row .ap-num b{font-weight:400;color:#fff}
+#hall-espn.sd-app .ap-pl .sd-pg{margin:0;padding:14px 0;background:#1d1e1f}
 /* ESPN-site pieces that show inside the dark cards */
 #hall-espn.sd-app .sd-pg .ar{background:#000}
 #hall-espn.sd-app .sd-b1 .sd-strip{display:none}
 #hall-espn.sd-app .sd-e td[rowspan]{background:var(--e-card)}
-#hall-espn.sd-app .ap-note .sd-note{margin:16px 14px 0;padding:0;border-radius:0;background:none;font-size:12px;line-height:16px;font-weight:400;color:#a1a2a3}
-/* the team switcher drops from the top bar as one full-width list */
-#hall-espn.sd-app .sd-menu{left:0!important;right:0;max-width:none;max-height:calc(100vh - 60px);padding:10px 0 8px;border:0;border-radius:0 0 14px 14px;background:#1d1e1f;box-shadow:0 18px 30px rgba(0,0,0,.6)}
-#hall-espn.sd-app .sd-menu>p{margin:0 0 6px;padding:0 16px;font-size:12px;line-height:16px;color:#a1a2a3}
+#hall-espn.sd-app .ap-note .sd-note{margin:16px 16px 0;padding:0;border-radius:0;background:none;font-size:11.2px;line-height:15px;font-weight:400;color:#a1a2a3}
+/* the menu under the team's name: the seasons, then which team is My Team, as one full-width list */
+#hall-espn.sd-app .sd-menu{left:0!important;right:0;max-width:none;max-height:calc(100vh - 60px);padding:12px 0 8px;border:0;border-radius:0 0 12px 12px;background:#1d1e1f;box-shadow:0 18px 30px rgba(0,0,0,.6)}
+#hall-espn.sd-app .sd-menu>p{margin:0 0 8px;padding:0 16px;font-size:11px;font-weight:700;line-height:14px;color:#a1a2a3}
 #hall-espn.sd-app .sd-menu>div{flex:1 1 100%;min-width:0}
 #hall-espn.sd-app .sd-menu>div+div{border-left:0}
-#hall-espn.sd-app .sd-menu :is(a,button){min-height:50px;padding:5px 16px 5px 13px;font-size:16px;line-height:20px;white-space:normal;color:#fff}
+#hall-espn.sd-app .sd-menu :is(a,button){min-height:46px;padding:5px 16px 5px 13px;font-size:13.2px;line-height:17px;white-space:normal;color:#fff}
 #hall-espn.sd-app .sd-menu :is(a,button):is(:hover,:focus-visible){background:#252627;color:#fff}
-#hall-espn.sd-app .sd-menu .tm small{font-size:12px;line-height:16px;color:#a1a2a3}
+#hall-espn.sd-app .sd-menu .tm small{font-size:11.2px;line-height:14px;color:#a1a2a3}
 #hall-espn.sd-app .sd-menu .tm>span:last-child{max-width:none}
+#hall-espn.sd-app .sd-menu .yrs{flex:1 1 100%;display:flex;gap:8px;box-sizing:border-box;min-width:0;margin-bottom:12px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+#hall-espn.sd-app .sd-menu .yrs a{flex:none;display:flex;align-items:center;box-sizing:border-box;width:auto;min-height:0;height:32px;padding:0 13px;border:1px solid #3b3b3b;border-radius:16px;background:#000;font-size:11px;font-weight:700;line-height:16px;color:#a2a2a2}
+#hall-espn.sd-app .sd-menu .yrs a[aria-current]{padding:0 12px;border:2px solid #fff;background:#2b2c2d;color:#fff}
 /* behind the app's black bar when a phone pulls the page down */
 html.espn-on:has(#hall-espn.sd-app),html.espn-on:has(#hall-espn.sd-app) body{background:#000}
 /* ---------- /SEASON DESK ---------- */
@@ -7460,10 +7557,11 @@ function sdMenuHTML(D,k){const y=D.y,me=sdMine(D);
   const v=k==="teams"?ts.filter(t=>t!==me).map(t=>`<a role="menuitem" class="tm" href="${sdHash(y,"teams",t.id)}"${SD.tab==="teams"&&+SD.arg[0]===t.id?' aria-current="page"':""}>${row(t)}</a>`)
     :ts.map(t=>`<button type="button" role="menuitem" class="tm" data-mine="${t.id}"${t===me?' aria-current="true"':""}>${row(t)}</button>`);
   const h=v.length>6?Math.ceil(v.length/2):v.length;
-  return `${k==="mine"?"<p>My Team is</p>":""}<div>${v.slice(0,h).join("")}</div>${v.length>h?`<div>${v.slice(h).join("")}</div>`:""}`}
+  const yrs=k==="mine"&&sdPhone()?`<p>Season</p><nav class="yrs" aria-label="Season">${SD_YEARS.slice().reverse().map(x=>`<a role="menuitem" href="${sdHash(x,SD.tab,["league","players","standings"].includes(SD.tab)?SD.arg[0]:null)}"${x===y?' aria-current="true"':""}>${x}</a>`).join("")}</nav>`:"";
+  return `${yrs}${k==="mine"?"<p>My Team is</p>":""}<div>${v.slice(0,h).join("")}</div>${v.length>h?`<div>${v.slice(h).join("")}</div>`:""}`}
 function sdChrome(D){const y=SD.y,ball=`<svg aria-hidden="true"><use href="#flamingoBall"/></svg>`,keep=["league","players","standings"].includes(SD.tab)?SD.arg[0]:null,me=D&&sdMine(D);
   sdMenuClose();
-  const app=sdPhone();$("#hall-espn").classList.toggle("sd-app",app);     // a phone gets the app's bars in place of the site's
+  const app=sdPhone();$("#hall-espn").classList.toggle("sd-app",app);$("#hall-espn").classList.toggle("ap-nw",app&&!sdFwOk());     // a phone gets the app's bars in place of the site's
   if(app){$("#sdBar").innerHTML=sdChromeM(D)+(D?sdChipsM(D):"");$("#sdNoteBox").innerHTML="";const box=$("#sdBar .ap-chips"),cur=box?.querySelector(".ch[aria-current]");
     if(cur&&cur.getBoundingClientRect().right>box.getBoundingClientRect().right-8)sdCenter("#sdBar .ap-chips");return}
   $("#sdBar").innerHTML=`<div class="sd-top"><div class="sd-bar"><div><a class="sd-logo" href="#home" title="The Flamingo Men, home">${SD_LOGO}</a>
@@ -7481,7 +7579,7 @@ function sdCenter(sel){const box=$(sel),cur=box?.querySelector("[aria-current]")
 function sdNote(D){const y=D.y;
   if(D.live)return `<p class="sd-note">You are viewing a saved copy of the ${y} season, taken from ESPN${D.saved?` on ${new Date(D.saved).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}`:""} through NFL Week ${D.status.latest}.</p>`;
   return `<p class="sd-note">You are currently viewing league history pages from the ${y} season. <a href="${sdHash(SD_NOW,"league")}">Click here to return to the ${SD_NOW} League Office</a></p>`}
-function sdRender(){const D=SD.D;if(!D)return;sdChrome(D);$("#sdView").innerHTML=sdViewHTML(D)+(sdPhone()?`<div class="ap-note">${sdNote(D)}</div>`:"");sdCenter("#sdView .sd-strip")}
+function sdRender(){const D=SD.D;if(!D)return;sdChrome(D);$("#sdView").innerHTML=sdViewHTML(D)+(sdPhone()?`<div class="ap-note">${sdNote(D)}</div>`:"");sdCenter("#sdView .sd-strip");sdCenter("#sdView .ap-circ")}
 // a page's first card: ESPN's green bar, the page title, the league's name beside it, and whatever sits at the right
 function sdPanel(D,title,html,right){return `<div class="sd-panel g">${title?`<div class="sd-title"><h2>${title}</h2><span>${esc(D.name)}</span>${right?`<div class="rt">${right}</div>`:""}</div>`:""}${html}</div>`}
 function sdViewHTML(D){if(sdPhone()){const m=sdViewM(D);if(m!=null)return m}
@@ -8016,135 +8114,225 @@ function sdStandings(D,a){const fin=D.status.done&&D.teams.some(t=>t.fin),view=a
     <tbody>${ts.map(t=>{const x=st.R[t.id];return `<tr><td>${rk(t)}</td>${tm(t)}<td class="b">${sdF2(x.pf)}</td><td>${sdF2(x.pa)}</td><td>${r3(x.d)}</td><td>${r3(x.h)}</td><td>${r3(x.a)}</td><td>${x.stk}</td><td>${t.tc[0]}</td></tr>`}).join("")}</tbody></table></div>`,pick)}
 /* ----- the phone version: laid out like the ESPN Fantasy app ----- */
 // Kyle, 2026-12-21: "The phone version should look identical to the ESPN app for iphone. Almost identical (this is a parody of theres)".
-// On a phone (640px or narrower) the tab follows the app's App Store screens: a black bar with the team's name, four tabs
-// (Roster, Matchup, Players, League), a strip of chips under them, dark cards, and rows of players in place of wide tables.
-// The colors and sizes were measured from those screens. Pages the app has no screen for keep their ESPN-site tables inside the
-// dark cards. No ESPN logo, artwork or typeface is used, and the fan-made note stays at the foot of the page.
+// Kyle, 2026-12-22, with three screenshots of the app on his iPhone (Roster, Matchup, League): "It's too zoomed in on the iPhone
+// and doesn't perfectly match. See screenshots of what it actually looks like."
+// So on a phone (640px or narrower) each screen follows those screenshots, and every size is the app's own, measured from them
+// in points (a CSS pixel each): the black bar and four tabs with a green line under the open one; Roster (the team line, a row
+// of shortcut cards, the week between two arrows, two outlined buttons, 60px player rows with a slot pill); Matchup (the chip
+// strip, both scores over the names and the win bars, the two lineups facing each other); League (the league's name over round
+// shortcut buttons, then Standings / Scoreboard / Playoffs with a table a division). Players uses the same sizes. Pages the app
+// has no screen for keep their ESPN-site tables inside the dark cards. What the app has and a saved copy cannot (setting a
+// lineup, claims, chat, news, the win-probability chart, its recap banner) is left out or swapped for a page that exists here.
+// No ESPN logo, artwork or typeface is used, and the fan-made note stays at the foot of the page.
 const sdPhone=()=>matchMedia("(max-width:640px)").matches;
-const SD_MTABS=[["team","Roster",["team","teams"]],["fantasycast","Matchup",["fantasycast","scoreboard"]],["players","Players",["players"]],["league","League",["league","standings"]]];
-const SD_MSLOT={20:"BE",21:"IR"},sdSlotM=s=>SD_MSLOT[s]??SD_SLOT[s]??"";
-const SD_MCARET=`<svg class="car" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="currentColor"/></svg>`;
-const SD_MSCORES=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 5.5v13M6.5 10.2h2.6M14.9 10.2h2.6M6.5 13.8h2.6M14.9 13.8h2.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+// The app's lettering is narrow. A phone's own font can be narrowed to match, where the browser allows it; this finds out
+// once, by measuring a line of type at full width and again at three quarters.
+let sdFw=null;
+const sdFwOk=()=>{if(sdFw==null){const s=document.createElement("span");s.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;font:500 40px system-ui";s.textContent="Flamingo Football 127.24";
+  document.body.appendChild(s);const w=s.offsetWidth;s.style.fontStretch="75%";sdFw=s.offsetWidth<w*.95;s.remove()}return sdFw};
+const SD_MCHV=d=>`<svg viewBox="0 0 9 16" aria-hidden="true"><path d="${d<0?"M8 .8 .9 8 8 15.2":"M1 .8 8.1 8 1 15.2"}" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const SD_MTABS=[["team","Roster",["team","teams"]],["fantasycast","Matchup",["fantasycast","scoreboard"]],["players","Players",["players"]],["standings","League",["league","standings"]]];
+const SD_MSLOT={20:"Bench",21:"IR"},sdSlotM=s=>SD_MSLOT[s]??SD_SLOT[s]??"",sdSlotS=s=>s===20?"BE":sdSlotM(s);
+const SD_MCARET=`<svg class="car" viewBox="0 0 10 5" aria-hidden="true"><path d="M0 0h10L5 5z" fill="currentColor"/></svg>`;
+const SD_MDOWN=`<svg class="dn" viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// the league's own mark for the top bar: a flamingo-pink shield with the F of the FLAMINGOS wordmark
+const SD_MSHIELD=`<svg class="shd" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3h19v8.6c0 4.9-3.8 8.1-9.5 9.9-5.7-1.8-9.5-5-9.5-9.9z" fill="#ff7fa0"/><path d="M4.9 5.3h14.2v6.2c0 3.6-2.8 6-7.1 7.5-4.3-1.5-7.1-3.9-7.1-7.5z" fill="#14151a"/><path d="M9.6 15.8V8h5.6M9.6 11.8h4.2" fill="none" stroke="#fff" stroke-width="2.2"/></svg>`;
+const SD_MBELL=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-3.3 0-5.6 2.4-5.6 5.8v4.2L4.6 16.6v1.2h14.8v-1.2l-1.8-3.4V9c0-3.4-2.3-5.8-5.6-5.8zM9.8 19.4a2.2 2.2 0 0 0 4.4 0z" fill="currentColor"/></svg>`;
+// plain line icons, drawn here
+const SD_MI={info:`<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.3"/>`,
+  cal:`<rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 9.3h17M8 3v4M16 3v4M7.6 12.6h1.6M11.2 12.6h1.6M14.8 12.6h1.6M7.6 16h1.6M11.2 16h1.6M14.8 16h1.6"/>`,
+  clock:`<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.6 2.1"/>`,
+  draft:`<rect x="5" y="4.5" width="14" height="16" rx="1"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/>`,
+  people:`<circle cx="9" cy="9" r="3.2"/><path d="M3 19.5c.4-3.4 2.6-5.2 6-5.2s5.6 1.8 6 5.2M15.5 6.2a3 3 0 0 1 0 5.6M17.5 14.6c2 .6 3.2 2.2 3.5 4.9"/>`,
+  list:`<path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11M4.5 6.5h.3M4.5 12h.3M4.5 17.5h.3"/>`,
+  swap:`<path d="M4 8.5h14.5L15 5M20 15.5H5.5L9 19"/>`,
+  cup:`<path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0zM7.5 5.5h-3c0 3 1.2 4.6 3.4 5M16.5 5.5h3c0 3-1.2 4.6-3.4 5M12 13.5V17M8.5 20h7M9.5 17h5"/>`,
+  home:`<path d="M4 11.5 12 4.5l8 7M6.5 10v9.5h11V10M10 19.5v-5h4v5"/>`,
+  chat:`<path d="M4.5 5.5h15V16h-8l-4 3.5V16h-3z"/>`,
+  mail:`<rect x="3.5" y="6" width="17" height="12" rx="1"/><path d="m4 7 8 6 8-6"/>`,
+  chart:`<path d="M4 19.5h16M7.5 16v-4M12 16V7.5M16.5 16v-6"/>`,
+  score:`<rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M12 5.5v13M6.5 10.2h2.6M14.9 10.2h2.6M6.5 13.8h2.6M14.9 13.8h2.6"/>`};
+const sdIc=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SD_MI[k]}</svg>`;
 // "J. Allen", the way the app shortens a name; a team defense keeps its name
 const sdNmS=n=>{if(!n||/D\/ST$/.test(n))return n||"";const i=n.indexOf(" ");return i<1?n:n[0]+". "+n.slice(i+1)};
 const sdPnM=n=>n?`<span class="pl" data-pl="${esc(n)}" role="button" tabindex="0">${esc(sdNmS(n))}</span>`:"";
-const sdMpM=(D,mp)=>mp<=D.reg?`Week ${(D.mps[mp]||[mp])[0]}`:`Playoff Round ${mp-D.reg}`;
+const sdMpM=(D,mp)=>mp<=D.reg?`Week ${(D.mps[mp]||[mp])[0]}`:`Round ${mp-D.reg}`;
+const sdUc=n=>n&&n===n.toUpperCase()&&/[A-Z]/.test(n)?' class="uc"':"";      // a name all in capitals is set a touch wider, as the app's capitals are
+const sdNm18=n=>n.length>18?n.slice(0,15)+"...":n;      // the app's standings cut a team name longer than 18 letters to 15 and three dots
+const sdRecS=x=>`${x.w}-${x.l}${x.tie?"-"+x.tie:""}`;
 const sdStkM=x=>x&&x.res.length?`<em class="${x.stk[0]==="W"?"up":x.stk[0]==="L"?"dn":""}">(${x.stk})</em>`:"";
-// the player's NFL game that week on one line: "@Buf, W 35-31"
-const sdGmM=(D,pt,w)=>{const o=sdOppE(D,pt,w);return o==="--"?"":o==="*BYE*"?"Bye":`${o}, ${sdStatusE(D,pt,w)}`};
-// a short stat line under a player's name, from the numbers src/desk.py keeps: "23/31, 250 YDS, 2 TD"
-function sdLineM(pos,l){if(!l||!l.length)return "";const g=i=>l[i]||0,o=[],td=n=>n?`, ${n>1?n+" ":""}TD`:"";
+const sdTWk=(D,t,w)=>sdMine(D)===t?sdHash(D.y,"team",w):sdHash(D.y,"teams",t.id,w);
+// the NFL team's small logo beside a name, as the app shows it; the letters stand in if the picture does not load
+const sdNflLg=(D,pt)=>{const a=sdNfl(D,pt);return a==="FA"?"":`<img class="ap-nl" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/nfl/500-dark/${a.toLowerCase()}.png&h=40&w=40" alt="${a}" loading="lazy" onerror="this.replaceWith(this.alt)">`};
+const SD_INJT={Q:"QUES",D:"DOUB",O:"OUT",IR:"IR",SSPD:"SUSP",DTD:"DTD"};
+const sdFaceM=(name,pid,inj)=>`<span class="hs">${faceHTML(name,pid)}${inj?`<i class="ap-tag">${SD_INJT[inj]||inj}</i>`:""}</span>`;
+// the player's NFL game that week as the app writes it. Played: "CHI 34-28 Final", his team's points first. Not yet: the
+// kickoff and the opponent, with where that defense ranks against his position
+function sdGmA(D,pt,w,pos){const g=sdGameOf(D,pt,w);if(g==null)return null;if(g===0)return {bye:1};
+  const aw=g[0]===pt,o=aw?g[1]:g[0],opp=(aw?"@":"")+sdNfl(D,o).toUpperCase();
+  if(g.length<5)return {opp,rk:D.oprk?.[pos]?.[o]||0,when:new Date(g[2]*1000).toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"}).replace(",","")};
+  return {opp,fin:`${aw?g[3]:g[4]}-${aw?g[4]:g[3]} Final`}}
+const sdGmHTML=G=>!G?"":G.bye?"BYE":G.fin?`${G.opp} ${G.fin}`:`${G.when} <em class="${G.rk&&G.rk<=10?"dn":G.rk>=23?"up":""}">${G.opp}${G.rk?` (${sdOrd(G.rk)})`:""}</em>`;
+// the short stat line under a player's game, in the app's words: "296 YDS, 4 TD, INT", "70 YDS, TD", "3 REC, 21 YDS", "391 YDS, 2 TOT TD"
+function sdLineA(pos,l){if(!l||!l.length)return "";const g=i=>l[i]||0,o=[],n=(v,w)=>v>1?`${v} ${w}`:w;
   if(pos===5){if(g(2))o.push(`${g(1)}/${g(2)} FG`);if(g(4))o.push(`${g(3)}/${g(4)} XP`);return o.join(", ")}
-  if(pos===16){o.push(`${g(5)} PA`);if(g(1))o.push(`${g(1)} SCK`);if(g(2))o.push(`${g(2)} INT`);if(g(3))o.push(`${g(3)} FR`);if(g(4))o.push(`${g(4)} TD`);return o.join(", ")}
-  if(g(1))o.push(`${g(2)}/${g(1)}, ${g(3)} YDS${td(g(4))}${g(5)?`, ${g(5)} INT`:""}`);
-  if(g(6))o.push(`${g(6)} CAR, ${g(7)} YDS${td(g(8))}`);
-  if(g(9)||g(11))o.push(`${g(9)} REC, ${g(11)} YDS${td(g(12))}`);
-  return o.slice(0,2).join(", ")}
+  if(pos===16){o.push(`${g(5)} PA`);if(g(1))o.push(n(g(1),"SCK"));if(g(2))o.push(n(g(2),"INT"));if(g(3))o.push(n(g(3),"FR"));if(g(4))o.push(n(g(4),"TD"));return o.join(", ")}
+  const own=pos===1?g(4):pos===2?g(8):g(12),tot=g(4)+g(8)+g(12);
+  if(pos===1)o.push(`${g(3)} YDS`);else if(pos===2)o.push(`${g(7)} YDS`);else o.push(`${g(9)} REC`,`${g(11)} YDS`);
+  if(tot)o.push(tot===1?"TD":tot===own?`${tot} TD`:`${tot} TOT TD`);
+  if(pos===1&&g(5))o.push(n(g(5),"INT"));
+  return o.join(", ")}
 // which matchup period and game the Matchup tab is on (the same choices the Scoreboard and FantasyCast pages make)
 function sdMuCtx(D){const a=SD.arg,has=m=>D.G.some(g=>g.mp===m&&g.a!=null),c0=D.live?Math.min(D.status.mp||D.lastMp,D.lastMp):D.lastMp;
   if(SD.tab==="scoreboard"){const G=a[1]!=null?D.G[+a[1]]:null;return G&&G.a!=null?{mp:G.mp,g:G}:{mp:D.allMp.includes(+a[0])?+a[0]:c0,g:null}}
   const mp=has(+a[0])?+a[0]:has(c0)?c0:D.allMp.filter(has).pop(),gs=D.G.filter(g=>g.mp===mp&&g.a!=null),me=sdMine(D),pick=D.G[+a[1]];
   return {mp,g:gs.length?(a[1]!=null&&pick&&pick.mp===mp&&pick.a!=null?pick:(me&&gs.find(x=>x.h===me.id||x.a===me.id))||gs[0]):null}}
-// the app's top: a black bar (back, the team's name with a caret, the season) and the four tabs
+// the app's top: a black bar (back, the league's shield and the team's name with a caret, two round buttons) and the four tabs.
+// The app's round buttons are alerts and chat; here they are the season and the league's recent moves.
 function sdChromeM(D){const y=SD.y,me=D&&sdMine(D),keep=["league","players","standings"].includes(SD.tab)?SD.arg[0]:null;
-  return `<div class="ap-bar"><a class="ap-back" href="#home" aria-label="Back to The Flamingo Men" title="Back to The Flamingo Men">${SD_CHEV(-1)}</a>
-    ${D?`<button type="button" class="ap-title" data-menu="mine" aria-haspopup="true" aria-expanded="false" title="Choose which team is My Team">${me?sdLogo(D,me,24):""}<span>${me?esc(me.n):"Pick my team"}</span>${SD_MCARET}</button>`:`<span class="ap-title"><span>Flamingo Football</span></span>`}
-    <label class="ap-year" title="Season"><select data-go="1" aria-label="Season">${SD_YEARS.slice().reverse().map(x=>`<option value="${sdHash(x,SD.tab,keep)}"${x===y?" selected":""}>${x}</option>`).join("")}</select></label></div>
+  return `<div class="ap-bar"><a class="ap-back" href="#home" aria-label="Back to The Flamingo Men" title="Back to The Flamingo Men">${SD_MCHV(-1)}</a>
+    ${D?`<button type="button" class="ap-title" data-menu="mine" aria-haspopup="true" aria-expanded="false" title="Choose the season and which team is My Team">${SD_MSHIELD}<span>${me?esc(me.n):"Pick my team"}</span>${SD_MCARET}</button>`:`<span class="ap-title">${SD_MSHIELD}<span>Flamingo Football</span></span>`}
+    <div class="ap-acts"><label class="ap-rnd" title="Season"><b>&rsquo;${String(y).slice(2)}</b><select data-go="1" aria-label="Season">${SD_YEARS.slice().reverse().map(x=>`<option value="${sdHash(x,SD.tab,keep)}"${x===y?" selected":""}>${x}</option>`).join("")}</select></label>
+      <a class="ap-rnd" href="${sdHash(y,"league","recentactivity")}" aria-label="Recent Activity" title="Recent Activity">${SD_MBELL}</a></div></div>
   <nav class="ap-tabs" aria-label="Season pages">${SD_MTABS.map(([k,l,on])=>`<a href="${sdHash(y,k)}"${on.includes(SD.tab)?' aria-current="page"':""}>${l}</a>`).join("")}</nav>`}
-// the strip of chips under the tabs: the teams on Roster, the week's games on Matchup, the page and positions on Players, the pages on League
-function sdChipsM(D){const y=D.y,me=sdMine(D),chip=(href,html,on)=>`<a class="ch" href="${href}"${on?' aria-current="true"':""}>${html}</a>`;
-  const sel=(label,opts)=>`<label class="ch sel"><select data-go="1" aria-label="${label}">${opts.map(([v,l,on,dis])=>`<option value="${v}"${on?" selected":""}${dis?" disabled":""}>${esc(l)}</option>`).join("")}</select></label>`;
+// the strip of chips under the tabs. Matchup: League Scores, then the week's games (my own first) and the teams on a bye.
+// Players: the page and the positions. Roster and League have none, as in the app.
+function sdChipsM(D){const y=D.y,me=sdMine(D),chip=(href,html,on,cls)=>`<a class="ch${cls?" "+cls:""}" href="${href}"${on?' aria-current="true"':""}>${html}</a>`;
   let v="";
-  if(SD.tab==="team"||SD.tab==="teams"){const cur=SD.tab==="team"?me:D.T[SD.arg[0]];
-    v=[me,...sdStand(D).rows.map(x=>x.t).filter(t=>t!==me)].filter(Boolean).map(t=>chip(sdTHref(D,t),`${sdLogo(D,t,22)}<span>${esc(t.ab||t.n)}</span>`,t===cur)).join("")}
-  else if(SD.tab==="scoreboard"||SD.tab==="fantasycast"){const {mp,g}=sdMuCtx(D),gs=D.G.filter(G=>G.mp===mp&&G.a!=null),has=m=>D.G.some(G=>G.mp===m&&G.a!=null);
-    v=sel("Matchups",D.allMp.map(m=>[sdHash(y,g?"fantasycast":"scoreboard",m),sdMpM(D,m),m===mp,!has(m)]))+chip(sdHash(y,"scoreboard",mp),`${SD_MSCORES}<span>League Scores</span>`,!g)+(gs.length?`<i class="bar"></i>`:"")
-      +gs.map(G=>chip(sdHash(y,"scoreboard",G.mp,G.i),G===g?`${sdLogo(D,D.T[G.a],24)}<i>vs</i>${sdLogo(D,D.T[G.h],24)}`:`${sdLogo(D,D.T[G.a],22)}<b>${sdF(sdTot(G,"a"))}</b><i>vs</i><b>${sdF(sdTot(G,"h"))}</b>${sdLogo(D,D.T[G.h],22)}`,G===g)).join("")}
+  if(SD.tab==="scoreboard"||SD.tab==="fantasycast"){const {mp,g}=sdMuCtx(D),all=D.G.filter(G=>G.mp===mp&&D.T[G.h]),mine=me&&all.find(G=>G.h===me.id||G.a===me.id),gs=mine?[mine,...all.filter(G=>G!==mine)]:all,wk=(D.mps[mp]||[])[0];
+    v=chip(sdHash(y,"scoreboard",mp),`${sdIc("score")}<span>League Scores</span>`,!g,"ls")+(gs.length?`<i class="bar"></i>`:"")
+      +gs.map(G=>G.a==null?chip(sdTWk(D,D.T[G.h],wk),`${sdLogo(D,D.T[G.h],18)}<span>BYE</span>`,false,"bye"):chip(sdHash(y,"scoreboard",G.mp,G.i),`${sdLogo(D,D.T[G.a],18)}<i>vs</i>${sdLogo(D,D.T[G.h],18)}`,G===g)).join("")}
   else if(SD.tab==="players"){const on=sdPlPage(SD.arg),P=SD.PL[y]?({add:1,leaders:2,projections:SD.arg[1]==="full"||SD.pview!=="season"?1:2,livedraftresults:1,addeddropped:1,playernews:1,pointsagainst:SD.PX[y]?.PA?3:0})[on]:0;
     const pos=P===3?[["1","QB"],["2","RB"],["3","WR"],["4","TE"],["5","K"],["16","D/ST"]].filter(o=>SD.PX[y].PA[o[0]]):P?SD_PKA:[],cur=P===3?(pos.some(o=>o[0]===SD.pa)?SD.pa:pos[0]?.[0]):SD.pos;
-    v=sel("Players page",SD_PLG.map(([s,l])=>[sdHash(y,"players",s),s==="add"?"Free Agents":l,s===on]))+(pos.length?`<i class="bar"></i>`+pos.map(([k,l])=>`<button type="button" class="ch" data-sd="set:${P===3?"pa":"pos"}:${k}"${cur===k?' aria-current="true"':""}>${l}</button>`).join(""):"")}
-  else{const st=SD.tab==="standings",on=st?null:sdLgPage(SD.arg);
-    v=chip(sdHash(y,"standings"),"Standings",st)+SD_LG.map(([s,l])=>chip(sdHash(y,"league",s),l,!st&&s===on)).join("")}
-  return `<div class="ap-chips">${v}</div>`}
+    const pages=SD_PLG.map(([s,l])=>[s,s==="add"?"Free Agents":l]);
+    v=`<label class="ch sel"><span>${pages.find(p=>p[0]===on)?.[1]||"Players"}</span>${SD_MDOWN}<select data-go="1" aria-label="Players page">${pages.map(([s,l])=>`<option value="${sdHash(y,"players",s)}"${s===on?" selected":""}>${l}</option>`).join("")}</select></label>`
+      +(pos.length?`<i class="bar"></i>`+pos.map(([k,l])=>`<button type="button" class="ch" data-sd="set:${P===3?"pa":"pos"}:${k}"${cur===k?' aria-current="true"':""}>${l}</button>`).join(""):"")}
+  return v?`<div class="ap-chips">${v}</div>`:""}
 const sdBandM=(l,r)=>`<div class="ap-band"><span>${l}</span>${r?`<span>${r}</span>`:""}</div>`;
-// a matchup the way the app's cards show one: both logos, the two scores in big figures, then each team's name, owner and record
-function sdGameM(D,g,o={}){const st=sdStand(D);
-  const side=(s,r)=>{const t=D.T[g[s]];if(!t)return {sc:`<div class="sc${r?" r":""}"><b>--</b></div>`,nm:`<div class="nm${r?" r":""}"><span>Bye</span></div>`};
-    const X=st.R[t.id],w=sdWL(g,s),lg=sdLogo(D,t,44),sc=g.a==null?"":`<b>${sdF(sdTot(g,s))}</b>`;
-    return {sc:`<div class="sc${r?" r":""}${w}">${r?sc+lg:lg+sc}</div>`,nm:`<div class="nm${r?" r":""}"><a href="${sdTHref(D,t)}">${esc(t.n)}</a><small>${esc(sdOwner(t))}<i>•</i>${sdRec(X)} ${sdStkM(X)}</small></div>`}};
-  const A=side("a"),B=side("h",1);
-  return `<div class="ap-g">${o.lab?`<div class="lab"><span>${o.lab}</span>${o.tag?`<em>${o.tag}</em>`:""}</div>`:""}<div class="scs">${A.sc}${B.sc}</div><div class="nms">${A.nm}${B.nm}</div>${o.btn?`<div class="ap-btns">${o.btn}</div>`:""}</div>`}
+// the row the app puts a week in: an arrow each side and the name between them (here the name also opens the full list)
+const sdNavM=(pv,nx,label,aria,opts)=>`<div class="ap-wk">${pv?`<a href="${pv}" aria-label="Previous">${SD_MCHV(-1)}</a>`:"<span></span>"}<label><span>${esc(label)}</span><select data-go="1" aria-label="${aria}">${opts.map(([v,l,on,dis])=>`<option value="${v}"${on?" selected":""}${dis?" disabled":""}>${esc(l)}</option>`).join("")}</select></label>${nx?`<a href="${nx}" aria-label="Next">${SD_MCHV(1)}</a>`:"<span></span>"}</div>`;
+// a matchup's head as the app draws it: each logo beside its score (the projection under it), then each team's name, owner,
+// record and streak. o.wp adds the win bars either side of their label, once the game is decided; o.link makes the whole
+// card open the matchup.
+function sdHeadM(D,g,o={}){const st=sdStand(D);
+  const side=(s,r)=>{const t=D.T[g[s]];if(!t)return {sc:`<div class="sc${r?" r":""} bye"><div><b>BYE</b></div></div>`,nm:`<div class="nm${r?" r":""}"></div>`};
+    const X=st.R[t.id],lg=sdLogo(D,t,o.sm?36:48),pj=o.proj?.(s),v=`<div><b>${g.a==null?"--":sdF(sdTot(g,s))}</b>${pj?`<small>${pj}</small>`:""}</div>`,nm=o.link?`<span${sdUc(t.n)}>${esc(t.n)}</span>`:`<a${sdUc(t.n)} href="${sdTHref(D,t)}">${esc(t.n)}</a>`;
+    return {sc:`<div class="sc${r?" r":""}">${r?v+lg:lg+v}</div>`,nm:`<div class="nm${r?" r":""}">${nm}<small>${esc(t.own?.[0]||sdOwner(t))}<i>•</i>${sdRecS(X)} ${sdStkM(X)}</small></div>`}};
+  const A=g.a==null?side("h"):side("a"),B=g.a==null?side("a",1):side("h",1),w=g.win==="UNDECIDED"||g.a==null?null:g.win==="TIE"?[50,50]:g.win==="AWAY"?[100,0]:[0,100];
+  const bar=(n,r)=>`<i class="bar${r?" r":""}"><u style="width:${n}%"></u></i>`;
+  return `${o.lab?`<div class="lab">${o.lab}</div>`:""}<div class="scs">${A.sc}${B.sc}</div><div class="nms">${A.nm}${B.nm}</div>`
+    +(o.wp&&w?`<div class="ap-wp"><div class="h"><span>${w[0]}%</span>${bar(w[0])}</div><span class="pill">Win Prob</span><div class="h r">${bar(w[1],1)}<span>${w[1]}%</span></div></div>`:"")}
 
-// Roster: the team's card, the week, then the lineup as rows (slot, face, name and game, points over projection)
+// Roster: the team line with its week's score, shortcut cards, the week, two buttons, then the lineup a row a player
 function sdTeamM(D,t,a,mine){const pre=mine?["team"]:["teams",t.id],W=D.status.latest,y=D.y;
   const cells=Array.from({length:D.status.final},(_,i)=>i+1).filter(w=>w<=W&&D.weeks[w]?.[t.id]);if(D.status.done&&cells.length)cells.push("off");
   const want=a[0]==="off"?"off":parseInt(a[0])||0,wk=cells.includes(want)?want:cells[cells.length-1],stats=a[1]==="stats"||a[1]==="season",off=wk==="off";
-  const H=(w,s)=>sdHash(y,...pre,w,s?"stats":null),nm=w=>w==="off"?"Offseason":"Week "+w;
+  const H=(w,s)=>sdHash(y,...pre,w,s?"stats":null);
+  const nm=w=>{if(w==="off")return "Offseason";const mp=D.wk2mp[w];return mp>D.reg?`Round ${mp-D.reg}${(D.mps[mp]||[]).length>1?`, Week ${w}`:""}`:`Week ${w}`};
   const x=sdStand(D).R[t.id],gs=D.G.filter(g=>(g.h===t.id||g.a===t.id)&&D.T[g.h]&&D.T[g.a]).sort((p,q)=>p.mp-q.mp);
   const g=wk&&!off?gs.find(G=>G.mp===D.wk2mp[wk]):gs.filter(G=>G.win!=="UNDECIDED").pop();
-  const head=`<div class="ap-card ap-th"><div class="top">${sdLogo(D,t,54)}<div><h2>${esc(t.n)}</h2><p>${esc(t.own.join(", ")||sdOwner(t))}</p><p>${sdRec(x)} ${sdStkM(x)}<i>•</i>${sdPlace(D,x)}</p></div></div>
-    ${g?sdGameM(D,g,{lab:off?"Last Matchup":esc(sdMpM(D,g.mp)),tag:g.tier==="WINNERS_BRACKET"&&g.mp===D.lastMp?"Championship":"",btn:`<a class="ap-btn" href="${sdHash(y,"scoreboard",g.mp,g.i)}">Matchup</a><a class="ap-btn" href="${sdHash(y,"scoreboard",g.mp)}">League Scores</a>`}):""}</div>`;
-  if(!wk)return head+`<div class="ap-card"><p class="sd-none">ESPN has no lineups saved for this team in ${y}.</p></div>`;
-  const ctl=`<div class="ap-ctl"><label class="ap-pill"><select data-go="1" aria-label="Pick a week">${cells.map(w=>`<option value="${H(w,stats)}"${w===wk?" selected":""}>${nm(w)}</option>`).join("")}</select></label>
-    <div class="ap-seg"><a href="${H(wk,0)}"${stats?"":' aria-current="true"'}>Lineup</a><a href="${H(wk,1)}"${stats?' aria-current="true"':""}>Season Stats</a></div></div>`;
-  if(stats)return head+ctl+`<div class="ap-card">${sdGroupT(D,t.id,wk,SD_SG,{off,res:1,ir:1})}</div>`;
-  const S=sdSlots(D,t.id,wk),sum=(v,i)=>v.reduce((n,o)=>n+(o.x?o.x.r[i]||0:0),0);
-  const row=o=>{const r=o.x?.r;if(!r)return `<div class="ap-row e"><span class="sl">${sdSlotM(o.s)}</span><span class="hs"></span><div class="ap-who"><div class="n">Empty</div></div><div class="pts"><b>--</b></div></div>`;
-    const p=sdP(D,r[0]),pos=p[1],pt=r[4]??p[2],inj=p[10]||"",line=off?"":sdLineM(pos,r[5]),gm=off?"":sdGmM(D,pt,wk);
-    return `<div class="ap-row"><span class="sl">${sdSlotM(o.s)}</span><span class="hs">${faceHTML(p[0],r[0])}</span><div class="ap-who"><div class="n">${sdPnM(p[0])}<i>${esc(sdNfl(D,pt))} ${SD_POS[pos]||""}${inj?` <b class="inj">${inj}</b>`:""}</i></div>
-      ${off?`<div class="s">${p[5]?`${SD_POS[pos]||"Pos"} Rank ${p[5]}`:""}${p[5]&&p[7]!=null?"<i>|</i>":""}${p[7]!=null?`Rostered ${sd1(p[7])}%`:""}</div>`:`${gm?`<div class="s">${esc(gm)}</div>`:""}${line?`<div class="s">${esc(line)}</div>`:""}`}</div>
-      <div class="pts">${off?`<b>${sdS(p[3])}</b><small>${sd1(p[4])} avg</small>`:`<b>${sdS(r[2])}</b><small>${sd1(r[3])} proj</small>`}</div></div>`};
-  return head+ctl+`<div class="ap-list">${sdBandM("Starters",off?`${y} Season`:"Week "+wk)}${S.st.map(row).join("")}
-    ${off?"":`<div class="ap-row tot"><span class="sl"></span><div class="ap-who"><div class="n">Total</div></div><div class="pts"><b>${sdS(sum(S.st,2))}</b><small>${sd1(sum(S.st,3))} proj</small></div></div>`}
-    ${S.bn.length?sdBandM("Bench")+S.bn.map(row).join(""):""}${S.ir.length?sdBandM("IR")+S.ir.map(row).join(""):""}</div>`}
+  const S=wk?sdSlots(D,t.id,wk):null,sum=(v,i)=>v.reduce((n,o)=>n+(o.x?o.x.r[i]||0:0),0),pk=D.draft?.picks?.find(q=>q[3]===t.id);
+  const qk=[[sdHash(y,"league","schedule",t.id),"cal","Schedule",sdPlace(D,x)],[sdHash(y,"league","recentactivity"),"swap","Transactions",`${t.tc?.[0]??0} Moves`],
+    [sdHash(y,"league","draftrecap"),"draft","Draft Recap",pk?`Round ${pk[1]}, Pick ${pk[2]}`:"All Picks"],[wk?H(wk,1):sdHash(y,"standings"),"chart","Season Stats",`${sdF(t.pf??x.pf)} PF`]]
+    .map(([h,ic,l,s])=>`<a href="${h}"><b>${sdIc(ic)}${l}</b><span>${s}</span></a>`).join("");
+  const head=`<div class="ap-hd"><div class="top">${sdLogo(D,t,36)}<div class="ap-tw"><h2><span>${esc(t.n)}</span>${wk?`<a class="inf" href="${H(wk,!stats)}" aria-label="${stats?"Lineup":"Season stats"}" title="${stats?"Lineup":"Season stats"}">${sdIc("info")}</a>`:""}</h2><p>${esc(t.own?.join(", ")||sdOwner(t))}<i>•</i>${sdRecS(x)}</p></div>
+    ${S?`<div class="ap-ts"><b>${off?sdS(t.pf??x.pf):sdS(sum(S.st,2))}</b><small>${off?"PF":sdS(D.pj?.[wk]?.[t.id]??sum(S.st,3))}</small></div>`:""}</div><div class="ap-qk">${qk}</div></div>`;
+  if(!wk)return head+`<p class="sd-none ap-none">ESPN has no lineups saved for this team in ${y}.</p>`;
+  const i=cells.indexOf(wk),nav=sdNavM(i>0?H(cells[i-1],stats):null,i<cells.length-1?H(cells[i+1],stats):null,nm(wk),"Pick a week",cells.map(w=>[H(w,stats),nm(w),w===wk]));
+  const two=`<div class="ap-two">${g?`<a class="ap-btn" href="${sdHash(y,"scoreboard",g.mp,g.i)}">Box Score</a>`:`<span class="ap-btn off">Box Score</span>`}<label class="ap-btn sel"><span>${stats?"Season Stats":"Matchup Stats"}</span>${SD_MDOWN}<select data-go="1" aria-label="Stats shown"><option value="${H(wk,0)}"${stats?"":" selected"}>Matchup Stats</option><option value="${H(wk,1)}"${stats?" selected":""}>Season Stats</option></select></label></div>`;
+  if(stats)return head+nav+two+`<div class="ap-card ap-in">${sdGroupT(D,t.id,wk,SD_SG,{off,res:1,ir:1})}</div>`;
+  const row=o=>{const r=o.x?.r,lab=sdSlotM(o.s),sl=`<span class="sl${lab.length>4?" ap-sm":""}">${lab}</span>`;
+    if(!r)return `<div class="ap-row e">${sl}<span class="hs"></span><div class="ap-who"><div class="n">Empty</div></div><div class="pts"><b>-</b></div></div>`;
+    const p=sdP(D,r[0]),pos=p[1],pt=r[4]??p[2],own=p[7]!=null?`${Math.round(p[7])}% Rost${p[6]!=null?`<i>|</i>${Math.round(p[6])}% Start`:""}`:"";
+    let l2,l3,top,bot;
+    if(off){l2=own;l3=p[5]?`${SD_POS[pos]||"Pos"} Rank ${p[5]}`:"";top=sdS(p[3]);bot=p[4]==null?"":sd1(p[4])}
+    else{const G=sdGmA(D,pt,wk,pos);
+      if(G?.fin){l2=`${G.opp} ${G.fin}`;l3=esc(sdLineA(pos,r[5]))}else if(G){l2=own;l3=sdGmHTML(G)}else{l2=own;l3=esc(sdLineA(pos,r[5]))}
+      top=(G&&!G.fin&&!r[2])||r[2]==null?"-":sdS(r[2]);bot=r[3]==null?"":sdS(r[3])}
+    return `<div class="ap-row">${sl}${sdFaceM(p[0],r[0],p[10])}<div class="ap-who"><div class="n">${sdPnM(p[0])}${sdNflLg(D,pt)}<i>${SD_POS[pos]||""}</i></div>${l2?`<div class="s">${l2}</div>`:""}${l3?`<div class="s">${l3}</div>`:""}</div>
+      <div class="pts"><b>${top}</b>${bot?`<small>${bot}</small>`:""}</div></div>`};
+  const sec=(l,r,v)=>v.length?sdBandM(l,r)+`<div class="ap-rows">${v.map(row).join("")}</div>`:"";
+  return head+nav+two+sec("Starters",off?"Season":"Score",S.st)+sec("Bench","",S.bn)+sec("IR","",S.ir)}
 
-// League Scores: a card a game, as on the app's home screen
-function sdScoreM(D){const {mp}=sdMuCtx(D),gs=D.G.filter(g=>g.mp===mp),has=m=>D.G.some(g=>g.mp===m);
+// League Scores: the week between two arrows, then a card a game
+function sdScoreM(D){const {mp}=sdMuCtx(D),gs=D.G.filter(g=>g.mp===mp&&D.T[g.h]),has=m=>D.G.some(g=>g.mp===m),y=D.y,ms=D.allMp.filter(has),i=ms.indexOf(mp);
   const sec=[["NONE",""],["WINNERS_BRACKET","Winner's Bracket"],["WINNERS_CONSOLATION_LADDER","Winner's Consolation Ladder"],["LOSERS_CONSOLATION_LADDER","Consolation Ladder"]];
-  const po=D.allMp.some(m=>m>D.reg&&has(m));
-  return `<h3 class="ap-h">League Scores<span>${esc(sdMpM(D,mp))}${mp>D.reg&&(D.mps[mp]||[]).length?`, Week${D.mps[mp].length>1?"s":""} ${D.mps[mp].join(" and ")}`:""}</span></h3>`+(gs.length?sec.map(([k,h])=>{const v=gs.filter(g=>g.tier===k||(k==="NONE"&&!sec.some(s=>s[0]===g.tier)));
-    return v.length?`${h?`<h3 class="ap-h sm">${h}</h3>`:""}${v.map(g=>`<div class="ap-card">${sdGameM(D,g,{lab:g.tier==="WINNERS_BRACKET"&&g.mp===D.lastMp&&g.a!=null?"Championship Matchup":"",btn:g.a==null?"":`<a class="ap-btn" href="${sdHash(D.y,"scoreboard",g.mp,g.i)}">Matchup</a>`})}</div>`).join("")}`:""}).join(""):`<div class="ap-card"><p class="sd-none">ESPN hasn't set these matchups yet.</p></div>`)
-    +(po?`<div class="ap-btns out"><a class="ap-btn" href="${sdHash(D.y,"standings",D.status.done?"final":null)}">${D.status.done?"Final Playoff Results":"Projected Playoff Bracket"}</a></div>`:"")}
+  const po=D.allMp.some(m=>m>D.reg&&has(m)),wks=D.mps[mp]||[];
+  return sdNavM(i>0?sdHash(y,"scoreboard",ms[i-1]):null,i>=0&&i<ms.length-1?sdHash(y,"scoreboard",ms[i+1]):null,sdMpM(D,mp)+(mp>D.reg&&wks.length?` (Week${wks.length>1?"s":""} ${wks.join(" and ")})`:""),"Matchups",D.allMp.map(m=>[sdHash(y,"scoreboard",m),sdMpM(D,m),m===mp,!has(m)]))
+    +(gs.length?sec.map(([k,h])=>{const v=gs.filter(g=>g.tier===k||(k==="NONE"&&!sec.some(s=>s[0]===g.tier)));
+      return v.length?`${h?sdBandM(h):""}${v.map(g=>{const lab=g.tier==="WINNERS_BRACKET"&&g.mp===D.lastMp&&g.a!=null?"Championship":"",inner=sdHeadM(D,g,{sm:1,link:1,lab});
+        return g.a==null?`<div class="ap-gm">${inner}</div>`:`<a class="ap-gm" href="${sdHash(y,"scoreboard",g.mp,g.i)}">${inner}</a>`}).join("")}`:""}).join(""):`<p class="sd-none ap-none">ESPN hasn't set these matchups yet.</p>`)
+    +(po?`<div class="ap-two out"><a class="ap-btn" href="${sdHash(y,"standings","final")}">${D.status.done?"Final Playoff Results":"Playoff Standings"}</a></div>`:"")}
 
-// Matchup: the app's screen for one game. Both scores, then the two lineups facing each other with the slot between them.
+// Matchup: the app's screen for one game. Both scores over the names and win bars, then the two lineups facing each other
+// with the slot between them.
 function sdBoxM(D,g,a,base){const ws=(D.mps[g.mp]||[]).filter(k=>D.weeks[k]),last=ws[ws.length-1],wk=ws.includes(+a[0])?+a[0]:last,y=D.y;
   if(a[1]==="full"||a[1]==="breakdown")return null;     // those two keep ESPN's tables
   const H=(w,v)=>sdHash(y,base,g.mp,g.i,v||w!==last?w:null,v||null),hfa=D.set.scoring.homeTeamBonus||0;
-  const head=`<div class="ap-card ap-mh">${sdGameM(D,g,{lab:g.tier==="WINNERS_BRACKET"&&g.mp===D.lastMp?"Championship Matchup":""})}</div>`;
-  if(!wk)return head+`<div class="ap-card"><p class="sd-none">ESPN hasn't posted lineups for this game yet.</p></div>`;
-  const SA=sdSlots(D,g.a,wk),SB=sdSlots(D,g.h,wk),sum=(v,i)=>v.reduce((n,o)=>n+(o.x?o.x.r[i]||0:0),0);
-  const cell=(o,r)=>{const R=o?.x?.r;if(!R){const e=`<div class="ap-pc${r?" r":""} e">${o?"Empty":""}</div>`,p=`<b class="pt">${o?"--":""}</b>`;return r?p+e:e+p}
-    const p=sdP(D,R[0]),pt=R[4]??p[2],inj=p[10]||"",line=sdLineM(p[1],R[5]),gm=sdGmM(D,pt,wk);
-    const c=`<div class="ap-pc${r?" r":""}"><div class="n">${sdPnM(p[0])}<i>${esc(sdNfl(D,pt))}${inj?` <b class="inj">${inj}</b>`:""}</i></div>${gm?`<div class="s">${esc(gm)}</div>`:""}${line?`<div class="s">${esc(line)}</div>`:""}</div>`,s=`<b class="pt">${sdS(R[2])}</b>`;
-    return r?s+c:c+s};
-  const pair=(va,vb)=>Array.from({length:Math.max(va.length,vb.length)},(_,i)=>`<div class="ap-mr">${cell(va[i],0)}<span class="sl">${sdSlotM((va[i]||vb[i]).s)}</span>${cell(vb[i],1)}</div>`).join("");
-  const tot=(va,vb,l)=>`<div class="ap-mr tot"><div class="ap-pc">${l}</div><b class="pt">${sdS(sum(va,2))}</b><span class="sl"></span><b class="pt">${sdS(sum(vb,2))}</b><div class="ap-pc r">${l}</div></div>`;
-  return head+(ws.length>1?`<div class="ap-ctl"><div class="ap-seg">${ws.map(k=>`<a href="${H(k)}"${k===wk?' aria-current="true"':""}>Week ${k}</a>`).join("")}</div></div>`:"")
-    +`<div class="ap-list">${sdBandM("Starters","Week "+wk)}${SA.n||SB.n?pair(SA.st,SB.st)+tot(SA.st,SB.st,"Total")
-      +(hfa?`<div class="ap-mr tot"><div class="ap-pc"></div><b class="pt">--</b><span class="sl">HFA</span><b class="pt">+${sdS(hfa)}</b><div class="ap-pc r">Home Field</div></div>`:"")
-      +(SA.bn.length||SB.bn.length?sdBandM("Bench")+pair(SA.bn,SB.bn)+tot(SA.bn,SB.bn,"Bench Total"):"")+(SA.ir.length||SB.ir.length?sdBandM("IR")+pair(SA.ir,SB.ir):""):`<p class="sd-none">ESPN has no lineups saved for this game in NFL Week ${wk}.</p>`}</div>
-    <div class="ap-btns out"><a class="ap-btn" href="${H(wk,"full")}">Full Box Score</a><a class="ap-btn" href="${H(wk,"breakdown")}">Scoring Breakdown</a></div>`}
+  const proj=s=>{let n=0,any=0;ws.forEach(k=>{const T=D.pj?.[k]?.[g[s]];if(T!=null){n+=T;any=1}else sdSlots(D,g[s],k).st.forEach(o=>{const v=o.x?.r[3];if(v!=null){n+=v;any=1}})});return any?sdS(n):""};   // ESPN adds the projections up before rounding
+  const head=`<div class="ap-mh">${sdHeadM(D,g,{proj,wp:1,lab:g.tier==="WINNERS_BRACKET"&&g.mp===D.lastMp?"Championship":""})}</div>`;
+  if(!wk)return head+`<p class="sd-none ap-none">ESPN hasn't posted lineups for this game yet.</p>`;
+  const SA=sdSlots(D,g.a,wk),SB=sdSlots(D,g.h,wk);
+  const cell=(o,r)=>{const R=o?.x?.r,c=`sd${r?" r":""}`;if(!o)return `<div class="${c} e"></div>`;
+    if(!R)return `<div class="${c} e"><div class="ap-pc"><div class="n">Empty</div></div><div class="pt"><b>-</b></div></div>`;
+    const p=sdP(D,R[0]),pos=p[1],pt=R[4]??p[2],inj=p[10]||"",G=sdGmA(D,pt,wk,pos),l2=sdGmHTML(G),l3=!G||G.fin?esc(sdLineA(pos,R[5])):"";
+    const top=(G&&!G.fin&&!R[2])||R[2]==null?"-":sdS(R[2]),bot=R[3]==null?"":sdS(R[3]);
+    return `<div class="${c}${G?.fin?" fin":""}"><div class="ap-pc"><div class="n">${sdPnM(p[0])}${sdNflLg(D,pt)}${inj?`<b class="inj">${inj}</b>`:""}</div>${l2?`<div class="s">${l2}</div>`:""}${l3?`<div class="s">${l3}</div>`:""}</div><div class="pt"><b>${top}</b>${bot?`<small>${bot}</small>`:""}</div></div>`};
+  const mid=s=>{const l=sdSlotS(s);return `<span class="sl${l.length>2?" ap-sm":""}">${l}</span>`};
+  const pair=(va,vb)=>Array.from({length:Math.max(va.length,vb.length)},(_,i)=>`<div class="ap-mr">${cell(va[i],0)}${mid((va[i]||vb[i]).s)}${cell(vb[i],1)}</div>`).join("");
+  return head+(ws.length>1?`<div class="ap-seg wk">${ws.map(k=>`<a href="${H(k)}"${k===wk?' aria-current="true"':""}>Week ${k}</a>`).join("")}</div>`:"")
+    +`<div class="ap-ml">${SA.n||SB.n?pair(SA.st,SB.st)
+      +(hfa?`<div class="ap-mr"><div class="sd e"></div><span class="sl ap-sm">HFA</span><div class="sd r"><div class="ap-pc"><div class="n">Home Field</div></div><div class="pt"><b>+${sdS(hfa)}</b></div></div></div>`:"")
+      +(SA.bn.length||SB.bn.length?sdBandM("Bench")+pair(SA.bn,SB.bn):"")+(SA.ir.length||SB.ir.length?sdBandM("IR")+pair(SA.ir,SB.ir):""):`<p class="sd-none ap-none">ESPN has no lineups saved for this game in NFL Week ${wk}.</p>`}</div>
+    <div class="ap-two out"><a class="ap-btn" href="${H(wk,"full")}">Full Box Score</a><a class="ap-btn" href="${H(wk,"breakdown")}">Scoring Breakdown</a></div>`}
 
-// Players, Free Agents: the app's list. A search and filter card, then a row a player (face, name, how widely he is rostered, points).
+// League: the league's name over a row of round shortcut buttons, one for each page ESPN lists under League
+const SD_MLG=[["settings","info","League","Info"],["schedule","cal","League","Schedule"],["recentactivity","clock","Recent","Activity"],["draftrecap","draft","Draft","Recap"],["members","people","League","Members"],["rosters","list","Team","Rosters"],
+  ["transactioncounter","swap","Transaction","Counter"],["history","cup","League","History"],["","home","League","Home"],["messageboard","chat","Message","Board"],["email","mail","Email","League"]];
+const sdLgTopM=(D,on)=>`<div class="ap-card ap-lg"><h2>${esc(D.name)}</h2><div class="ap-circ">${SD_MLG.map(([s,ic,l1,l2])=>`<a href="${sdHash(D.y,"league",s)}"${s===on?' aria-current="page"':""}><i>${sdIc(ic)}</i><span>${l1}<br>${l2}</span></a>`).join("")}</div></div>`;
+// the letters the app puts before a team once the regular season is over: * top seed, z a bye, y a division won, x in the
+// playoffs, e out. Worked out from ESPN's seeds and the first playoff round, so a season still being played gets none.
+function sdClinchM(D){const out={};if(D.regDone<D.reg||!D.po)return out;
+  const ts=D.teams.filter(t=>t.seed).sort((p,q)=>p.seed-q.seed);if(ts.length<D.teams.length)return out;
+  const bye=new Set(D.G.filter(g=>g.mp===D.reg+1&&g.tier==="WINNERS_BRACKET"&&g.a==null).map(g=>g.h)),top={};
+  ts.forEach(t=>{if(top[t.div]==null)top[t.div]=t.id});
+  ts.forEach(t=>{const inn=t.seed<=D.po,dv=D.divs.length>1&&top[t.div]===t.id,z=bye.has(t.id);
+    out[t.id]=!inn?"e":t.seed===1?"*"+(z?"z":dv?"y":""):dv?"y"+(z?"z":""):z?"z":"x"});
+  return out}
+// Standings: the three buttons, then a table a division (record, win share, games behind), my team's row tinted
+const sdOwnS=n=>{if(!n||n.length<14)return n||"";const i=n.indexOf(" ");return i<1?n:n[0]+". "+n.slice(i+1)};   // the app shortens a long name to "K. Klugewicz"
+function sdStandM(D,a){const st=sdStand(D),y=D.y,me=sdMine(D),fin=a[0]==="final",on=' aria-current="true"',pct=v=>v.toFixed(3).replace(/^0/,"");
+  const seg=`<div class="ap-seg"><a href="${sdHash(y,"standings")}"${fin?"":on}>Standings</a><a href="${sdHash(y,"scoreboard")}">Scoreboard</a><a href="${sdHash(y,"standings","final")}"${fin?on:""}>Playoffs</a></div>`;
+  if(fin)return sdLgTopM(D,null)+`<div class="ap-card ap-st">${seg}<div class="ap-in">${sdStandings(D,a)}</div></div>`;
+  const cl=sdClinchM(D),gb=v=>!v?"-":String(v).replace(/^0\./,".");
+  const tb=(rows,name)=>{const v=rows.slice().sort((p,q)=>(p.t.seed||99)-(q.t.seed||99)||q.pct-p.pct||q.pf-p.pf);
+    return `<div class="ap-tb"><div class="th"><span>${name}</span><span>Record</span><span>Win%</span><span>GB</span></div>${v.map(r=>{const t=r.t,rk=1+v.filter(q=>q.pct>r.pct+1e-9).length,o=t.own||[];
+      return `<div class="tr${t===me?" me":""}"><span class="cr">${cl[t.id]?`<i>${cl[t.id]}-</i>`:""}<b>${rk}</b></span>${sdLogo(D,t,24)}<span class="tm"><a${sdUc(t.n)} href="${sdTHref(D,t)}" title="${esc(t.n)}">${esc(sdNm18(t.n))}</a><small>${esc(sdOwnS(o[0]||sdOwner(t)))}${(t.oc||o.length)>1?` +${(t.oc||o.length)-1}`:""}</small></span><span class="v">${sdRec(r)}</span><span class="v">${pct(r.pct)}</span><span class="v">${gb((v[0].w-r.w+r.l-v[0].l)/2)}</span></div>`}).join("")}</div>`};
+  return sdLgTopM(D,null)+`<div class="ap-card ap-st">${seg}${D.divs.length>1?D.divs.map(d=>tb(st.byDiv[d[0]]||[],esc(d[1]))).join(""):tb(st.rows,"Team")}
+    ${Object.keys(cl).length?`<p class="gl"><b>*</b> No. 1 seed<i>·</i><b>z</b> bye<i>·</i><b>y</b> division<i>·</i><b>x</b> playoffs<i>·</i><b>e</b> eliminated</p>`:""}</div>`}
+
+// Players, Free Agents: a search and filter card, then a row a player (face, name, how widely he is rostered, points)
 const SD_MSORT=[["own","% Rostered"],["pts","Fantasy Points"],["avg","Average"],["last","Last Game"],["strt","% Started"],["chg","7 Day +/-"],["rk","Position Rank"],["name","Name"]];
 function sdPlAddM(D){const who=[["FA","Available"],["ALL","All"],["F","Free Agents"],["W","Waivers"],["ROS","On Rosters"],...D.teams.slice().sort((x,z)=>x.n.localeCompare(z.n)).map(t=>[t.id,esc(t.n)])];
   const o=SD.own,ttl=({FA:"Available",ALL:"All Players",F:"Free Agents",W:"Waivers",ROS:"On Rosters"})[o]||esc(D.T[o]?.n||"Players");
-  return `<div class="ap-card ap-flt">${sdSearch()}<div class="sd-fl">${sdProDrop(D)}${sdDrop("Health","hl",SD.hl,[["all","All"],["ir","IR-Eligible"],["ok","Healthy"]])}${sdDrop("Status","own",SD.own,who)}</div></div>
-  <div class="ap-card ap-pl"><div class="ap-ch"><h3>${ttl}</h3><label class="ap-pill"><select data-set="psort" aria-label="Sort by">${SD_MSORT.map(([k,l])=>`<option value="${k}"${SD.psort===k?" selected":""}>${l}</option>`).join("")}</select></label></div><div id="sdPlT">${sdFaM(D)}</div></div>
-  <div class="ap-btns out"><a class="ap-btn" href="${sdHash(D.y,"players","add","stats")}">${D.y} Season Stats</a><button type="button" class="ap-btn" data-sd="reset:1">Reset All</button></div>`}
+  return `<div class="ap-flt">${sdSearch()}<div class="sd-fl">${sdProDrop(D)}${sdDrop("Health","hl",SD.hl,[["all","All"],["ir","IR-Eligible"],["ok","Healthy"]])}${sdDrop("Status","own",SD.own,who)}</div></div>
+  <div class="ap-pl"><div class="ap-ch"><h3>${ttl}</h3><label class="ap-btn sel"><span>${SD_MSORT.find(s=>s[0]===SD.psort)?.[1]||"Sort"}</span>${SD_MDOWN}<select data-set="psort" aria-label="Sort by">${SD_MSORT.map(([k,l])=>`<option value="${k}"${SD.psort===k?" selected":""}>${l}</option>`).join("")}</select></label></div><div id="sdPlT">${sdFaM(D)}</div></div>
+  <div class="ap-two out"><a class="ap-btn" href="${sdHash(D.y,"players","add","stats")}">${D.y} Season Stats</a><button type="button" class="ap-btn" data-sd="reset:1">Reset All</button></div>`}
 function sdFaM(D){const hl=SD.hl,o=SD.own,k=SD.psort;if(!SD_MSORT.some(s=>s[0]===k))sdSortDef();
   const all=sdPool(D,sdPosIs).filter(p=>(o==="ALL"||(o==="FA"?!p[4]:o==="F"?!p[4]&&p[5]!=="W":o==="W"?!p[4]&&p[5]==="W":o==="ROS"?!!p[4]:p[4]===+o))&&(hl==="all"||(hl==="ir"?p[6]==="OUT"||p[6]==="INJURY_RESERVE":!SD_INJL[p[6]])));
   const rows=sdPage(sdSortBy(all,sdSortVal(D,{flat:[]},p=>p[16])),25);
   const c2=({last:["LAST",p=>sdS(sdLastPts(D,p))],strt:["%ST",p=>sd1(p[12])],rk:["PRK",p=>p[9]||"--"]})[SD.psort]||["AVG",p=>sd1(p[8])];
-  const tr=p=>{const c=p[18]?.[0]??null,inj=SD_INJL[p[6]];
-    return `<div class="ap-row ap-pr"><span class="hs">${faceHTML(p[1],p[0])}</span><div class="ap-who"><div class="n">${sdPnM(p[1])}<i>${esc(sdNfl(D,p[3]))} ${SD_POS[p[2]]||""}${inj?` <b class="inj">${inj}</b>`:""}</i></div>
-      <div class="s">Rostered ${sd1(p[11])}%${sdPm(c)!=="0"&&c!=null?`<i>|</i><em class="${sdPmC(c)}">${sdPm(c)} ${c>0?"↑":"↓"}</em>`:""}${p[4]||p[5]==="W"?`<i>|</i><u>${sdType(D,p)}</u>`:""}</div></div><div class="ap-num"><b>${sdS(p[7])}</b></div><div class="ap-num">${c2[1](p)}</div></div>`};
-  return `<div class="ap-lh"><span>Players</span><span>FPTS</span><span>${c2[0]}</span></div>${rows.map(tr).join("")||`<p class="sd-none">No Players</p>`}${sdPager(all.length,25)}`}
+  const tr=p=>{const c=p[18]?.[0]??null;
+    return `<div class="ap-row ap-pr">${sdFaceM(p[1],p[0],SD_INJL[p[6]])}<div class="ap-who"><div class="n">${sdPnM(p[1])}${sdNflLg(D,p[3])}<i>${SD_POS[p[2]]||""}</i></div>
+      <div class="s">${Math.round(p[11]||0)}% Rost<i>|</i>${Math.round(p[12]||0)}% Start</div><div class="s"><u>${sdType(D,p)}</u>${sdPm(c)!=="0"&&c!=null?`<i>|</i><em class="${sdPmC(c)}">${sdPm(c)}</em>`:""}</div></div><div class="ap-num"><b>${sdS(p[7])}</b></div><div class="ap-num">${c2[1](p)}</div></div>`};
+  return `<div class="ap-lh"><span>Players</span><span>FPTS</span><span>${c2[0]}</span></div><div class="ap-rows">${rows.map(tr).join("")}</div>${rows.length?"":`<p class="sd-none ap-none">No Players</p>`}${sdPager(all.length,25)}`}
 // which phone screen a page gets; null hands the page to ESPN's site layout, drawn inside the app's dark cards
 function sdViewM(D){const a=SD.arg,t=SD.tab;
   if(t==="team"){const me=sdMine(D);return me?sdTeamM(D,me,a,true):null}
   if(t==="teams")return D.T[a[0]]?sdTeamM(D,D.T[a[0]],a.slice(1),false):null;
   if(t==="scoreboard"||t==="fantasycast"){const g=sdMuCtx(D).g;return g?sdBoxM(D,g,a.slice(2),t):sdScoreM(D)}
+  if(t==="standings")return sdStandM(D,a);
+  if(t==="league"){const k=sdLgPage(a);return sdLgTopM(D,k)+sdLeague(D,k,a.slice(1))}
   if(t==="players"&&sdPlPage(a)==="add"&&a[1]!=="stats"&&SD.PL[D.y])return sdPlAddM(D);
   return null}
 
@@ -8160,7 +8348,7 @@ function sdViewM(D){const a=SD.arg,t=SD.tab;
   const menu=$("#sdMenu");let mt=0,touchAt=0;const touch=()=>Date.now()-touchAt<900;
   const close=sdMenuClose=()=>{clearTimeout(mt);if(menu.hidden)return;menu.hidden=true;menu.dataset.k="";root.querySelectorAll('[aria-expanded="true"]').forEach(a=>a.setAttribute("aria-expanded","false"))};
   const open=tab=>{clearTimeout(mt);const k=tab.dataset.menu,D=SD.D;if(!D||(!menu.hidden&&menu.dataset.k===k))return;close();
-    menu.className="sd-menu "+k;menu.innerHTML=sdMenuHTML(D,k);menu.dataset.k=k;menu.hidden=false;tab.setAttribute("aria-expanded","true");
+    menu.className="sd-menu "+k;menu.innerHTML=sdMenuHTML(D,k);menu.dataset.k=k;menu.hidden=false;tab.setAttribute("aria-expanded","true");sdCenter("#sdMenu .yrs");
     const r=tab.getBoundingClientRect(),row=tab.closest(".sd-tabrow,.ap-bar").getBoundingClientRect(),vw=document.documentElement.clientWidth,w=menu.offsetWidth;
     menu.style.top=Math.round(row.bottom)+"px";menu.style.left=Math.round(Math.max(8,Math.min(k==="mine"?r.right-w:r.left,vw-w-8)))+"px"};
   root.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"||e.pointerType==="pen")touchAt=Date.now()},true);
