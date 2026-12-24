@@ -145,6 +145,27 @@ t=t.replace('/*RANKINGS*/',open(os.path.join(root,'data','rankings.json')).read(
 t=t.replace('/*STORIES*/',open(os.path.join(root,'data','stories.json')).read() if os.path.exists(os.path.join(root,'data','stories.json')) else '{}')
 # biggest rival per owner and the head-to-head bouts behind the boxing story, from src/rivals.py
 t=t.replace('/*RIVALS*/',open(os.path.join(root,'data','rivals.json')).read() if os.path.exists(os.path.join(root,'data','rivals.json')) else '{}')
+# every finished game of the Mianite Bowl (Rod vs Quincy) and the Fordham Bowl (Dylan vs Lucas), Kyle 2026-12-24:
+#  [year, week, kind, first owner's points, second owner's points]; a two-week round is one game on the two-week total, like src/rivals.py
+def bowlg():
+    import glob
+    PO=json.load(open(os.path.join(root,'data','playoffs.json')));out={}
+    for k,(a,b) in {'mianite':('rod','quincy'),'fordham':('dylan','lucas')}.items():
+        G={}
+        for f in sorted(glob.glob(os.path.join(root,'data','weeks','*.json'))):
+            y=int(os.path.basename(f)[:4]);d=json.load(open(f));T=d['teams'];cur=d.get('cur');rds=PO.get(str(y),{}).get('rounds',[])
+            for w,gs in d['weeks'].items():
+                if cur and int(w)>=cur:continue
+                for g in gs:
+                    if not g['a'] or not g['b'] or g['a']['p'] is None or g['b']['p'] is None:continue
+                    p={T[str(g[s]['t'])][0]:g[s]['p'] for s in 'ab'}
+                    if set(p)!={a,b}:continue
+                    fin=bool(rds) and any({m['a'].get('o'),m['b'].get('o')}=={a,b} for m in rds[-1])
+                    kind='reg' if g['tier']=='' else ('final' if fin else 'po') if g['tier']=='Playoffs' else 'sacko'
+                    r=G.setdefault((y,g['mp']),[y,int(w),kind,0,0]);r[3]=round(r[3]+p[a],2);r[4]=round(r[4]+p[b],2)
+        out[k]=sorted(G.values())
+    return out
+t=t.replace('/*BOWLG*/',json.dumps(bowlg(),separators=(',',':')))
 # each season's divisions (full / by-division standings toggle), from src/divisions.py
 t=t.replace('/*DROPS*/',open(os.path.join(root,'data','drops.json')).read() if os.path.exists(os.path.join(root,'data','drops.json')) else '[]')
 t=t.replace('/*SACKOBR*/',open(os.path.join(root,'data','sacko.json')).read() if os.path.exists(os.path.join(root,'data','sacko.json')) else '{}')

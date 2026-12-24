@@ -12,7 +12,7 @@
 <meta name="description" content="Official home of the Flamingo Men fantasy football league, est. 2016.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Marcellus+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Spline+Sans+Mono:wght@400;600&family=Bangers&family=Bebas+Neue&family=News+Cycle:wght@400;700&family=Rye&family=Uncial+Antiqua&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Marcellus+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Spline+Sans+Mono:wght@400;600&family=Bangers&family=Bebas+Neue&family=News+Cycle:wght@400;700&family=Rye&family=Uncial+Antiqua&family=Silkscreen:wght@400;700&display=swap">
 <style>
 /* Layout: a marble temple. Meander-banded header, pediment hero, colonnade of section tiles, then tabbed "halls" for each sub page. */
 :root{
@@ -334,6 +334,19 @@ select{font:inherit;font-family:var(--f-body);font-size:1rem;padding:8px 10px;bo
 .cuz-btn{display:flex;align-items:center;gap:12px;margin:12px 0 0;width:100%;box-sizing:border-box;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:14px;background:var(--slab);color:inherit;font:inherit;cursor:pointer;text-align:left;max-width:360px}
 .cuz-btn{max-width:220px;line-height:1.2;gap:10px}.cuz-btn img{width:56px;height:46px;flex:none;object-fit:cover;border-radius:9px;filter:sepia(.25)}.cuz-btn b{display:block;font-size:.95rem}.cuz-btn small{font-size:.78rem}.cuz-btn small{color:var(--muted)}.cuz-btn:hover{border-color:var(--flamingo)}
 .cuz-ph{width:100%;max-width:300px;align-self:center;border-radius:12px;border:4px solid #fbf8f0;box-shadow:0 8px 24px rgba(0,0,0,.35);rotate:-2deg;filter:sepia(.2)}
+/* the Mianite Bowl and the Fordham Bowl (Kyle 2026-12-24) */
+.tag.bowl.mia,.ws-tag.mia,b.bowl.mia{background:#b3121f;color:#fff}.tag.bowl.fdm,.ws-tag.fdm,b.bowl.fdm{background:#860038;color:#fff}
+.bw-th{width:56px;height:46px;flex:none;border-radius:9px;display:grid;place-items:center;background:#860038;color:#fff;font:700 1.7rem/1 var(--f-got)}
+.bw-th.rod,.bw-th.quincy{image-rendering:pixelated;background:#6b1a12 url(img/bowls/dianite.webp) 50% 2px/80px auto no-repeat}.bw-th.quincy{background-color:#79a6ff;background-image:url(img/bowls/mianite.webp)}
+.bw-skin{image-rendering:pixelated}.bw.mc{--mc:"Silkscreen",var(--f-data)}
+.bw.mc .cs-title{font-family:var(--mc);font-weight:700;font-size:clamp(1.25rem,6vw,1.7rem);text-shadow:3px 3px 0 rgba(0,0,0,.45)}.bw.mc .wr-k{font-family:var(--mc);letter-spacing:.04em}
+.bw.mc .cs-art{border-radius:0;border:3px solid #111;box-shadow:0 0 0 3px #8b8b8b,0 10px 30px rgba(0,0,0,.5)}.bw.mc .cs-art text{font-family:var(--mc);font-weight:400}
+.bw.fdm .cs-title{font-family:var(--f-got);font-weight:700}.bw.fdm .cs-art{border-color:#f4efe1}
+.bw-shake{animation:bwShake .16s steps(2) infinite}@keyframes bwShake{0%{transform:translateX(-7px)}100%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.bw-shake{animation:none}}
+.bw-list{list-style:none;margin:0;padding:0;display:grid;gap:5px;max-height:52vh;overflow-y:auto}.bw-list li{display:grid;grid-template-columns:86px 28px 1fr auto;align-items:center;gap:9px;padding:6px 10px;background:rgba(255,255,255,.1);border-left:4px solid #fff}
+.bw-list .y{font-family:var(--f-data);font-size:.8rem;line-height:1.2}.bw-list small{display:block;font-size:.66rem;opacity:.85}.bw-list .av{width:28px;height:28px;border-radius:50%}.bw-list .sc{font-family:var(--f-data);font-size:.82rem;font-variant-numeric:tabular-nums}
+.bw-list .rod{border-color:#ff4a3d}.bw-list .quincy{border-color:#ffe680}.bw-list .lucas{border-color:#f2c230}.bw-list .dylan{border-color:#fff}
 .cuz-st{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cuz-st div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px}.cuz-st b{display:block;font-size:1.5rem}.cuz-st small{opacity:.85}
 .trade.vetoed{position:relative;overflow:hidden;border-color:var(--flamingo);border-left:4px solid var(--flamingo)}
 .trade.vetoed .sides{opacity:.6}
@@ -3248,10 +3261,11 @@ function logoFail(img){LOGO_BAD.add(img.getAttribute("src"));const t=img.closest
   if(img.parentElement?.classList.contains("tn")){const s=document.createElement("span");s.className="tl-x";img.replaceWith(s);return}
   if(img.dataset.ph!=null){const s=document.createElement("span");s.className=img.className+" ph";s.setAttribute("aria-hidden","true");s.textContent=img.dataset.ph;img.replaceWith(s);return}
   img.remove()}
-// named matchups (Kyle 2026-11-18): Peanut vs Squirm is always the Cuzzie Bowl; Lucas's game in the week that holds Halloween is the Hollow Night Bowl
+// named matchups (Kyle 2026-11-18): Peanut vs Squirm is always the Cuzzie Bowl; Lucas's game in the week that holds Halloween is the Hollow Night Bowl;
+// Rod vs Quincy is the Mianite Bowl and Lucas vs Dylan the Fordham Bowl (Kyle 2026-12-24, BOWLS below)
 function halloweenWeek(y){const d=new Date(Date.UTC(y,8,1));while(d.getUTCDay()!==1)d.setUTCDate(d.getUTCDate()+1);return Math.floor((Date.UTC(y,9,31)-(d.getTime()+3*864e5))/(7*864e5))+1}
-function bowlName(y,w,a,b){const s=[a,b];if(s.includes("peanut")&&s.includes("squirm"))return "Cuzzie Bowl";if(s.includes("lucas")&&+w===halloweenWeek(+y))return "Hollow Night Bowl";return ""}
-const bowlCls=n=>n==="Cuzzie Bowl"?"cuz":"hn";
+function bowlName(y,w,a,b){const s=[a,b];if(s.includes("peanut")&&s.includes("squirm"))return "Cuzzie Bowl";for(const k in BOWLS)if(BOWLS[k].o.every(o=>s.includes(o)))return BOWLS[k].n;if(s.includes("lucas")&&+w===halloweenWeek(+y))return "Hollow Night Bowl";return ""}
+const bowlCls=n=>n==="Cuzzie Bowl"?"cuz":Object.values(BOWLS).find(b=>b.n===n)?.cls||"hn";
 function bowlTag(y,w,a,b){const n=bowlName(y,w,a,b);return n?`<span class="tag bowl ${bowlCls(n)}">${n}</span>`:""}
 function sackoIcons(n){if(!n)return "–";return IMG.sacko?Array.from({length:n},()=>`<img class="sk-ic" src="${IMG.sacko}" alt="Sacko">`).join(""):`<span class="sacko">${n}</span>`}
 function cutout(o){return CUT[o]?`<svg class="bgflam" aria-hidden="true"><use href="#flamingoBig"/></svg><img class="cut" src="${CUT[o]}" alt="${esc(OWNERS[o]?.name||"")}" loading="lazy">`:av(o,"big")}
@@ -4787,7 +4801,7 @@ function renderTeams(){
   const ic=cups.length||flush.length?`<div class="pf-ic" role="img" aria-label="${[cups.length?`${cups.length} championship${cups.length>1?"s":""} (${cups.join(", ")})`:"",flush.length?`${flush.length} Sacko${flush.length>1?"s":""} (${flush.join(", ")})`:""].filter(Boolean).join(", ")}">${cups.map(y=>`<span class="pf-cup" title="${y} champion">♛</span>`).join("")}${flush.map(y=>`<span class="pf-sk" title="${y} Sacko">${sackoMark()||"🚽"}</span>`).join("")}</div>`:"";
   $("#profile").innerHTML=`<div class="profile">
    <div class="pf-side">
-     <div class="pf-photo">${CS.CAREER[o]?`<button type="button" class="av-btn" data-career="${o}" aria-label="Play ${esc(short(o))}'s career movie">${av(o,"big")}<span class="av-play">▶ Career movie</span></button>`:av(o,"big")}${o==="peanut"||o==="squirm"?`<button type="button" class="cuz-btn" data-cuz="1"><img src="img/cuzzie-babies.jpg" alt="Squirm and Peanut as babies"><span><b>The Cuzzie Bowl</b><small>The cousins' rivalry</small></span></button>`:""}</div>
+     <div class="pf-photo">${CS.CAREER[o]?`<button type="button" class="av-btn" data-career="${o}" aria-label="Play ${esc(short(o))}'s career movie">${av(o,"big")}<span class="av-play">▶ Career movie</span></button>`:av(o,"big")}${o==="peanut"||o==="squirm"?`<button type="button" class="cuz-btn" data-cuz="1"><img src="img/cuzzie-babies.jpg" alt="Squirm and Peanut as babies"><span><b>The Cuzzie Bowl</b><small>The cousins' rivalry</small></span></button>`:""}${bowlBtn(o)}</div>
      ${rivalCard(o)}
    </div>
    <div class="pf-main">
@@ -4808,6 +4822,7 @@ function renderTeams(){
     const lack=y0-(document.documentElement.scrollHeight-innerHeight);if(lack>0)d.style.minHeight=d.offsetHeight+lack+"px";if(scrollY!==y0)scrollTo(0,y0)});
   $("#profile").querySelector("[data-career]")?.addEventListener("click",e=>openCareer(e.currentTarget.dataset.career));
   $("#profile").querySelector("[data-cuz]")?.addEventListener("click",openCuzzie);
+  $("#profile").querySelector("[data-bowl]")?.addEventListener("click",e=>openBowl(e.currentTarget.dataset.bowl));
 }
 let teamView="schedule";
 /* Stats by season (Kyle 2026-12-20): one line per season, newest first, from the owner's first season to the last one.
@@ -5905,6 +5920,106 @@ function openCuzzie(){const sl=(col,html)=>({c:"cs-sc",st:`--c:${col}`,html});
    sl("#5a3a22",`<div class="wr-k">2016 · Family first</div><div class="cs-title">The Bench</div><p class="wr-t">In year one Squirm benched his own team so Peanut could make the playoffs. Both cousins made the semis. It was the last act of mercy the series has ever seen.</p>`),
    sl("#1f3a5a",`<div class="wr-k">Since 2018 · 10 Cuzzie Bowls</div><div class="cs-title">Squirm leads 6-4</div><div class="cuz-st"><div><small>Biggest blowout</small><b>181.3–71.8</b><small>Peanut, 2018 week 6</small></div><div><small>Closest call</small><b>115.9–114.3</b><small>Peanut, 2023 week 5</small></div><div><small>The bracket game</small><b>263.5–152.6</b><small>Squirm, 2023 consolation, two weeks</small></div><div><small>Latest</small><b>114.3–109.1</b><small>Peanut, 2025 week 8</small></div></div>`),
    sl("#2a5a3a",`<div class="wr-k">Cuzzie Bowl XI</div><div class="cs-title">To be continued</div><p class="wr-t">Peanut is out for 2026 while he recovers. Squirm has been keeping his seat warm. The next one is whenever Peanut is back, and the league is hoping that's 2027.</p>`)])}
+/* ---------- RIVALRY BOWLS (Kyle 2026-12-24) ----------
+   Rod vs Quincy is the Mianite Bowl: as kids they played a Minecraft game called Mianite, Quincy always as Mianite and Rod always as
+   Dianite (img/bowls/mianite.webp and img/bowls/dianite.webp are the skins Kyle sent). Lucas vs Dylan is the Fordham Bowl. Each has a story on both
+   team pages. BOWLG (build.py, from data/weeks) holds every finished game as [year, week, kind, first owner's points, second owner's],
+   so the series lines keep up with each weekly refresh; a scored Sacko semifinal on the site's own bracket is added from dashboard.json. */
+const BOWLG={"mianite":[[2022,5,"reg",114.06,134.46],[2022,9,"reg",129.3,132.44],[2023,2,"reg",126.66,100.7],[2023,10,"reg",121.08,116.82],[2024,5,"reg",150.32,124.68],[2026,2,"reg",102.8,70.22]],"fordham":[[2023,7,"reg",147.08,105.06],[2024,3,"reg",131.22,102.74],[2025,8,"reg",137.28,128.86],[2026,7,"reg",101.78,144.58],[2026,13,"reg",124.8,109.34],[2026,15,"po",91.66,94.48]]};
+const BOWLS={
+  mianite:{n:"Mianite Bowl",o:["rod","quincy"],cls:"mia",sub:"Rod vs. Quincy, since the Minecraft days"},
+  fordham:{n:"Fordham Bowl",o:["dylan","lucas"],cls:"fdm",sub:"Lucas vs. Dylan, the roommates"}};
+const bowlOf=o=>Object.keys(BOWLS).find(k=>BOWLS[k].o.includes(o));
+function bowlGames(k){const [a,b]=BOWLS[k].o,G=(BOWLG[k]||[]).slice();
+  const s=DASH?.bracket&&DASH.standings?sackoSemis().find(g=>[g.a,g.b].includes(a)&&[g.a,g.b].includes(b)):null;let next=null;
+  if(s&&!G.some(g=>g[0]===DASH.year&&g[1]===+s.w)){if(s.pa!=null&&s.pb!=null)G.push([DASH.year,+s.w,"sacko",s.a===a?s.pa:s.pb,s.a===a?s.pb:s.pa]);else next={y:DASH.year,w:+s.w}}
+  return {G,next}}
+// the last slide: the series score, every game newest first, and the next one when the bracket already has it
+function bowlSeries(k){const [a,b]=BOWLS[k].o,{G,next}=bowlGames(k),w=G.filter(g=>g[3]>g[4]).length,l=G.filter(g=>g[4]>g[3]).length;
+  let run=0;const last=G.length&&G[G.length-1][3]>G[G.length-1][4];for(let i=G.length-1;i>=0&&(G[i][3]>G[i][4])===last;i--)run++;
+  const lead=w===l?`Tied ${w}-${l}`:`${esc(short(w>l?a:b))} leads ${Math.max(w,l)}-${Math.min(w,l)}`;
+  return {w,l,lead,run,hot:last?a:b,next,html:`<ol class="bw-list">${G.slice().reverse().map(g=>{const A=g[3]>g[4],o=A?a:b;
+    return `<li class="${o}"><span class="y">${g[0]}<small>${g[2]==="reg"?`Week ${g[1]}`:g[2]==="sacko"?"Sacko bracket":g[2]==="final"?"Championship":"Playoffs"}</small></span>${av(o)}<b>${esc(short(o))}</b><span class="sc">${fmt(A?g[3]:g[4])} - ${fmt(A?g[4]:g[3])}</span></li>`}).join("")}</ol>`}}
+const bowlThumb=(k,o)=>k==="mianite"?`<span class="bw-th ${o}" aria-hidden="true"></span>`:`<span class="bw-th fdm" aria-hidden="true">F</span>`;
+function bowlBtn(o){const k=bowlOf(o);if(!k)return "";return `<button type="button" class="cuz-btn bw-btn" data-bowl="${k}">${bowlThumb(k,o)}<span><b>The ${BOWLS[k].n}</b><small>${esc(BOWLS[k].sub)}</small></span></button>`}
+function openBowl(k){const go=()=>openCareer(null,k==="mianite"?mianiteStory():fordhamStory());needDash().then(go,go)}
+const bowlSlide=(cls,col,kick,title,art,text)=>({c:`cs-sc bw ${cls}`,st:`--c:${col}`,html:`<div class="wr-k">${esc(kick)}</div>${art?`<div class="cs-art">${CS.art(art)}</div>`:""}<div class="cs-title">${esc(title)}</div>${text?`<p class="wr-t">${esc(text).replace(/\b\d+-\d+\b/g,'<span style="white-space:nowrap">$&</span>')}</p>`:""}`});
+
+function mianiteStory(){const {q,R,C,E,P,L,T,TL,G,tr,rng,F,SKY,RAYS,STARS,TOILET,CLIP}=CS.kit;
+  // block ground: rows of square blocks, each a 4 x 4 patch of shades
+  const PAL={grass:["#5fa83a","#4f9431","#6bb845","#58a035"],dirt:["#866043","#79553a","#6b4a31","#94704f"],stone:["#7d7d7d","#747474","#6a6a6a","#888"],nether:["#6b2a2a","#5a2020","#7a3535","#4e1a1a"],lava:["#d9540f","#ef7d1a","#f7a531","#c8430a"],obs:["#1a1228","#241a38","#120c1e","#2f2247"],plank:["#a9824f","#9c7645","#b48d59","#8f6b3d"]};
+  const BL=(x,y,s,k,seed=1)=>{const r=rng(seed+x*7+y*13+3),p=PAL[k],u=s/4;let o=R(x,y,s+.4,s+.4,p[0]);for(let i=0;i<4;i++)for(let j=0;j<4;j++){const c=p[Math.floor(r()*4)];if(c!==p[0])o+=R(x+i*u,y+j*u,u+.3,u+.3,c)}return o};
+  const GR=(x0,x1,y,k,top)=>{let o="";for(let x=x0;x<x1;x+=20)for(let b=y;b<200;b+=20)o+=BL(x,b,20,b===y&&top?top:k);return o};
+  const CLOUD=(x,y)=>R(x,y,44,9,"#fff",'opacity=".85"')+R(x+10,y-7,26,8,"#fff",'opacity=".85"');
+  // the two skins, feet at (x,y). Mianite picks up damage as the years go on: a black eye, plasters, then sweat; Dianite earns a crown
+  const SK=(k,x,y,h,p={})=>{const s=h/729;let o=`<image class="bw-skin" href="img/bowls/${k}.webp" width="360" height="729"/>`;
+    if(k==="mianite"){const d=p.dmg||0,pl=(a,b,r)=>G(R(-38,-11,76,22,"#e7b98a")+R(-11,-11,22,22,"#cf9a68"),tr(a,b,r));
+      if(d>0)o+=R(202,100,45,12,"#5b2a6e")+R(190,78,12,34,"#6d3a80")+pl(130,150,0);
+      if(d>1)o+=pl(45,330,90)+pl(150,300,45)+pl(150,300,-45)+R(112,100,45,10,"#7a4a8a");
+      if(d>2)o+=[[60,40],[38,96],[292,30],[306,92]].map(([a,b])=>R(a,b,15,30,"#58b7ff")).join("")+R(157,146,45,23,"#2a1a14")}
+    else if(p.crown)o+=P("M90 -6V-62H124V-34H163V-74H197V-34H236V-62H270V-6Z","#f7cf3a")+R(163,-36,34,20,"#d3262e");
+    return `<g transform="translate(${q(x-180*s)} ${q(y-729*s)}) scale(${(s).toFixed(4)})">${p.r?`<g transform="rotate(${p.r} 180 700)">`:""}${p.shake?`<g class="bw-shake">${o}</g>`:o}${p.r?"</g>":""}</g>`};
+  const TAG=(x,y,s,z=9,col="#fff")=>{const w=s.length*z*.74+10;return R(x-w/2,y-z*.95,w,z*1.4,"rgba(0,0,0,.5)")+T(x,y,s,z,col)};
+  const CHAT=(y,a)=>a.map(([s,c],i)=>R(0,y+i*12,s.length*5.35+12,12,"rgba(0,0,0,.6)")+`<text x="5" y="${y+8.7+i*12}" font-size="7.2" fill="${c||"#fff"}">${esc(s)}</text>`).join("");
+  const HEART=(x,y,u,f)=>P(`M${x+u} ${y}h${2*u}v${u}h${u}v${-u}h${2*u}v${u}h${u}v${2*u}h${-u}v${u}h${-u}v${u}h${-u}v${u}h${-u}v${-u}h${-u}v${-u}h${-u}v${-u}h${-u}v${-2*u}h${u}z`,f,'stroke="#111" stroke-width="1"');
+  const HP=(x,y,n)=>[...Array(10)].map((_,i)=>HEART(x+i*9.4,y,1.15,i<n?"#e0202a":"#3a1518")).join("");
+  const TOAST=(x,y,a,b)=>R(x,y,142,28,"#212121",'stroke="#555" stroke-width="2"')+R(x+6,y+6,16,16,"#f2c230")+T(x+14,y+18,"!",11,"#5a3a00")+`<text x="${x+28}" y="${y+12}" font-size="7.4" fill="#ffff55">${esc(a)}</text><text x="${x+28}" y="${y+22}" font-size="7.4" fill="#fff">${esc(b)}</text>`;
+  const HEAD=(o,x,y)=>R(x-19,y-19,38,38,"#8b8b8b",'stroke="#fff" stroke-width="2"')+R(x-15,y-15,30,30,"#5d5d5d")+F(o,x,y,28,{sh:0});
+  const OVER=()=>SKY("#79a6ff","#b9d3ff"),NETH=()=>SKY("#3a0808","#7a1a10");
+  const s=bowlSeries("mianite"),m=(...a)=>bowlSlide("mc",...a);
+  return [
+   m("#4a1512","Rod vs. Quincy","The Mianite Bowl",()=>OVER()+CLOUD(18,26)+CLOUD(86,46)+GR(0,150,160,"dirt","grass")+CLIP(150,-10,170,230,NETH()+GR(150,300,160,"nether"))+R(150,150,150,10,"#ef7d1a",'opacity=".5"')
+      +R(148,-10,4,220,"#111")+SK("mianite",62,164,124)+SK("dianite",238,164,124)+TAG(62,34,"QUINCY",10,"#ffe680")+TAG(238,34,"ROD",10,"#ff6b5e")+R(133,78,34,24,"#111",'stroke="#fff" stroke-width="2"')+T(150,95,"VS",13)
+      +HEAD("quincy",122,172)+HEAD("rod",178,172),
+     "When they were kids, Rod and Quincy played a Minecraft game called Mianite. Quincy was always Mianite, the good god in the white robe. Rod was always Dianite, the red one from the Nether. The game moved to fantasy football. The teams never changed."),
+   m("#2f5a8a","2022 · Weeks 5 and 9","Mianite's Golden Age",()=>OVER()+RAYS(96,80,"#fff3b0",16,.35)+CLOUD(200,30)+GR(0,300,160,"dirt","grass")+R(56,140,80,20,"#f7d774")+R(64,122,64,18,"#fff0a8")
+      +SK("mianite",96,124,96)+SK("dianite",238,162,66)+TAG(238,88,"ROD",8,"#ff6b5e")+TAG(238,176,"MIXON 55.1",8)+TOAST(152,8,"Advancement made!","Beat Rod twice")+TAG(96,22,"QUINCY",8,"#ffe680"),
+     "The gods smiled on Quincy exactly once. He won 134.46 to 114.06, then won again 132.44 to 129.3 on a day Joe Mixon scored 55.1 for Rod. Quincy finished 9-4, first in the league. He should have logged off right there."),
+   m("#4b1470","2023 · Weeks 2 and 10","The Portal Opens",()=>SKY("#120a24","#3a1a4a")+STARS(40,9)+GR(0,300,160,"nether")+(()=>{let o=R(184,44,64,116,"#7a2be0")+[...Array(16)].map((_,i)=>R(186+(i*23)%56,48+(i*31)%104,8,8,i%2?"#a566ff":"#5a14b8")).join("");for(let y=24;y<160;y+=20)o+=BL(164,y,20,"obs")+BL(248,y,20,"obs");for(let x=184;x<248;x+=20)o+=BL(x,24,20,"obs");return o})()
+      +SK("dianite",216,162,104)+SK("mianite",70,162,84,{dmg:1,r:-10})+TAG(216,18,"ROD",8,"#ff6b5e")+TAG(58,70,"QUINCY",8,"#ffe680")+CHAT(166,[["Quincy was slain by Rod"],["Quincy was slain by Rod"]]),
+     "Dianite walks out of the Nether and wins both: 126.66 to 100.7, then 121.08 to 116.82, a loss by 4.26 points. Rod goes 8-5 and makes the playoffs. Quincy goes 2-11, one year after finishing first."),
+   m("#8a2f0a","2024 · Week 5","Quincy Tried to Swim in Lava",()=>NETH()+[20,120,220].map((x,i)=>R(x,0,16,60+i*20,"#ef7d1a")+R(x+4,0,6,60+i*20,"#f7a531")).join("")+GR(200,300,120,"nether")+SK("dianite",252,122,100,{crown:1})+SK("mianite",92,206,104,{dmg:2,shake:1})
+      +[...Array(10)].map((_,i)=>BL(i*20,150,20,"lava",5)+BL(i*20,170,20,"lava",9)+BL(i*20,190,20,"lava",2)).join("")+TAG(92,94,"QUINCY",8,"#ffe680")+TAG(92,24,"LAMAR 33.4",8)+TAG(92,42,"MOONEY 31.5",8)+TAG(92,60,"HIGGINS 29.3",8)+CHAT(184,[["Quincy tried to swim in lava"]]),
+     "150.32 to 124.68. Lamar Jackson, Darnell Mooney and Tee Higgins score 94.2 of it by themselves. That's three straight for Dianite, and Quincy is running out of hearts."),
+   m("#2f6b3a","2025 · Rod sits out","Peaceful Mode",()=>OVER()+CLOUD(40,34)+CLOUD(206,24)+C(262,50,0,"#fff")+GR(0,300,160,"dirt","grass")+TOILET(196,160,1.5)+SK("mianite",112,162,104,{dmg:1})+TAG(112,48,"QUINCY",8,"#ffe680")
+      +R(246,132,34,20,"#a9824f",'stroke="#6b4a2a" stroke-width="2"')+R(261,152,4,10,"#6b4a2a")+TL(263,140,["ROD","WAS HERE"],5.4,"#2a1a0a")+TAG(150,16,"DIFFICULTY: PEACEFUL",8)+CHAT(172,[["Rod left the game","#ffff55"],["Quincy has taken the Sacko","#ffff55"]]),
+     "Rod sits out 2025, so for one whole year nothing on the server can hurt Quincy. He goes 7-6 and takes the Sacko anyway."),
+   m("#6e0d0d","2026 · Week 2","You Died!",()=>OVER()+GR(0,300,150,"dirt","grass")+G(SK("mianite",0,0,110,{dmg:3}),tr(96,146,-90))+SK("dianite",262,154,100,{crown:1})+R(-20,-20,340,240,"rgba(140,0,0,.5)")
+      +T(150,46,"YOU DIED!",25,"#fff")+T(150,64,"Quincy was blown up by Rod",8,"#fff")+T(150,79,"Score: 70.22",9,"#ffff55")+[[96,"RESPAWN"],[204,"TITLE SCREEN"]].map(([x,t])=>R(x-48,170,96,17,"#6f6f6f",'stroke="#111" stroke-width="1.5"')+T(x,181.5,t,8)).join(""),
+     "Rod respawns in the league and wins 102.8 to 70.22, the biggest beating in Mianite Bowl history. His quarterback, Jaxson Dart, scored 0.8 points. It did not matter."),
+   m("#1a1f3d","Every night since","Still Shook",()=>SKY("#07091a","#12163a")+GR(0,300,160,"plank")+[0,1,2,3,4,5,6].map(i=>[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(j=>i>1&&i<6&&j>9&&j<14?"":BL(j*20,i*20+20,20,"stone",i+j)).join("")).join("")+R(200,60,80,80,"#1c0505")+CLIP(200,60,80,80,SK("dianite",240,216,190))+R(200,60,80,80,"none",'stroke="#5a3d22" stroke-width="5"')+L(240,60,240,140,"#5a3d22",3)+L(200,100,280,100,"#5a3d22",3)
+      +R(-20,-20,340,240,"rgba(4,6,30,.42)")+R(30,146,110,18,"#a01c1c")+R(30,140,34,12,"#eee")+R(26,162,118,6,"#6b4a2a")+SK("mianite",98,160,100,{dmg:3,shake:1})+HP(103,18,1)+TAG(98,46,"QUINCY",8,"#ffe680")+CHAT(178,[["You may not rest now, there are monsters nearby"]]),
+     "Quincy still checks the window. One bad matchup on the schedule and he's a kid again, holding a wooden sword while Rod comes over the hill."),
+   {c:"cs-sc bw mc",st:"--c:#4a1512",html:`<div class="wr-k">The Mianite Bowl · All-time</div><div class="cs-title">${s.lead}</div>${s.html}<p class="wr-t">${s.run>1?`${esc(short(s.hot))} has won ${s.run} straight. `:""}${s.next?`Next one: Week ${s.next.w}, in the Sacko bracket. The loser plays for the Sacko.`:s.hot==="rod"?"Good is supposed to win in the end. Quincy is still waiting.":"Mianite lives."}</p>`}]}
+
+function fordhamStory(){const {q,R,C,E,P,L,T,TL,G,tr,F,HW,BD,CH,SKY,FLOOR,RAYS,STARS,SNOW,CONF,TROPHY,TOILET,TABLE,CARD,STAMP,SIGN,SPOT,CITY}=CS.kit;
+  const M="#860038",MD="#5a0026",ST="#b9b3a6",SD="#8f897c";
+  // Keating Hall: the stone front with its clock tower, centred on x, standing on y
+  const KEAT=(x,y,s=1)=>G(R(-120,-52,240,52,ST)+R(-120,-56,240,5,SD)+[...Array(18)].map((_,i)=>R(-119+i*13.4,-61,7,6,ST)).join("")+[-104,-84,-64,-44,38,58,78,98].map(a=>P(`M${a-5} -10V-34Q${a} -42 ${a+5} -34V-10Z`,"#3c4654")).join("")
+    +R(-27,-128,54,128,"#c6c0b3")+[-27,-9,9,21].map(a=>R(a,-135,6,8,"#c6c0b3")).join("")+R(-31,-136,7,136,SD)+R(24,-136,7,136,SD)+C(0,-106,12,"#f7f3e6",`stroke="${SD}" stroke-width="2.5"`)+L(0,-106,0,-114,"#222",1.6)+L(0,-106,6,-103,"#222",1.6)
+    +[-12,0,12].map(a=>P(`M${a-4} -58V-82Q${a} -90 ${a+4} -82V-58Z`,"#3c4654")).join("")+P("M-13 0V-26Q0 -44 13 -26V0Z","#4b2e1c")+L(0,-136,0,-160,"#777",1.6)+P("M0 -160h22l-5 6 5 6h-22z",M),tr(x,y,0,s));
+  const PEN=(x,y,t,r=0,z=11)=>G(P("M-32 -12H28L38 0L28 12H-32Z",M,'stroke="#fff" stroke-width="1.5"')+T(0,z*.36,t,z,"#fff"),tr(x,y,r));
+  const CAP=(o,x,y,h)=>{const w=HW(o,h),t=y-h*.38;return P(`M${q(x-w*.46)} ${q(t+h*.12)}V${q(t-h*.06)}H${q(x+w*.46)}V${q(t+h*.12)}Q${q(x)} ${q(t+h*.02)} ${q(x-w*.46)} ${q(t+h*.12)}Z`,MD)+P(`M${q(x-w*.85)} ${q(t-h*.1)}L${q(x)} ${q(t-h*.32)}L${q(x+w*.85)} ${q(t-h*.1)}L${q(x)} ${q(t+h*.08)}Z`,M,'stroke="#fff" stroke-width=".8"')+L(x,t-h*.12,x+w*.62,t-h*.04,"#f2c230",1.6)+L(x+w*.62,t-h*.04,x+w*.62,t+h*.24,"#f2c230",2.2)};
+  const LAWN=y=>FLOOR(y,"#5e9a45","#3e7430"),J={txt:"F",trim:"#fff"},W={txt:"F",trim:M};
+  const s=bowlSeries("fordham"),f=(...a)=>bowlSlide("fdm",...a);
+  return [
+   f("#6a0a30","Lucas vs. Dylan","The Fordham Bowl",()=>SKY("#8fc1ea","#e3f0fa")+[[-6,18],[300,22],[24,14],[276,15]].map(([x,r])=>C(x,126,r+8,"#a8562a")+C(x+9,116,r,"#c8762f")).join("")+KEAT(150,146,.86)+LAWN(144)+CH("lucas",78,112,48,M,"jersey",{...J,arms:[null,[1,.75]]})+CH("dylan",222,112,48,"#f4f1ea","jersey",{...W,arms:[[-1,.75],null]})+G(R(-46,-10,92,20,M,'rx="3" stroke="#fff" stroke-width="1.5"')+T(0,4.5,"FORDHAM BOWL",10.5,"#fff"),tr(150,178)),
+     "Two roommates, one campus in the Bronx and one matchup that makes the whole apartment awkward for a week. Lucas founded the league. Dylan showed up in 2023 and started taking his lunch money."),
+   f("#7a2a3a","2023 · Week 7","Move-In Day",()=>SKY("#e9dcc6","#d8c6a6")+R(28,26,62,52,"#9fd0ef",'stroke="#fff" stroke-width="4"')+L(59,26,59,78,"#fff",3)+PEN(154,34,"FORDHAM",-3,9)+FLOOR(152,"#a9774a","#855a35")+R(214,18,72,136,"#6b4423",'stroke="#4a2d16" stroke-width="4"')+C(224,90,3,"#e8c574")
+      +CH("lucas",66,104,42,M,"hoodie",{arms:[[-.9,1.2],[.9,1.2]]})+CH("dylan",204,92,46,"#f4f1ea","jersey",{...W,arms:[[-.7,1.35],[.7,1.35]]})+[["LAMAR 33.9",166],["TYREEK 25.8",144]].map(([t,y])=>R(166,y-8,76,21,"#c99a63",'stroke="#8a6236" stroke-width="1.5"')+T(204,y+6,t,9,"#3a230f")).join(""),
+     "Lucas's roommate joins the league, unpacks Lamar Jackson and Tyreek Hill, and wins the first Fordham Bowl 147.08 to 105.06. Welcome to the building. Lucas finishes 3-10."),
+   f("#5a0026","2024 · Week 3","Dean's List",()=>SKY("#7fb4e0","#dcecf8")+KEAT(150,140,.74)+LAWN(140)+CONF(36,8,[M,"#fff","#f2c230"])+CH("dylan",106,104,50,M,"robe",{arms:[[-.7,1.2],[1.15,.35]]})+CAP("dylan",106,104,50)+TROPHY(166,124,1.3)+TOILET(238,186,1.5)+CH("lucas",238,120,36,"#77808c","hoodie",{len:1.7,arms:[[-.5,1.1],[.5,1.1]]}),
+     "Dylan wins 131.22 to 102.74 behind 30.9 from Josh Allen, then goes on to win the league in his second season. Same semester, same apartment: Lucas goes 5-8 and takes the Sacko."),
+   f("#7a1f3d","2025 · Week 8","Missed the Ram Van",()=>SKY("#f2b27a","#fbe3c0")+CITY(140,"#9a6a5a",22,"#ffe3a8")+FLOOR(140,"#55555c","#3c3c42")+[0,1,2,3,4].map(i=>R(i*70-10,176,36,4,"#f2d46b")).join("")+G(R(-72,-62,136,56,M,'rx="9"')+P("M58 -44H64Q82 -40 84 -20V-6H58Z",M)+R(-72,-24,154,5,"#fff")+[-62,-28].map(a=>R(a,-52,28,20,"#cfe6f5",'rx="3"')).join("")+R(8,-54,46,26,"#cfe6f5",'rx="3"')+T(4,-9,"RAM VAN",10,"#fff")+C(-42,-3,12,"#151515")+C(-42,-3,5,"#999")+C(50,-3,12,"#151515")+C(50,-3,5,"#999"),tr(204,166))+F("dylan",235,125,27)
+      +CH("lucas",62,108,42,M,"jersey",{...J,arms:[[-.9,.1],[1.2,-.1]]})+T(98,66,"WAIT!",12,"#5a0026")+L(8,132,26,132,"#fff",2)+L(2,146,22,146,"#fff",2),
+     "137.28 to 128.86. Breece Hall drops 32.9 for Dylan, a year after Lucas started him in this same game and got 18.3. Lucas recovers and makes the final. Dylan still has the bragging rights in the kitchen."),
+   f("#8a6212","2026 · Week 7","Ring the Victory Bell",()=>SKY("#26406e","#e59a6a")+RAYS(196,72,"#ffe9a8",18,.2)+LAWN(150)+R(140,30,8,124,"#6b4423")+R(246,30,8,124,"#6b4423")+R(134,24,126,10,"#7d5230")+G(P("M-28 26Q-22 18 -20 -6Q-18 -26 0 -26Q18 -26 20 -6Q22 18 28 26Z","#d4a937",'stroke="#8a6a12" stroke-width="2"')+R(-31,24,62,6,"#b8862a")+C(0,34,6,"#7a5a10")+R(-3,-34,6,9,"#555"),tr(197,72,14))
+      +L(190,108,112,122,"#f4efe1",2)+CH("lucas",76,102,50,M,"jersey",{...J,arms:[[-.9,-.5],[.78,.42]],bob:1})+[[236,58],[250,72],[150,56]].map(([x,y],i)=>T(x,y,["DING","DONG","DING"][i],9,"#fff")).join("")+CH("dylan",274,132,26,"#77808c","hoodie",{arms:[[-.4,-.05],[.4,-.05]],top:1}),
+     "Zero for three, and then Lucas finally gets one: 144.58 to 101.78, the biggest blowout in Fordham Bowl history. Joe Burrow has 28.9, Zay Flowers 23.7. Somebody wake up the Bronx."),
+   f("#3d0a22","2026 · Weeks 13 and 15","Finals Week",()=>SKY("#2c1a24","#4a2433")+[...Array(5)].map((_,i)=>R(i*62-4,12,54,92,"#6b4423")+[0,1,2].map(j=>[...Array(8)].map((_,b)=>R(i*62+b*6,18+j*30,5,22,[M,"#2f5a8a","#c9a227","#3f7a4a","#ddd"][(i+j+b)%5])).join("")).join("")).join("")+CH("lucas",82,102,46,M,"hoodie",{arms:[[-.6,1.35],[1,.1]]})+CH("dylan",218,102,46,"#f4f1ea","jersey",{...W,arms:[[-.5,.1],[.5,.1]],top:1})+R(-20,152,340,60,"#7a4e2a")+R(-20,150,340,5,"#95653a")
+      +CARD(84,174,72,34,["LUCAS","94.48"],-4,11)+CARD(216,174,72,34,["DYLAN","91.66"],4,11)+CARD(150,132,84,16,["BENCH: MENDOZA 28.0"],0,7),
+     "Dylan takes Week 13, 124.8 to 109.34. Two weeks later they meet in the playoffs for the first time and Lucas survives 94.48 to 91.66. Dylan started Cam Ward for 18.8 and left Fernando Mendoza's 28.0 on the bench. That's the game."),
+   {c:"cs-sc bw fdm",st:"--c:#6a0a30",html:`<div class="wr-k">The Fordham Bowl · Official transcript</div><div class="cs-title">${s.lead}</div>${s.html}<p class="wr-t">Dylan won the first three. Lucas won the first one in the playoffs. Nobody has done the dishes since.</p>`}]}
 function careerPicker(){const box=$("#csPick");if(!box||box.dataset.ready)return;box.dataset.ready=1;
   const os=ORDER.filter(o=>CS.CAREER[o]&&OWNERS[o]);
   const f=$("#csFaces");if(f)f.innerHTML=["kyle","charles","fluff","squirm","lucas"].map(o=>av(o)).join("");
