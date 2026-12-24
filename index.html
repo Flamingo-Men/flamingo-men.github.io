@@ -4761,7 +4761,7 @@ function renderDrafts(){
 }
 
 /* ---------- TEAMS ---------- */
-let current="kyle",teamYear=null,teamYrs=[];
+let current="kyle",teamYear=null,teamYrs=[],ownerPicked=false;
 function draftedMost(o){
   const m={};
   Object.entries(DRAFTS).forEach(([y,D])=>D.teams.forEach(([n,ow],c)=>{if(ow!==o)return;D.cols[c].forEach(v=>{if(!v)return;const[p,pos]=v.split("/");if(pos==="DST"||pos==="K")return;(m[p]=m[p]||[]).push(+y)})}));
@@ -4782,13 +4782,15 @@ function logoWall(o,names,yrs){
   return `<h3 class="lg-h" id="lgH">Pick a season:</h3><div class="lgwall" role="group" aria-labelledby="lgH">${line.map(({y,r,all})=>{if(!all)return `<div class="lg-gap"><span>Did not play</span><span class="lg-d" aria-hidden="true"></span><small>${y}</small></div>`;const won=CHAMPS[y]?.o===o?", Champion":SACKOS[y]?.o===o?", Sacko":"";
     return `<button type="button" class="lg" data-ty="${y}" aria-pressed="${y===teamYear}" aria-label="${y}: ${esc(all.join(" / "))}${r?`, ${r.w}-${r.l}${r.est?" estimated":""}`:""}${won}. Open this season.">${seasonLogo(o,y,all[0],"lg-i")}<b>${esc(all[0])}</b>${all.length>1?`<span class="lg-x">also ${esc(all.slice(1).join(" / "))}</span>`:""}<span class="lg-r">${r?`<span>${r.w}-${r.l}${r.est?' <i>est.</i>':""}</span>`:""}${schMark(o,y)}</span><span class="lg-s" aria-hidden="true"></span><span class="lg-d" aria-hidden="true"></span><small>${y}</small></button>`}).join("")}</div>`}
 function renderTeams(){
-  const list=ORDER;
+  // this season's owners first, then everyone else, each A to Z by the name shown (Kyle 2026-12-24)
+  const lastY=Math.max(...Object.values(S).flatMap(x=>Object.keys(x.seasons).map(Number))),on=o=>S[o]?.seasons[lastY]?0:1;
+  const list=[...ORDER].sort((a,b)=>on(a)-on(b)||short(a).localeCompare(short(b)));
   const tp=$("#teamPicker"),tpx=tp.scrollLeft;
   tp.style.setProperty("--cols",Math.ceil(list.length/2));
   tp.innerHTML=list.map(o=>`<button type="button" class="owner-pill" data-o="${o}" aria-pressed="${o===current}">${av(o)}<span>${esc(short(o))}</span></button>`).join("");
-  $("#teamPicker").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;current=b.dataset.o;teamYear=null;renderTeams();$("#profile").scrollIntoView({behavior:"smooth",block:"start"})};
-  // keep the sideways scroll where it was, and bring the picked owner into view if it is off screen
-  tp.scrollLeft=tpx;{const b=tp.querySelector('[aria-pressed="true"]');if(b&&tp.scrollWidth>tp.clientWidth){const l=b.offsetLeft-tp.offsetLeft,r=l+b.offsetWidth;if(l<tp.scrollLeft||r>tp.scrollLeft+tp.clientWidth)tp.scrollLeft=l-16}}
+  $("#teamPicker").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;current=b.dataset.o;ownerPicked=true;teamYear=null;renderTeams();$("#profile").scrollIntoView({behavior:"smooth",block:"start"})};
+  // keep the sideways scroll where it was, and bring the picked owner into view if it is off screen (until someone is picked, the row opens at its start)
+  tp.scrollLeft=tpx;if(ownerPicked){const b=tp.querySelector('[aria-pressed="true"]');if(b&&tp.scrollWidth>tp.clientWidth){const l=b.offsetLeft-tp.offsetLeft,r=l+b.offsetWidth;if(l<tp.scrollLeft||r>tp.scrollLeft+tp.clientWidth)tp.scrollLeft=l-16}}
   const o=current,O=OWNERS[o],t=totals(o),names=teamNames(o);
   const yrs=S[o]?Object.keys(S[o].seasons).map(Number):[];
   Object.keys(names).forEach(y=>{if(!yrs.includes(+y))yrs.push(+y)});
@@ -7632,7 +7634,7 @@ function renderPlayer(){const r=PLAYERS.p[plCur],ys=Object.keys(r.y).map(Number)
 /* ---------- SEARCH ---------- */
 const PAGES=[["Home","#home","Front page"],["History","#history","Eras, brackets, draft boards, weekly matchups"],["Draft boards","#drafts","Every draft board, in History"],["Teams","#teams","Owner profiles, schedules, rosters"],["Records","#records","League records, stats, all-time and season standings, all moves"],["Rankings","#rankings","Power, drafting, trading, waivers, top 10 trade rapes, pickups, worst drops and seasons"],["Champions","#champions","Every title"],["Sackos","#sackos","Every last place"],["Rules","#rules","League rules, commissioners and votes"],["ESPN","#espn","Every ESPN season in full: lineups, box scores, standings, players, drafts and moves"]];
 let sSel=0,sItems=[];
-function goTeam(o){current=o;teamYear=null;if(location.hash==="#teams")route();else location.hash="#teams"}
+function goTeam(o){current=o;ownerPicked=true;teamYear=null;if(location.hash==="#teams")route();else location.hash="#teams"}
 function goYear(y){histYear=y;histMode="year";histWeek=null;openGame=null;if(location.hash==="#history")route();else location.hash="#history"}
 function searchRun(){const q=pnorm($("#q").value),raw=$("#q").value.trim().toLowerCase(),box=$("#sres");
   if(!raw){box.hidden=true;$("#q").setAttribute("aria-expanded","false");return}
