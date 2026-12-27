@@ -1409,6 +1409,20 @@ dialog.wrpdlg::backdrop{background:rgba(10,14,28,.6)}
 .acro .a-poof{animation:aPoof 5s ease-out infinite}@keyframes aPoof{0%{opacity:1;transform:scale(.5)}7%{opacity:.95;transform:scale(1.25)}13%,100%{opacity:0;transform:scale(1.6)}}
 .acro .a-push{animation:aPush .38s ease-in-out infinite alternate}@keyframes aPush{to{transform:translateX(var(--px,4px))}}
 .acro .a-wob{animation:aWob .38s ease-in-out infinite alternate}@keyframes aWob{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+/* calendar scenes (Kyle 2026-12-27): holidays, the drafts and the off-season beach; JS in the HERO CALENDAR block */
+.acro .a-fw{animation:aFw 2.8s ease-out infinite}@keyframes aFw{0%{transform:scale(.05);opacity:0}8%{opacity:1}55%{transform:scale(1);opacity:1}100%{transform:scale(1.12) translateY(5px);opacity:0}}
+.acro .a-fall{animation:aFall 7s linear infinite}@keyframes aFall{to{transform:translate(var(--dx,14px),362px) rotate(var(--rot,0deg))}}
+.acro .a-rise{animation:aRise 5s ease-in infinite}@keyframes aRise{0%{transform:scale(.6);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translateY(var(--ry,-130px)) scale(1.1);opacity:0}}
+.acro .a-drift{animation:aDrift 70s linear infinite}@keyframes aDrift{from{transform:translateX(-90px)}to{transform:translateX(630px)}}
+.acro .a-wave{animation:aWave 3.2s linear infinite}@keyframes aWave{to{transform:translateX(-40px)}}
+.acro .a-bob{animation:aBob 2.6s ease-in-out infinite}@keyframes aBob{0%,100%{transform:rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+.acro .a-nod{animation:aNod 6s ease-in-out infinite}@keyframes aNod{0%,70%,100%{transform:none}80%,90%{transform:rotate(7deg)}}
+.acro .a-sway{animation:aSway 4s ease-in-out infinite alternate}@keyframes aSway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.acro .a-tx{animation:aTx 1.7s linear infinite alternate}@keyframes aTx{to{transform:translateX(var(--tx,100px))}}
+.acro .a-ty{animation:aTy .85s ease-out infinite alternate}@keyframes aTy{to{transform:translateY(var(--ty,-40px))}}
+.acro .a-flap{animation:aFlap .3s ease-in-out infinite alternate}@keyframes aFlap{to{transform:scaleY(.45)}}
+.acro .a-drop{animation:aDrop 8s ease-in-out infinite}@keyframes aDrop{0%,8%{transform:none}70%,100%{transform:translateY(86px)}}
+.acro .a-shot{animation:aShot 3.6s ease-in infinite}@keyframes aShot{0%,20%{transform:none;opacity:0}24%{opacity:1}52%{transform:translate(var(--tx,100px),var(--ty,40px));opacity:1}58%,100%{transform:translate(var(--tx,100px),var(--ty,40px));opacity:0}}
 @keyframes aTw{50%{opacity:.15}}
 @keyframes aHop{0%,52%,100%{transform:none}62%{transform:translateY(-16px)}72%{transform:scale(1.06,.92)}80%{transform:none}}
 @keyframes aChick{0%{transform:none}45%{transform:translateX(14px)}50%{transform:translateX(14px) scaleX(-1)}95%{transform:scaleX(-1)}100%{transform:none}}
@@ -1429,7 +1443,7 @@ dialog.wrpdlg::backdrop{background:rgba(10,14,28,.6)}
 @media (max-width:860px){.hero-txt{grid-template-columns:minmax(0,1fr)}.hero-txt p{margin-top:12px}}
 /* phones: just the title over the scene, no intro line or counts */
 @media (max-width:640px){.acro-box{max-width:none;width:auto;margin-inline:-16px;border-radius:0;box-shadow:none}.hero-txt>div:last-child{display:none}.hero .wrap{padding-block:18px 0;gap:12px}}
-@media (prefers-reduced-motion:reduce){.acro *{animation:none!important}.acro .a-order,.acro .a-ping,.acro .a-say3,.acro .a-altB,.acro .a-jabB,.acro .a-bonk,.acro .a-pow,.acro .a-dizzy,.acro .a-dream,.acro .a-coin,.acro .a-poof,.acro .a-cry{display:none}}
+@media (prefers-reduced-motion:reduce){.acro *{animation:none!important}.acro .a-order,.acro .a-ping,.acro .a-say3,.acro .a-altB,.acro .a-jabB,.acro .a-bonk,.acro .a-pow,.acro .a-dizzy,.acro .a-dream,.acro .a-coin,.acro .a-poof,.acro .a-cry,.acro .a-fall,.acro .a-shot{display:none}}
 .dash-status{font-family:var(--f-data);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dash-status .livedot{width:8px;height:8px;border-radius:50%;background:var(--bad);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.25}}
@@ -3933,9 +3947,9 @@ const ACRO_ACT={
 };
 // the league's flamingo (the old hero art) as a pink marble statue, head centred on (hx, hy) at scale k; a spotlight glow
 // behind it and a glint keep it readable against the dark temple. Only its neck and head clear the back row.
+const ACRO_BIRD=`<path d="M160 172 L162 200 L160 226" fill="none" stroke="#f48fb1" stroke-width="3.5" stroke-linecap="round"/><path d="M168 172 L182 196 L164 192" fill="none" stroke="#f48fb1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 150 L106 142 L112 152 L102 156 L122 160 Z" fill="#e0517a"/><ellipse cx="160" cy="154" rx="40" ry="23" fill="#ff7fa0" transform="rotate(-12 160 154)"/><path d="M188 146 C206 128 206 112 192 102 C176 91 174 72 190 64 C200 59 210 62 213 70" fill="none" stroke="#ff7fa0" stroke-width="8" stroke-linecap="round"/><path d="M196 122 C199 114 197 108 190 104 M178 84 C177 76 180 70 186 67" fill="none" stroke="#ffd3df" stroke-width="2" stroke-linecap="round" opacity=".75"/><circle cx="206" cy="68" r="8.5" fill="#ff7fa0"/><circle cx="203" cy="65" r="3" fill="#ffd3df" opacity=".7"/><path d="M212 63 L230 70 Q231 76 226 84 Q221 76 212 74 Z" fill="#fff3f6"/><path d="M224 68 L230 70 Q231 76 226 84 L222 78 Z" fill="#15203b"/><circle cx="205" cy="66" r="1.8" fill="#15203b"/><g transform="rotate(-28 190 160)"><ellipse cx="190" cy="160" rx="19" ry="11" fill="#8b4a2b" stroke="#5e2f18" stroke-width="1.5"/><path d="M180 160 H200" stroke="#fff" stroke-width="1.6"/></g><path d="M136 146 C150 132 178 134 196 150 C190 164 176 170 162 168 C150 166 140 158 136 146 Z" fill="#f06292"/>`;
 function acroStatue(hx,hy,k){const {E,RG}=CS.kit;
-  const bird=`<path d="M160 172 L162 200 L160 226" fill="none" stroke="#f48fb1" stroke-width="3.5" stroke-linecap="round"/><path d="M168 172 L182 196 L164 192" fill="none" stroke="#f48fb1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 150 L106 142 L112 152 L102 156 L122 160 Z" fill="#e0517a"/><ellipse cx="160" cy="154" rx="40" ry="23" fill="#ff7fa0" transform="rotate(-12 160 154)"/><path d="M188 146 C206 128 206 112 192 102 C176 91 174 72 190 64 C200 59 210 62 213 70" fill="none" stroke="#ff7fa0" stroke-width="8" stroke-linecap="round"/><path d="M196 122 C199 114 197 108 190 104 M178 84 C177 76 180 70 186 67" fill="none" stroke="#ffd3df" stroke-width="2" stroke-linecap="round" opacity=".75"/><circle cx="206" cy="68" r="8.5" fill="#ff7fa0"/><circle cx="203" cy="65" r="3" fill="#ffd3df" opacity=".7"/><path d="M212 63 L230 70 Q231 76 226 84 Q221 76 212 74 Z" fill="#fff3f6"/><path d="M224 68 L230 70 Q231 76 226 84 L222 78 Z" fill="#15203b"/><circle cx="205" cy="66" r="1.8" fill="#15203b"/><g transform="rotate(-28 190 160)"><ellipse cx="190" cy="160" rx="19" ry="11" fill="#8b4a2b" stroke="#5e2f18" stroke-width="1.5"/><path d="M180 160 H200" stroke="#fff" stroke-width="1.6"/></g><path d="M136 146 C150 132 178 134 196 150 C190 164 176 170 162 168 C150 166 140 158 136 146 Z" fill="#f06292"/>`;
-  return E(hx-8,hy+30,70,62,RG(["#ff7fa0@.38","#ff7fa0@0"]))+`<g transform="translate(${hx} ${hy}) scale(${k}) translate(-206 -68)">${bird}</g>`
+  return E(hx-8,hy+30,70,62,RG(["#ff7fa0@.38","#ff7fa0@0"]))+`<g transform="translate(${hx} ${hy}) scale(${k}) translate(-206 -68)">${ACRO_BIRD}</g>`
     +`<g transform="translate(${hx+11} ${hy-12})"><path class="pf-spark" d="M0-6L1.4-1.4L6 0L1.4 1.4L0 6L-1.4 1.4L-6 0L-1.4-1.4Z" fill="#fff3b0"/></g>`}
 // the backdrop: night sky in the corners, the Parthenon's pediment and columns, and the three marble steps the rows stand on
 function acroBg(){const {R,P,C,E,T,LG,RG,rng}=CS.kit,{W,H,rows}=ACRO,rnd=rng(7);
@@ -3988,7 +4002,8 @@ function acroPO(){const d=DASH,B=d&&d.bracket;if(!B||!B.weeks||!B.seeds)return n
   Object.keys(sd).forEach(k=>seed[sd[k]]=+k);
   const n=Object.keys(sd).length;if(n<10||[1,2,3,4,5,6,n-3,n-2,n-1,n].some(k=>!sd[k]||!OWNERS[sd[k]]))return null;
   // the round is the playoff week being played (d.last stops at the end of the regular season, so it can't say)
-  let r=force||(d.last>=d.reg&&d.week>d.reg&&d.week<=d.reg+3?d.week-d.reg:0);if(!r)return null;
+  // and only inside that season's dates, so the last playoff scene does not sit there all off-season (Kyle 2026-12-27)
+  let r=force||(d.last>=d.reg&&d.week>d.reg&&d.week<=d.reg+3&&seSeason(seToday())===d.year?d.week-d.reg:0);if(!r)return null;
   const [w1,w2]=B.weeks,act=B.actual||{};
   const gm=(A,w,o)=>(A[w]||[]).find(g=>g.b&&(g.a.o===o||g.b.o===o)),W=g=>g&&g.win?g[g.win].o:null;
   const sacko=[n-3,n-2,n-1,n].map(k=>sd[k]);
@@ -3998,7 +4013,7 @@ function acroPO(){const d=DASH,B=d&&d.bracket;if(!B||!B.weeks||!B.seeds)return n
   if(r>2&&!(f1&&f2))r=2;
   let skf=null;
   if(r===3){const L=sackoSemis().map(g=>g.lose).filter(Boolean);skf=L.length===2?L:force?[sd[n],sd[n-1]]:null}
-  return {r,seed,byes:[sd[1],sd[2]],r1:[[sd[4],sd[5]],[sd[3],sd[6]]],semis:[[sd[1],s1],[sd[2],s2]],fin:[f1,f2],sacko,skf,sk:acroSk(),
+  return {r,force,seed,byes:[sd[1],sd[2]],r1:[[sd[4],sd[5]],[sd[3],sd[6]]],semis:[[sd[1],s1],[sd[2],s2]],fin:[f1,f2],sacko,skf,sk:acroSk(),
     key:["po",r,sd[1],sd[2],s1,s2,f1,f2,sacko.join(),skf&&skf.join()].join("|")}}
 const apAt=(x,y,inner,k=1)=>`<g transform="translate(${x-52*k} ${y-147*k})${k!==1?` scale(${k})`:""}">${inner}</g>`;
 const apWho=(o,tip,inner)=>`<g class="ac" data-o="${o}"><title>${esc(short(o)+": "+tip)}</title>${inner}</g>`;
@@ -4141,12 +4156,481 @@ function acroPOScene(st){const {W,H}=ACRO,lab={1:"Round 1 of the playoffs: the t
     s+=st.r===1?apFeast(st)+apRam(st):st.r===2?apBox(st):apCars(st);
     s+=st.r===3&&st.skf?apThrone(st):apSacko(st);
     return s},`0 0 ${W} ${H}`).replace("<svg ",`<svg class="acro-svg" role="img" aria-label="${esc(lab)}" `).replace(' aria-hidden="true"',"")}
+/* ---------- HERO CALENDAR (Kyle 2026-12-27) ----------
+   The hero changes with the time of year, by the visitor's own date, with nothing to refresh. Only this season's owners appear
+   in these scenes (seCast). What shows, first match wins:
+     1. a holiday or the NFL Draft, from seven days before through the day after (SE_EV; the nearest one wins an overlap).
+        While a playoff round is on as well, the playoff scene and the holiday scene take turns, one per visit (seTurn).
+     2. the league draft room, July 15 to August 15.
+     3. the NFL season, kickoff Thursday through the Wednesday after the Week 17 final: the Acropolis, or the playoff scenes above.
+     4. otherwise the off-season: the beach, with flamingos in the ocean.
+   ?acro=beach, ldraft, nfldraft, newyear, valentine, stpat, easter, memorial, july4, labor, halloween, thanks or xmas shows a
+   scene on demand, and ?day=2027-07-20 shows what a given date would show. */
+const seQ=k=>new URLSearchParams(location.search).get(k)||"";
+function seToday(){const m=seQ("day").match(/^(\d{4})-(\d\d?)-(\d\d?)$/),t=m?new Date(+m[1],m[2]-1,+m[3]):new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+// the nth weekday of a month (n = -1 for the last one)
+const seNth=(y,m,wd,n)=>{if(n>0)return new Date(y,m,1+(wd-new Date(y,m,1).getDay()+7)%7+(n-1)*7);const l=new Date(y,m+1,0);return new Date(y,m,l.getDate()-(l.getDay()-wd+7)%7)};
+function seEaster(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;
+  return new Date(y,Math.floor(n/31)-1,n%31+1)}
+// NFL Draft first days the league has announced, [month, day]; other years fall back to the last Thursday of April
+const SE_NFLD={2027:[3,29]};
+const SE_EV={newyear:y=>[new Date(y,0,1)],valentine:y=>[new Date(y,1,14)],stpat:y=>[new Date(y,2,17)],easter:y=>[seEaster(y)],
+  nfldraft:y=>{const s=SE_NFLD[y]?new Date(y,SE_NFLD[y][0],SE_NFLD[y][1]):seNth(y,3,4,-1);return [s,new Date(y,s.getMonth(),s.getDate()+2)]},
+  memorial:y=>[seNth(y,4,1,-1)],july4:y=>[new Date(y,6,4)],labor:y=>[seNth(y,8,1,1)],halloween:y=>[new Date(y,9,31)],thanks:y=>[seNth(y,10,4,4)],xmas:y=>[new Date(y,11,25)]};
+const seGap=(a,b)=>Math.round((a-b)/864e5);
+function seEvent(t){let best=null;
+  for(let y=t.getFullYear()-1;y<=t.getFullYear()+1;y++)for(const k in SE_EV){const [a,b=a]=SE_EV[k](y),da=seGap(t,a),db=seGap(t,b);if(da<-7||db>1)continue;
+    const dist=da<0?-da:db>0?db:0;if(!best||dist<best.dist)best={k,y,dist}}
+  return best}
+// kickoff is the Thursday after Labor Day; the fantasy final (Week 17) ends 116 days later, and the scene stays two more days
+const seKick=y=>{const l=seNth(y,8,1,1);return new Date(y,8,l.getDate()+3)};
+function seSeason(t){for(const y of [t.getFullYear()-1,t.getFullYear()]){const a=seKick(y),g=seGap(t,a);if(g>=0&&g<=118)return y}return 0}
+function sePick(){const q=seQ("acro"),t=seToday();
+  if(SE_DRAW[q])return {k:q,y:t.getFullYear()+(q==="newyear"&&t.getMonth()>5?1:0),force:1};
+  if(q)return null;
+  const ev=seEvent(t);if(ev)return ev;
+  const m=t.getMonth(),d=t.getDate();if((m===6&&d>=15)||(m===7&&d<=15))return {k:"ldraft",y:t.getFullYear()};
+  return seSeason(t)?null:{k:"beach",y:t.getFullYear()}}
+// a holiday inside the playoffs: the two scenes take turns, one per visit (kept in localStorage, like the Sacko row)
+let seTurnLook=null;
+function seTurn(){if(seTurnLook)return seTurnLook==="hol";let v="hol";try{if(localStorage.getItem("fm-acro-hol")==="hol")v="po";localStorage.setItem("fm-acro-hol",v)}catch(e){}
+  seTurnLook=v;return v==="hol"}
+// this season's owners, in league order
+const seCast=()=>{const ly=Math.max(...Object.values(S).flatMap(x=>Object.keys(x.seasons).map(Number)));return ORDER.filter(o=>OWNERS[o]&&S[o]?.seasons[ly])};
+// the named owners first (when they are playing this season), then everyone else
+const seOrd=(c,first)=>[...first.filter(o=>c.includes(o)),...c.filter(o=>!first.includes(o))];
+// a team photo in two rows that stand between each other: [x, feet y, scale] for n people, back row first
+const seRows=(n,yb=244,yf=326,kb=.9,kf=1)=>{const nb=Math.ceil((n+1)/2),nf=n-nb,st=Math.min(78,468/Math.max(1,nb-1));
+  return [...Array.from({length:nb},(_,i)=>[269+(i-(nb-1)/2)*st,yb,kb]),...Array.from({length:nf},(_,i)=>[269+(i-(nf-1)/2)*st,yf,kf])]};
+const seMan=(o,[x,y,k=1],p,extra,tip,cls)=>{const f=podFig(o,p)+(extra||"");return apWho(o,tip,apAt(x,y,cls?acPiv(52,147,cls,f,p.d):f,k))};
+// people drawn back to front; each entry is [feet y, svg]
+const seStack=a=>a.sort((p,q)=>p[0]-q[0]).map(p=>p[1]).join("");
+const seAn=(x,y,cls,inner,st="")=>`<g transform="translate(${x} ${y})"><g class="an ${cls}"${st?` style="${st}"`:""}>${inner}</g></g>`;
+const SE_HEART="M0 4.6C-7 -.4 -5.2 -6 -2.2 -6C-.8 -6 0 -4.9 0 -4C0 -4.9 .8 -6 2.2 -6C5.2 -6 7 -.4 0 4.6Z";
+const seHeart=(x,y,k=1,col="#ff4f7b")=>`<g transform="translate(${x} ${y}) scale(${k})">${CS.kit.P(SE_HEART,col,'stroke="rgba(0,0,0,.35)" stroke-width=".6" stroke-linejoin="round"')}</g>`;
+const seSpark=(x,y,d=0,k=1,col="#fff3b0")=>`<g transform="translate(${x} ${y}) scale(${k})"><path class="pf-spark" style="animation-delay:-${d}s" d="M0-6L1.4-1.4L6 0L1.4 1.4L0 6L-1.4 1.4L-6 0L-1.4-1.4Z" fill="${col}"/></g>`;
+function seStars(n,seed,ymax){const {C,rng}=CS.kit,r=rng(seed);let s="";for(let i=0;i<n;i++){const x=r()*538,y=r()*ymax,z=.4+r()*.8;s+=C(x,y,z,"#fff",`opacity="${(.3+r()*.6).toFixed(2)}"${i%3?"":` class="tw" style="animation-delay:-${(i%7)*.6}s"`}`)}return s}
+// a firework that opens and fades at (x, y)
+function seFw(x,y,r,col,d,per=2.8){const {L,C}=CS.kit;let s="";for(let i=0;i<12;i++){const a=i*Math.PI/6,cx=Math.cos(a),sy=Math.sin(a);s+=L(cx*r*.28,sy*r*.28,cx*r,sy*r,col,1.7)+C(cx*r,sy*r,1.7,"#fff")+(i%2?C(cx*r*.6,sy*r*.6,1.1,col):"")}
+  return seAn(x,y,"a-fw",s,`animation-duration:${per}s;animation-delay:-${d}s`)}
+// n things falling down the whole scene (snow, confetti, leaves), each drawn by draw(i, rnd) around 0,0
+function seFall(n,seed,draw,dur=7){const {rng,q}=CS.kit,r=rng(seed);let s="";
+  for(let i=0;i<n;i++){const x=r()*538,d=dur*(.7+r()*.6);s+=seAn(q(x),-12,"a-fall",draw(i,r),`animation-duration:${q(d)}s;animation-delay:-${q(r()*d)}s;--dx:${q(r()*44-22)}px;--rot:${Math.round(r()*480)}deg`)}
+  return s}
+const seConf=(n,seed,cols)=>seFall(n,seed,i=>CS.kit.R(-1.8,-3,3.6,6,cols[i%cols.length]),6);
+// something thrown back and forth between two people: from (x, y), dx across and rising h on the way
+const seToss=(x,y,dx,h,inner,per=1.7)=>`<g transform="translate(${x} ${y})"><g class="an a-tx" style="--tx:${dx}px;animation-duration:${per}s"><g class="an a-ty" style="--ty:${-h}px;animation-duration:${per/2}s">${inner}</g></g></g>`;
+// a string of pennants or bulbs sagging between (x1, y) and (x2, y)
+function seString(x1,x2,y,sag,n,draw){const {P,q}=CS.kit;let s=P(`M${x1} ${y}Q${(x1+x2)/2} ${y+sag*2} ${x2} ${y}`,"none",'stroke="rgba(255,255,255,.55)" stroke-width="1"');
+  for(let i=0;i<n;i++){const t=(i+.5)/n,x=x1+(x2-x1)*t,yy=y+sag*4*t*(1-t);s+=`<g transform="translate(${q(x)} ${q(yy)})">${draw(i)}</g>`}return s}
+const seFlag=(x,y,k=1)=>{const {R,L}=CS.kit;let f=R(0,0,26,15,"#f4f1ea");for(let i=0;i<4;i++)f+=R(0,i*4.3,26,2.15,"#c8102e");f+=R(0,0,11,8.6,"#1f3f8f");
+  return L(x,y,x,y-30*k,"#d9d4c8",1.6*k)+`<g transform="translate(${x} ${y-30*k}) scale(${k})"><g class="an a-flag">${f}</g></g>`};
+// headwear for these scenes, drawn in head coordinates (see AC_3D)
+const seHat={
+  cone:(c1,c2="#fff")=>(o,H)=>{const {q,P,C,HW,HOFF}=CS.kit,w=HW(o,H),t=-H*.5+H*(HOFF[o]||0);
+    return P(`M${q(-w*.3)} ${q(t+H*.14)}L${q(w*.02)} ${q(t-H*.5)}L${q(w*.32)} ${q(t+H*.11)}Z`,c1,'stroke="rgba(0,0,0,.3)" stroke-width=".8" stroke-linejoin="round"')
+      +P(`M${q(-w*.2)} ${q(t-H*.05)}L${q(w*.23)} ${q(t-H*.09)}M${q(-w*.11)} ${q(t-H*.25)}L${q(w*.14)} ${q(t-H*.28)}`,"none",`stroke="${c2}" stroke-width="2.2"`)+C(w*.02,t-H*.5,3.4,c2,'stroke="rgba(0,0,0,.25)" stroke-width=".6"')},
+  top:(col,band,buckle)=>(o,H)=>{const {R,HAT,HW,HOFF}=CS.kit,w=HW(o,H),t=-H*.5+H*(HOFF[o]||0);
+    return HAT(o,"top",0,0,H,col)+R(-w*.5,t-H*.04,w,H*.11,band)+(buckle?R(-H*.075,t-H*.065,H*.15,H*.16,"none",`stroke="${buckle}" stroke-width="1.8"`):"")},
+  sam:(o,H)=>{const {R,E,HW,HOFF,STAR}=CS.kit,w=HW(o,H),t=-H*.5+H*(HOFF[o]||0);let s=R(-w*.5,t-H*.62,w,H*.72,"#f4f1ea",'stroke="rgba(0,0,0,.3)" stroke-width=".7"');
+    for(let i=0;i<3;i++)s+=R(-w*.5+w*(.1+i*.3),t-H*.62,w*.14,H*.6,"#c8102e");
+    return s+R(-w*.5,t-H*.08,w,H*.16,"#1f3f8f")+STAR(0,t,H*.06,"#fff")+STAR(-w*.3,t,H*.06,"#fff")+STAR(w*.3,t,H*.06,"#fff")+E(0,t+H*.1,w*.82,H*.09,"#f4f1ea",'stroke="rgba(0,0,0,.3)" stroke-width=".7"')},
+  ears:(o,H)=>{const {E,HW,HOFF}=CS.kit,w=HW(o,H),t=-H*.5+H*(HOFF[o]||0);
+    return [-1,1].map(d=>`<g transform="rotate(${d*12} ${d*w*.2} ${t})">${E(d*w*.22,t-H*.24,H*.1,H*.32,"#fff",'stroke="#c9c0c4" stroke-width=".8"')+E(d*w*.22,t-H*.22,H*.05,H*.24,"#ffb3c7")}</g>`).join("")},
+  hard:col=>(o,H)=>{const {q,P,R,HW,HOFF}=CS.kit,w=HW(o,H),t=-H*.5+H*(HOFF[o]||0);
+    return P(`M${q(-w*.52)} ${q(t+H*.15)}Q${q(-w*.52)} ${q(t-H*.3)} 0 ${q(t-H*.3)}Q${q(w*.52)} ${q(t-H*.3)} ${q(w*.52)} ${q(t+H*.15)}Z`,col,'stroke="rgba(0,0,0,.35)" stroke-width=".8"')
+      +R(-H*.045,t-H*.3,H*.09,H*.44,podShade(col,-.2))+R(-w*.64,t+H*.09,w*1.28,H*.075,col,'rx="1.5" stroke="rgba(0,0,0,.35)" stroke-width=".8"')},
+  antlers:(o,H)=>{const {P,q,HW,HOFF}=CS.kit,w=HW(o,H),t=-H*.5+H*(HOFF[o]||0);
+    return [-1,1].map(d=>P(`M${q(d*w*.2)} ${q(t+H*.1)}Q${q(d*w*.2)} ${q(t-H*.2)} ${q(d*w*.42)} ${q(t-H*.42)}M${q(d*w*.24)} ${q(t-H*.12)}L${q(d*w*.08)} ${q(t-H*.34)}M${q(d*w*.33)} ${q(t-H*.3)}L${q(d*w*.56)} ${q(t-H*.26)}`,"none",'stroke="#7a4a22" stroke-width="3" stroke-linecap="round"')).join("")},
+  shades:(o,H)=>CS.kit.SHADES(o,0,0,H),
+  santa:(o,H)=>{const {q,P,HAT,HW}=CS.kit,w=HW(o,H);
+    return HAT(o,"santa",0,0,H)+P(`M${q(-w*.4)} ${q(H*.14)}Q${q(-w*.44)} ${q(H*.66)} 0 ${q(H*.7)}Q${q(w*.44)} ${q(H*.66)} ${q(w*.4)} ${q(H*.14)}Q0 ${q(H*.52)} ${q(-w*.4)} ${q(H*.14)}Z`,"#fff",'stroke="#d9d4c8" stroke-width=".7"')},
+  of:(k,col)=>(o,H)=>CS.kit.HAT(o,k,0,0,H,col),
+  both:(...f)=>(o,H)=>f.map(g=>g(o,H)).join("")};
+// things held in a hand, in podFig's frame; the hand is where the pose puts it
+const seHand=(pose,s=1)=>{const h=(POD_POSE[pose]||POD_POSE.down)(s)[1];return [52+h[0],h[1]]};
+const seProp={
+  flute:(x,y)=>{const {P,L}=CS.kit;return P(`M${x-3.4} ${y-17}h6.8l-.9 9.5q-2.5 2.6-5 0z`,"rgba(235,245,255,.6)",'stroke="#eef4f9" stroke-width=".8"')+P(`M${x-2.8} ${y-13}h5.6l-.6 5q-2.2 2-4.4 0z`,"#f2cf63")+L(x,y-6,x,y+1,"#eef4f9",1)+L(x-3,y+1,x+3,y+1,"#eef4f9",1.2)},
+  horn:(x,y)=>{const {P,C}=CS.kit;return P(`M${x} ${y}l16 -11v10z`,"#4bd5ee",'stroke="rgba(0,0,0,.3)" stroke-width=".7"')+P(`M${x+6} ${y-4}v4.4M${x+11} ${y-7.4}v7`,"none",'stroke="#fff" stroke-width="1.4"')+C(x+18,y-6,1.6,"#ffd23f",'class="tw"')},
+  rose:(x,y)=>{const {C,L,E}=CS.kit;return L(x,y+8,x+1,y-9,"#2a8a4b",1.6)+E(x+4,y,3.4,1.5,"#2a8a4b",`transform="rotate(-30 ${x+4} ${y})"`)+C(x+1,y-11,4.4,"#d81e45",'stroke="#8e1230" stroke-width=".7"')+C(x+1,y-11,1.8,"#ff6f91")},
+  balloon:(x,y)=>CS.kit.L(x,y,x-2,y-30,"rgba(255,255,255,.8)",.7)+seAn(x-2,y-38,"a-bob",seHeart(0,0,2.1,"#e0312b")),
+  choc:(x,y)=>seHeart(x,y,2.2,"#b3121f")+CS.kit.P(`M${x-5} ${y-3}q5 4 10 0`,"none",'stroke="#ffd23f" stroke-width="1.2"'),
+  mug:(x,y)=>{const {R,E,P}=CS.kit;return P(`M${x+5} ${y-10}q7 1 5 7q-1 3-5 2`,"none",'stroke="#d9a441" stroke-width="2"')+R(x-6,y-14,11,15,"#e8a93b",'rx="1.5" stroke="#9a6a14" stroke-width=".8"')+E(x-.5,y-14.5,6.6,3,"#fff")+E(x-4,y-13,2.6,2.6,"#fff")},
+  basket:(x,y)=>{const {P,E}=CS.kit;return P(`M${x-10} ${y+2}q10 -22 20 0`,"none",'stroke="#a9773f" stroke-width="2"')+E(x-4,y+1,3.4,4.4,"#ff8fb1")+E(x+1,y,3.4,4.4,"#7be0ff")+E(x+6,y+1.4,3.4,4.4,"#ffe27a")+P(`M${x-11} ${y+2}h22l-3 11h-16z`,"#c9a36a",'stroke="#7a5a2e" stroke-width=".9"')+P(`M${x-9} ${y+6}h18M${x-8} ${y+10}h16`,"none",'stroke="#7a5a2e" stroke-width=".7"')},
+  egg:(x,y,c="#ffe27a",c2="#ff8fb1")=>{const {E,P}=CS.kit;return E(x,y,5,6.6,c,'stroke="rgba(0,0,0,.3)" stroke-width=".7"')+P(`M${x-4.6} ${y-1}q2.3 -3 4.6 0t4.6 0`,"none",`stroke="${c2}" stroke-width="1.6"`)},
+  burger:(x,y)=>{const {P,R}=CS.kit;return P(`M${x-7} ${y-5}q7 -9 14 0z`,"#d9953e",'stroke="#8a5a1e" stroke-width=".7"')+R(x-7.5,y-5,15,2.2,"#3fa34d")+R(x-7,y-3,14,3,"#6b3a1e")+R(x-7.5,y-.4,15,1.6,"#ffd23f")+R(x-7,y+1,14,3.4,"#d9953e",'rx="1.5" stroke="#8a5a1e" stroke-width=".7"')},
+  dog:(x,y)=>{const {R,P}=CS.kit;return R(x-9,y-3,18,6.5,"#e0b06a",'rx="3" stroke="#8a5a1e" stroke-width=".7"')+R(x-10.5,y-4.4,21,4,"#b3472e",'rx="2"')+P(`M${x-8} ${y-2.6}q2 -2.4 4 0t4 0t4 0t4 0`,"none",'stroke="#ffd23f" stroke-width="1.1"')},
+  can:(x,y,c="#c8102e")=>CS.kit.R(x-3.4,y-10,6.8,11,c,'rx="1.4" stroke="rgba(0,0,0,.35)" stroke-width=".7"')+CS.kit.R(x-3.4,y-6.5,6.8,3,"#f4f1ea"),
+  spatula:(x,y)=>{const {L,R}=CS.kit;return L(x,y+2,x+4,y-16,"#59616b",1.8)+R(x+.5,y-27,8,11,"#c9ced6",`rx="1.2" stroke="#59616b" stroke-width=".8" transform="rotate(12 ${x+4} ${y-16})"`)},
+  sparkler:(x,y,d=0)=>{const {L,STAR}=CS.kit;return L(x,y+3,x+5,y-17,"#c9ced6",1.1)+`<g class="tw" style="animation-duration:.5s;animation-delay:-${d}s">${STAR(x+5,y-18,6.4,"#fff3b0")}</g>`+seSpark(x+5,y-18,d,1.3,"#ffd23f")+seSpark(x+11,y-24,d+.6,.7)+seSpark(x-1,y-25,d+1.1,.7)},
+  flag:(x,y)=>{const {L,R}=CS.kit;let f=R(0,0,20,12,"#f4f1ea");for(let i=0;i<3;i++)f+=R(0,i*4.6,20,2.3,"#c8102e");f+=R(0,0,8.5,6.9,"#1f3f8f");
+    return L(x,y+4,x+2,y-24,"#d9d4c8",1.5)+`<g transform="translate(${x+2} ${y-24})"><g class="an a-flag">${f}</g></g>`},
+  pail:(x,y)=>{const {P,E}=CS.kit;return P(`M${x-7} ${y+1}q7 -13 14 0`,"none",'stroke="#2a1c0c" stroke-width="1.3"')+E(x,y+7,8.4,7.4,"#f5821f",'stroke="#a3500f" stroke-width=".8"')+P(`M${x-4.6} ${y+4.6}l2.4 3h-4.4zM${x+4.6} ${y+4.6}l2.2 3h-4.4zM${x-4.4} ${y+10}q4.4 3 8.8 0`,"#2a1c0c")},
+  wand:(x,y)=>CS.kit.L(x,y+3,x+7,y-17,"#3a2410",1.8)+seSpark(x+8,y-19,0,1.2)+seSpark(x+15,y-13,.7,.7,"#c9a8ff"),
+  sword:(x,y)=>{const {L}=CS.kit;return L(x,y+2,x+6,y-28,"#dfe6ee",2.6)+L(x-4,y-3,x+6,y-1,"#a67c00",2.4)},
+  fork:(x,y)=>{const {L}=CS.kit;return L(x,y+4,x+5,y-30,"#2a0a0a",2)+L(x-1,y-28,x+11,y-27,"#2a0a0a",1.8)+[-1,5,11].map(d=>L(x+d,y-27.5,x+d+1.4,y-37,"#2a0a0a",1.6)).join("")},
+  flask:(x,y)=>{const {P,C}=CS.kit;return P(`M${x-2.4} ${y-16}h4.8v6l5.6 10h-16l5.6-10z`,"rgba(220,245,255,.7)",'stroke="#9fb8c8" stroke-width=".8"')+P(`M${x-5.6} ${y-4}h11.2l2.4 4h-16z`,"#7be04a")+[0,1].map(i=>seAn(x,y-18,"a-smoke",C(0,0,2,"rgba(140,235,90,.85)"),`animation-delay:-${i*1.3}s`)).join("")},
+  ladle:(x,y)=>CS.kit.L(x,y+3,x+4,y-18,"#9aa4ae",1.8)+CS.kit.E(x+5,y-21,5,3.6,"#c9ced6",'stroke="#59616b" stroke-width=".8"'),
+  rope:(x,y)=>CS.kit.E(x+2,y-12,7,10,"none",'stroke="#c9a36a" stroke-width="1.6"')+CS.kit.L(x,y+2,x+1,y-3,"#c9a36a",1.6),
+  gift:(x,y,c="#c8102e",c2="#ffd23f")=>{const {R,P}=CS.kit;return R(x-8,y-2,16,13,c,'stroke="rgba(0,0,0,.35)" stroke-width=".7"')+R(x-1.4,y-2,2.8,13,c2)+R(x-8,y+3,16,2.6,c2)+P(`M${x} ${y-2}q-7 -8 -6 -2zM${x} ${y-2}q7 -8 6 -2z`,c2,'stroke="rgba(0,0,0,.3)" stroke-width=".5"')},
+  book:(x,y)=>{const {R}=CS.kit;return R(x-8,y-7,16,11,"#f4f1ea",'rx="1" stroke="#8e1b3a" stroke-width="1.6"')+R(x-.5,y-7,1,11,"#8e1b3a")+[0,1].map(i=>seAn(x+(i?8:-6),y-12,"a-rise",CS.kit.T(0,0,i?"♪":"♫",11,"#fff",'font-weight="900"'),`animation-duration:3.4s;animation-delay:-${i*1.7}s;--ry:-34px`)).join("")},
+  cane:(x,y)=>CS.kit.P(`M${x} ${y+4}v-22q0 -6 5 -6t5 5`,"none",'stroke="#fff" stroke-width="3.4" stroke-linecap="round"')+CS.kit.P(`M${x} ${y+4}v-22q0 -6 5 -6t5 5`,"none",'stroke="#c8102e" stroke-width="3.4" stroke-dasharray="3 4"'),
+  cocoa:(x,y)=>{const {R,P,C}=CS.kit;return P(`M${x+5} ${y-7}q6 1 4 5q-1 2-4 1.5`,"none",'stroke="#f4f1ea" stroke-width="1.8"')+R(x-6,y-10,11,11,"#f4f1ea",'rx="1.5" stroke="#9aa4ae" stroke-width=".8"')+R(x-6,y-6,11,2.4,"#c8102e")+[0,1].map(i=>seAn(x-1,y-13,"a-smoke",C(0,0,1.8,"rgba(255,255,255,.75)"),`animation-delay:-${i*1.3}s`)).join("")},
+  shovel:(x,y)=>{const {L,P}=CS.kit;return L(x,y-34,x+3,y+52,"#8a5a2e",2.6)+P(`M${x-3} ${y+50}h13l-1 11q-5.5 6-11 0z`,"#aab2bb",'stroke="#59616b" stroke-width=".9"')+L(x-5,y-34,x+5,y-34,"#8a5a2e",2.6)},
+  clip:(x,y)=>CS.kit.R(x-7,y-11,14,18,"#c9a36a",'rx="1.2" stroke="#7a5a2e" stroke-width=".8"')+CS.kit.R(x-5.4,y-8,10.8,13.4,"#fbf8f0")+CS.kit.R(x-3,y-12.4,6,3,"#9aa4ae",'rx="1"')+[0,1,2].map(i=>CS.kit.L(x-3.6,y-5+i*3.4,x+3.6,y-5+i*3.4,"#9aa4ae",.8)).join(""),
+  jersey:(x,y,c,n)=>{const {P,T}=CS.kit;return P(`M${x-13} ${y-13}l6 -4q7 5 14 0l6 4l5 8l-6 3l-2 -3v19h-20v-19l-2 3l-6 -3z`,c,'stroke="rgba(0,0,0,.45)" stroke-width=".9" stroke-linejoin="round"')+T(x,y+10,n,15,podLum(c)>.55?"#191414":"#fff",AP_FONT)},
+  cone2:(x,y)=>{const {P,C}=CS.kit;return P(`M${x-4.4} ${y-8}h8.8l-4.4 13z`,"#d9a45a",'stroke="#8a5a1e" stroke-width=".7"')+C(x,y-11,5.4,"#ff8fb1",'stroke="#d94a7b" stroke-width=".7"')+C(x-1,y-17,4.2,"#fff6d6",'stroke="#d9c58a" stroke-width=".7"')},
+  board:(x,y,c)=>{const {E,P}=CS.kit;return E(x,y,11,58,c,'stroke="rgba(0,0,0,.4)" stroke-width="1"')+P(`M${x} ${y-56}v112`,"none",'stroke="#fff" stroke-width="2.4" opacity=".85"')+E(x,y+30,5,3,"rgba(0,0,0,.25)")}};
+// the league's flamingo standing in the water with its feet at (x, y)
+const seBird=(x,y,k,flip,d)=>{const {E}=CS.kit;
+  return seAn(x,y,"a-nod",`<g transform="scale(${flip?-k:k} ${k}) translate(-162 -226)">${ACRO_BIRD}</g>`,`animation-delay:-${d}s`)+E(x,y-1,26*k,5*k,"#3ab6d2")+E(x,y-1,26*k,5*k,"none",'stroke="rgba(255,255,255,.7)" stroke-width="1"')};
+
+/* ----- the off-season: everyone at the beach, flamingos in the ocean ----- */
+function seBeach(c){const {q,R,C,E,P,L,T,G,LG,RG,rng,BALL}=CS.kit,W=538,r=rng(11),sk=seHat.shades;
+  c=seOrd(c,["jerry"]);
+  let s=R(0,0,W,100,LG(["#4fb3ec","#c9eefc"]))+E(458,42,64,64,RG(["#fff3b0@.75","#fff3b0@0"]))+C(458,42,18,"#ffe27a");
+  const cloud=(y,k,d)=>seAn(0,y,"a-drift",G(E(0,0,22,8,"#fff")+C(-9,-5,8,"#fff")+C(4,-8,10,"#fff")+C(14,-3,7,"#fff"),`transform="scale(${k})" opacity=".92"`),`animation-delay:-${d}s`);
+  s+=cloud(26,1.3,8)+cloud(52,.9,34)+cloud(18,1,55);
+  // the ocean: rows of little waves that roll sideways, and foam along the shore
+  s+=R(0,96,W,90,LG(["#1b86c2","#52cbdc"]));
+  const wv=(y,w,op,dur,rev)=>`<g class="an a-wave" style="animation-duration:${dur}s${rev?";animation-direction:reverse":""}">${P(`M-40 ${y}`+"q10 -4 20 0t20 0".repeat(16),"none",`stroke="rgba(255,255,255,${op})" stroke-width="${w}" stroke-linecap="round"`)}</g>`;
+  s+=wv(108,1,.35,5)+wv(121,1.2,.4,4,1)+wv(136,1.4,.45,3.6)+wv(153,1.6,.5,3.2,1);
+  s+=R(0,182,W,154,LG(["#f9e9bd","#e5c482"]))+R(0,182,W,9,"#d2b276",'opacity=".55"');
+  for(let i=0;i<46;i++)s+=C(r()*W,196+r()*136,.7+r()*.8,"#c9a763",'opacity=".7"');
+  // a palm at the right edge
+  const frond=a=>`<g transform="rotate(${a})">${P("M0 0Q24 -16 52 -2Q26 -6 0 0Z","#2a8a4b",'stroke="#1b5e34" stroke-width=".8"')}</g>`;
+  s+=P("M520 262Q508 190 522 120","none",'stroke="#8a5a2e" stroke-width="9" stroke-linecap="round"')+P("M520 262Q508 190 522 120","none",'stroke="#6b4423" stroke-width="9" stroke-dasharray="1.5 9"')
+    +seAn(522,120,"a-sway",[-160,-195,-130,-30,-70,15,-100].map(frond).join("")+C(-3,3,4,"#6b4423")+C(4,4,4,"#6b4423"));
+  // out in the water: three flamingos wading, Jerry back on the boat with a line out, two on flamingo floats
+  s+=seBird(318,134,.3,0,1)+seBird(46,166,.42,0,0)+seBird(496,168,.4,1,2.4);
+  const tipW="Off-season, and he found the water.",tipS="Off-season. Nothing to set, nothing to drop, just the beach.";
+  const wet=(x,y,w)=>E(x,y,w,3.4,"none",'stroke="rgba(255,255,255,.75)" stroke-width="1.2"');
+  const float=(o,x,y,pose,d,dir)=>{const ring=E(52,108,36,10.5,"#ff7fa0",'stroke="#d94a7b" stroke-width="1.2"')+E(52,106,22,5.5,"#2a9cc9");
+    const neck=`<g transform="translate(52 0) scale(${dir} 1) translate(-52 0)">${P("M84 106q12 -5 9 -24q-2 -11 8 -13","none",'stroke="#d94a7b" stroke-width="8.4" stroke-linecap="round"')+P("M84 106q12 -5 9 -24q-2 -11 8 -13","none",'stroke="#ff7fa0" stroke-width="6.4" stroke-linecap="round"')
+      +C(103,68,5.6,"#ff7fa0",'stroke="#d94a7b" stroke-width="1"')+P("M107 65l9 3q0 4-3 7q-2-4-6-5z","#fff3f6")+P("M113 67l3 1q0 4-3 7l-2-3z","#15203b")+C(102.6,67,1.1,"#15203b")}</g>`;
+    return apWho(o,tipW,`<g transform="translate(${x-52*.64} ${y-112*.64}) scale(.64)"><g class="an a-bob" style="animation-delay:-${d}s">${ring+podFig(o,{fit:"aloha",pose,bust:1,d,headx:sk})+P("M16 108A36 10.5 0 0 0 88 108Z","#ff7fa0",'stroke="#d94a7b" stroke-width="1.2"')+neck}</g></g>`)+wet(x,y+5,27)};
+  let sea="";
+  if(c[0]){const rod=L(34,86,-22,4,"#5b3a1e",2.6)+L(-22,4,-26,60,"rgba(255,255,255,.9)",.8)+C(-26,60,2.6,"#e0312b")+P("M-28.6 60h5.2","none",'stroke="#fff" stroke-width="1.2"');
+    const boat=R(4,106,96,5,"#6b4423",'rx="2.5"')+P("M6 110H98L90 142H14Z","#a0682f",'stroke="#5b3a1e" stroke-width="1.2" stroke-linejoin="round"')+L(12,119,92,119,"#8a5a2e",1.2);
+    sea+=apWho(c[0],c[0]==="jerry"?"Off-season, so the Encino Man is back on the boat with a line in the water.":tipW,`<g transform="translate(${232-52*.66} ${170-142*.66}) scale(.66)"><g class="an a-boat">${podFig(c[0],{fit:"aloha",pose:"fish",d:.6,hat:"bush"})+acPiv(34,86,"a-reel",rod)+boat}</g></g>`)+wet(232,171,36)}
+  if(c[1])sea+=float(c[1],136,160,"chill",0,1);
+  if(c[2])sea+=float(c[2],404,158,"up",1.3,-1);
+  s+=sea+wv(181,3.4,.85,4.4)+wv(184,2,.5,3,1);
+  // on the sand
+  const A=[
+    // under the umbrella with a cold one
+    [66,254,.9,o=>{const um=L(18,150,24,2,"#f4f1ea",2.4)+P("M-34 22Q24 -34 82 22Q68 14 53 22Q39 14 24 22Q10 14 -5 22Q-20 14 -34 22Z","#e0312b",'stroke="#8e1b1b" stroke-width="1"')+P("M-5 22Q4 -8 24 -6Q10 2 10 14Q2 14 -5 22ZM53 22Q46 -8 24 -6Q38 2 39 14Q46 14 53 22Z","#f4f1ea");
+      const chair=R(22,104,60,8,"#1f8fe0",'rx="3" stroke="#0b4f8a" stroke-width="1"')+L(26,112,20,147,"#c9ced6",2.4)+L(78,112,84,147,"#c9ced6",2.4);
+      return [um+chair,{fit:"aloha",pose:"drink",sit:1,headx:sk},seProp.can(36,86)]}],
+    // waxing the board
+    [164,254,.9,o=>[seProp.board(92,88,"#ffd23f"),{fit:"aloha",pose:"hips",hat:"cap",hc:"#f4f1ea"},""]],
+    // a catch on the sand
+    [262,254,.9,o=>["",{fit:"aloha",pose:"feed"},""]],
+    [430,254,.9,o=>["",{fit:"aloha",pose:"up",headx:sk},""]],
+    // the sandcastle
+    [56,326,1,o=>{const k=R(72,124,34,24,"#e3c078",'stroke="#b8935a" stroke-width="1"')+[72,84,96].map(x=>R(x,118,10,7,"#e3c078",'stroke="#b8935a" stroke-width="1"')).join("")+R(84,104,12,16,"#e9c987",'stroke="#b8935a" stroke-width="1"')+P("M86 134h8v14h-8z","#b8935a")
+        +L(90,104,90,90,"#6b4423",1.2)+`<g transform="translate(90 90)"><g class="an a-flag">${P("M0 0h11l-3 3.4l3 3.4h-11z","#ff7fa0")}</g></g>`+P("M2 132h16l-2.4 16h-11.2z","#e0312b",'stroke="#8e1b1b" stroke-width=".8"')+P("M2 132q8 -10 16 0","none",'stroke="#f4f1ea" stroke-width="1.4"');
+      return ["",{fit:"aloha",pose:"play",sit:1,hat:"bush",hc:"#f4f1ea"},k]}],
+    // working on the tan
+    [158,326,1,o=>{let t=R(4,140,96,9,"#f4f1ea",'rx="2" stroke="rgba(0,0,0,.2)" stroke-width=".7"');for(let i=0;i<6;i++)t+=R(8+i*16,140,8,9,"#3fa7e0");return [t,{fit:"aloha",pose:"chill",sit:1,headx:sk},""]}],
+    // by the cooler
+    [262,326,1,o=>{const cool=R(70,124,36,23,"#e0312b",'rx="2" stroke="#8e1b1b" stroke-width="1"')+R(68,119,40,7,"#f4f1ea",'rx="2" stroke="#9aa4ae" stroke-width="1"')+R(82,116,12,4,"#c9ced6",'rx="2"');return ["",{fit:"aloha",pose:"drink"},seProp.can(36,86,"#1f8fe0")+cool]}],
+    // inner tube and goggles
+    [366,326,1,o=>{const tube=E(52,104,31,9.5,"#ffd23f",'stroke="#b8860b" stroke-width="1.2"')+[18,-18].map(a=>P("M49 95h6v19h-6z","#e0312b",`transform="rotate(${a*3} 52 104)"`)).join("");return ["",{fit:"aloha",pose:"hips",hat:"pilot"},tube]}],
+    // ice cream
+    [464,326,1,o=>["",{fit:"aloha",pose:"point",hat:"cap"},seProp.cone2(...seHand("point"))]]];
+  const sand=c.slice(3).map((o,i)=>{const a=A[i]||[40+((i-A.length)*83)%460,334,.82,()=>["",{fit:"aloha",pose:"hips",headx:sk},""]],[bk,p,ex]=a[3](o);p.d=i*.37+.2;
+    return [a[1],apWho(o,tipS,apAt(a[0],a[1],bk+podFig(o,p)+ex,a[2]))]});
+  s+=seStack(sand)+seToss(294,188,108,40,BALL(0,0,.8,-20),1.5);
+  return s}
+
+/* ----- the league draft, late July and early August: the commissioner at the board, everyone else at the table ----- */
+function seLDraft(c,yr){const {q,R,C,E,P,L,T,TL,LG,rng}=CS.kit,W=538,r=rng(5);
+  c=seOrd(c,["lucas","charles","quincy"]);
+  let s=R(0,0,W,250,LG(["#26365a","#18223f"]))+R(0,246,W,90,LG(["#7a5230","#5b3a1e"]))+R(0,244,W,4,"#3a2410");
+  for(let i=1;i<9;i++)s+=L(i*62,250,i*62-(i-4.5)*8,336,"rgba(0,0,0,.16)",1);
+  // the board: one row of name tags, then the picks going up in position colours
+  const bx=124,by=16,bw=290,bh=124,n=Math.max(8,c.length),cw=(bw-12)/n,pc=["#2a8a4b","#1f8fe0","#e0312b","#f5821f","#2a8a4b","#1f8fe0"];
+  s+=R(bx-5,by-5,bw+10,bh+10,"#3a2410",'rx="3"')+R(bx,by,bw,bh,"#fbf8f0")+R(bx,by,bw,17,"#0d2b52")+T(bx+bw/2,by+12.6,`${yr} FLAMINGO MEN DRAFT`,10.5,"#e8c574",AP_FONT+' letter-spacing="2"');
+  c.forEach((o,i)=>{s+=R(bx+6+i*cw+.6,by+20,cw-1.2,9,POD_COL[o]||"#5b6178")+T(bx+6+i*cw+cw/2,by+27,short(o).slice(0,4).toUpperCase(),4.6,podLum(POD_COL[o]||"#5b6178")>.55?"#191414":"#fff",AP_FONT)});
+  const done=3*n+Math.floor(n/2);
+  for(let k=0;k<6*n;k++){const row=Math.floor(k/n),i=row%2?n-1-k%n:k%n,x=bx+6+i*cw+.6,y=by+31+row*15;s+=R(x,y,cw-1.2,13.4,"#efe9da");
+    if(k<done)s+=R(x+.6,y+.6,cw-2.4,12.2,pc[Math.floor(r()*pc.length)],'rx="1"')+L(x+2.4,y+5,x+cw-3.6,y+5,"rgba(255,255,255,.85)",1.1)+L(x+2.4,y+8.6,x+cw*.55,y+8.6,"rgba(255,255,255,.6)",.9);
+    else if(k===done)s+=`<g class="an a-altB" style="animation-duration:2.4s">${R(x+.6,y+.6,cw-2.4,12.2,"#e0312b",'rx="1"')+L(x+2.4,y+5,x+cw-3.6,y+5,"rgba(255,255,255,.85)",1.1)}</g>`}
+  // the clock
+  s+=R(0,212,W,36,"rgba(0,0,0,.18)")+R(432,22,92,44,"#111",'rx="4" stroke="#e8c574" stroke-width="1.2"')+T(478,36,"ON THE CLOCK",7.4,"#e8c574",AP_FONT+' letter-spacing="1"')+`<g class="tw" style="animation-duration:1s">${T(478,59,"0:07",22,"#ff4d4d",AP_FONT+' letter-spacing="1"')}</g>`;
+  const tip="Draft night. Late July into early August, this is the only room that matters.",P_=[];
+  // the commissioner calls it from the lectern
+  if(c[0]){const lec=P("M30 96h44l-6 52h-32z","#5b3a1e",'stroke="#3a2410" stroke-width="1.2"')+R(26,90,52,8,"#7a5230",'rx="2" stroke="#3a2410" stroke-width="1"')+C(52,120,7,"#e8c574")+L(64,90,70,74,"#2b2f36",1.6)+C(70,72,2.8,"#2b2f36");
+    P_.push([212,apWho(c[0],c[0]==="lucas"?"The commissioner, calling the picks.":tip,apAt(60,212,podFig(c[0],{fit:"suit",pose:"point",d:.4})+lec+acSay(52,24,"THE PICK IS IN!",10,"a-order"),.8))])}
+  // working the phones for a trade by the board
+  if(c[1])P_.push([212,apWho(c[1],c[1]==="charles"?"The busiest trader in league history, already working the phones.":tip,apAt(478,212,podFig(c[1],{fit:"suit",pose:"phone",d:1.1})+`<g class="an a-ping">${C(88,42,8,"#1f9d55",'stroke="#fff" stroke-width="1.5"')+T(88,46,"✓",11,"#fff",'font-weight="900"')}</g>`,.8))]);
+  // everyone else along the table
+  const rest=c.slice(2),m=rest.length,st=Math.min(60,450/Math.max(1,m-1)),ty=268;
+  const seat=[["point",o=>["OBJECTION!","REACH!","WHO?"].map((t,i)=>acSay(52,22,t,10,"a-say3",i*2)).join("")],["card",0],["sitPhone",0],["cross",0],["up",0,1],["slump",0,0,1],["card",0],["shrug",0],["flex",0],["chill",0]];
+  rest.forEach((o,i)=>{const [pose,ex,party,cloud]=seat[i%seat.length],x=269+(i-(m-1)/2)*st;
+    P_.push([300,apWho(o,tip,apAt(x,304,podFig(o,{fit:i%3===1?"hoodie":"jersey",pose,party,cloud,d:i*.43})+(ex?ex(o):""),.9))])});
+  s+=seStack(P_);
+  s+=R(14,ty,510,9,"#a0682f",'rx="2" stroke="#5b3a1e" stroke-width="1"')+R(20,ty+9,498,60,LG(["#7a4a22","#5b3a1e"]))+R(20,ty+9,498,3,"rgba(0,0,0,.25)");
+  rest.forEach((o,i)=>{const x=269+(i-(m-1)/2)*st,k=i%4;
+    s+=k===0?R(x-11,ty-9,22,10,"#2b2f36",'rx="1.5"')+R(x-9.6,ty-7.8,19.2,7.6,"#7fc4f0")+R(x-13,ty,26,2,"#59616b",'rx="1"')
+      :k===1?R(x-9,ty-2.4,18,3,"#fbf8f0",'stroke="#c9c0a8" stroke-width=".6" transform="rotate(-4 '+q(x)+' '+ty+')"')+L(x+4,ty-3.4,x+11,ty-6,"#e0312b",1.4)
+      :k===2?R(x-12,ty-3.4,24,4,"#d9a45a",'rx="1" stroke="#8a5a1e" stroke-width=".7"')+P(`M${q(x-9)} ${ty-3.4}l9 -8l9 8z`,"#f2c230",'stroke="#b8860b" stroke-width=".7"')+C(x-2,ty-6.4,1.4,"#b3121f")+C(x+3,ty-5.4,1.4,"#b3121f")
+      :R(x-4,ty-11,8,11,"#c8102e",'rx="1.5" stroke="rgba(0,0,0,.35)" stroke-width=".7"')+R(x-4,ty-7,8,3,"#f4f1ea")});
+  s+=T(269,ty+44,"WAR ROOM",17,"rgba(232,197,116,.5)",AP_FONT+' letter-spacing="8"');
+  return s}
+
+/* ----- the NFL Draft: the stage, the picks and the crowd booing the commissioner ----- */
+function seNFLDraft(c,yr){const {q,R,C,E,P,L,T,LG,RG}=CS.kit,W=538;
+  c=seOrd(c,["lucas"]);
+  let s=R(0,0,W,336,LG(["#070b1f","#1b2550"]));
+  [[60,-20,150,230],[478,20,388,230],[269,0,269,230]].forEach(([x1,a,x2,y2],i)=>{s+=`<g class="tw" style="animation-duration:${4+i}s;animation-delay:-${i*1.2}s">${P(`M${x1-5} 0L${x2-44} ${y2}H${x2+44}L${x1+5} 0Z`,"rgba(255,255,255,.10)")}</g>`});
+  // the big screen
+  s+=R(120,14,298,104,"#0b0e1c",'rx="5" stroke="#e8c574" stroke-width="2"')+R(126,20,286,92,LG(["#16327a","#0d1c47"]),'rx="3"')+E(269,66,120,40,RG(["#4b7bff@.45","#4b7bff@0"]))
+    +T(269,58,"THE DRAFT",40,"#fff",AP_FONT+' letter-spacing="5"')+T(269,82,String(yr),20,"#e8c574",AP_FONT+' letter-spacing="8"')
+    +`<g class="tw" style="animation-duration:1.6s">${T(269,102,"ROUND 1  ·  THE PICK IS IN",8.4,"#9fd3f0",AP_FONT+' letter-spacing="2.4"')}</g>`;
+  [136,166,372,402].forEach((x,i)=>s+=seSpark(x,34+(i%2)*56,i*.5,1.1));
+  // the stage
+  s+=R(40,214,458,10,"#e8c574")+R(40,224,458,34,LG(["#1d3566","#0f1d3f"]))+T(269,247,"FLAMINGO MEN",12,"rgba(232,197,116,.75)",AP_FONT+' letter-spacing="7"')+R(0,258,W,78,"#0a0d1c");
+  const A=[],tipF="Draft week. In the crowd, booing the commissioner like everybody else.";
+  if(c[0]){const lec=P("M32 100h40l-5 48h-30z","#111a36",'stroke="#e8c574" stroke-width="1"')+R(28,94,48,8,"#1d3566",'rx="2" stroke="#e8c574" stroke-width="1"')+L(62,94,67,78,"#c9ced6",1.4)+C(67,76,2.6,"#c9ced6");
+    A.push([216,apWho(c[0],"At the podium for the NFL Draft, getting booed. It's tradition.",apAt(269,216,podFig(c[0],{fit:"suit",pose:"up",d:.3})+lec,.84))])}
+  // two first-round picks holding up their new jerseys
+  [[1,146,"wave"],[2,392,"point"],[3,70,"flex"],[4,468,"hips"]].forEach(([i,x,pose],j)=>{const o=c[i];if(!o)return;const col=POD_COL[o]||"#c8102e",pick=j<2;
+    A.push([216,apWho(o,pick?"A first-round pick. He held up the jersey and everything.":"On stage in the good suit, waiting to hear his name.",
+      apAt(x,216,podFig(o,{fit:"suit",pose:pick?"up":pose,hat:"cap",hc:col,d:j*.6+.5})+(pick?seProp.jersey(52,22,col,"1"):""),.84))])});
+  // the crowd
+  const rest=c.slice(5),m=rest.length,st=Math.min(76,470/Math.max(1,m-1));
+  rest.forEach((o,i)=>{const x=269+(i-(m-1)/2)*st,k=i%4,boo=k===0||k===2;
+    const ex=boo?acSay(52,22,"BOO!",12,"a-say3",i*.9)+acSay(52,22,"BOOO!",12,"a-say3",i*.9+3):k===1?"":`<g transform="rotate(-6 80 40)">${R(58,22,46,20,"#fbf8f0",'rx="2" stroke="#191414" stroke-width="1"')+T(81,36,k===3?"TRADE UP":"",8.6,"#b3121f",AP_FONT)}</g>`+L(84,62,82,42,"#8a5a2e",2);
+    A.push([326,seMan(o,[x,326,1],{fit:"jersey",pose:boo||k===1?"up":"flex",prop:k===1?"finger":null,d:i*.5},ex,tipF,boo?"a-rant":"")])});
+  return s+seStack(A)}
+
+/* ----- holidays: the team photo, dressed for the day ----- */
+// one figure per owner on seRows: act(o, i) returns [podFig options, what he holds, a class that moves him]
+function seCrowd(c,act,tip,rows){rows=rows||seRows(c.length);
+  return seStack(c.map((o,i)=>{const [p,ex,cls]=act(o,i),at=rows[i]||[30+(i*83)%470,334,.8];p.d=p.d??i*.41+.2;return [at[1],seMan(o,at,p,ex,typeof tip==="function"?tip(o,i):tip,cls)]}))}
+
+function seNewYear(c,yr){const {R,C,E,T,L,LG,RG,rng}=CS.kit,W=538,r=rng(3);
+  let s=R(0,0,W,336,LG(["#060a1e","#1d2152"]))+seStars(40,9,130);
+  for(let x=-6;x<W;){const w=16+r()*26,h=26+r()*70;s+=R(x,236-h,w,h,"#11163a");for(let a=x+3;a<x+w-4;a+=6)for(let b=236-h+5;b<230;b+=9)if(r()<.38)s+=R(a,b,2.6,3.6,"#ffd98a",'opacity=".8"');x+=w+1}
+  s+=seFw(74,52,30,"#ff7fa0",0)+seFw(176,30,22,"#4bd5ee",.9,3.3)+seFw(372,34,26,"#ffd23f",1.7)+seFw(112,112,19,"#7ad67a",2.2,3.6)+seFw(404,112,21,"#ff9f43",.5,3.1)+seFw(516,40,18,"#c9a8ff",1.3);
+  // the ball drops on its pole, over and over
+  s+=L(462,26,462,140,"#c9ced6",2.4)+R(452,138,20,6,"#59616b",'rx="2"')+seAn(462,40,"a-drop",E(0,0,26,26,RG(["#fff3b0@.6","#fff3b0@0"]))+C(0,0,11,"#f4f1ea",'stroke="#e8c574" stroke-width="1.4"')+[0,60,120].map(a=>L(-10,0,10,0,"#e8c574",.9,`transform="rotate(${a})"`)).join("")+C(-3,-3,3,"#fff"));
+  s+=E(269,84,130,34,RG(["#ffd23f@.3","#ffd23f@0"]))+T(269,50,"HAPPY NEW YEAR",19,"#fff",AP_FONT+' letter-spacing="6"')+T(269,104,String(yr),60,"#ffd23f",AP_FONT+' letter-spacing="6" stroke="#a67c00" stroke-width="1.2"')
+    +[[196,70,0],[346,66,.7],[214,108,1.3],[330,110,.3]].map(([x,y,d])=>seSpark(x,y,d,1.3)).join("");
+  s+=R(0,236,W,100,LG(["#2c3150","#1a1d33"]))+R(0,236,W,3,"#4a5080");
+  const cols=["#e0312b","#1f8fe0","#ffd23f","#2a8a4b","#ff7fa0","#9b6bff"];
+  s+=seCrowd(c,(o,i)=>{const k=i%4,hat=seHat.cone(cols[i%6],i%2?"#fff":"#ffd23f");
+    return k===0?[{fit:"suit",pose:"point",headx:hat},seProp.flute(...seHand("point"))]:k===1?[{fit:"suit",pose:"up",party:i<6,headx:hat},""]
+      :k===2?[{fit:"suit",pose:"shake",headx:hat},seProp.horn(...seHand("shake",-1))]:[{fit:"suit",pose:"point",headx:hat},seProp.flute(...seHand("point")),"a-step"]},
+    `Ringing in ${yr} with the Flamingo Men.`);
+  return s+seConf(26,4,["#ffd23f","#ff7fa0","#4bd5ee","#7ad67a","#fff"])}
+
+function seValentine(c){const {R,C,E,P,L,LG,RG,rng}=CS.kit,W=538,r=rng(8);
+  // Cupid first; his target goes to the middle of the back row
+  c=seOrd(c,["fluff"]);const cup=c[0],rest=c.slice(1),ti=rest.indexOf("squirm");if(ti>=0){rest.splice(ti,1);rest.splice(Math.min(3,rest.length),0,"squirm")}
+  let s=R(0,0,W,336,LG(["#ff7fa8","#ffd6e2"]))+E(269,120,230,130,RG(["#fff@.5","#fff@0"]));
+  s+=`<g transform="translate(269 112) scale(15)" opacity=".28">${P(SE_HEART,"#e0312b")}</g>`;
+  for(let i=0;i<14;i++){const x=20+r()*500,k=.8+r()*1.3,d=4+r()*4;s+=seAn(Math.round(x),236,"a-rise",seHeart(0,0,k,["#e0312b","#ff4f7b","#fff"][i%3]),`animation-duration:${d.toFixed(1)}s;animation-delay:-${(r()*d).toFixed(1)}s;--ry:-220px`)}
+  s+=R(0,236,W,100,LG(["#c2185b","#8e1245"]))+R(0,236,W,3,"#ff8fb1");
+  const rows=seRows(rest.length),tx=rows[Math.min(3,rest.length-1)]||[269,258,.92];
+  // Cupid floats in from the top left and keeps finding the same target
+  if(cup){const wing=d=>E(52+d*24,84,15,24,"#fff",`stroke="#d9c9d2" stroke-width="1" transform="rotate(${d*26} ${52+d*24} 84)"`)+E(52+d*26,90,8,15,"#f1e6ec",`transform="rotate(${d*26} ${52+d*26} 90)"`);
+    const bow=P("M104 46Q124 70 104 94","none",'stroke="#a9773f" stroke-width="2.6" stroke-linecap="round"')+L(104,46,104,94,"#fff",.8);
+    s+=apWho(cup,cup==="fluff"?"Cupid, and somehow every arrow finds Squirm.":"Cupid for the day.",`<g transform="translate(26 22) scale(.8)"><g class="an a-float">${wing(-1)+wing(1)+podFig(cup,{fit:"toga",pose:"feed",d:.3,headx:seHat.of("halo")})+bow}</g></g>`);
+    const ax=tx[0]-112,ay=tx[1]-119*tx[2]-78+50;
+    s+=seAn(112,78,"a-shot",L(-12,0,10,0,"#6b4423",1.6)+P("M10 -4l8 4l-8 4z","#e0312b")+P("M-12 0l-5 -4M-12 0l-5 4M-9 0l-5 -4M-9 0l-5 4","none",'stroke="#fff" stroke-width="1.2"'),`--tx:${Math.round(ax)}px;--ty:${Math.round(ay)}px`)}
+  s+=seCrowd(rest,(o,i)=>{if(o==="squirm"&&cup)return [{fit:"suit",pose:"shrug"},[[-6,26,1.6,0],[96,20,1.2,.4],[104,48,1.9,.8],[4,54,1.1,.2]].map(([x,y,k,d])=>seAn(x,y,"a-heart",seHeart(0,0,k),`animation-delay:-${d}s`)).join("")];
+    const k=i%4;return k===0?[{fit:"suit",pose:"point"},seProp.rose(...seHand("point"))]:k===1?[{fit:"suit",pose:"shake"},seProp.balloon(...seHand("shake",-1))]
+      :k===2?[{fit:"suit",pose:"lap"},seProp.choc(52,104)]:[{fit:"suit",pose:"point"},seProp.rose(...seHand("point")),"a-step"]},
+    o=>o==="squirm"&&cup==="fluff"?"Struck again. Floof never misses.":"Dressed up for Valentine's Day.",rows);
+  return s}
+
+function seStPat(c){const {R,C,E,P,L,LG,RG,rng}=CS.kit,W=538,r=rng(14),gr=["#1b7a3a","#2a9d4b","#0f6b2f"];
+  let s=R(0,0,W,336,LG(["#7ccaf0","#e2f6ea"]));
+  ["#e0312b","#f5821f","#ffd23f","#2a8a4b","#1f8fe0","#7a4bd6"].forEach((col,i)=>{s+=P(`M${54+i*7} 300A${220-i*7} ${250-i*7} 0 0 1 ${494-i*7} 300`,"none",`stroke="${col}" stroke-width="7.4" opacity=".82"`)});
+  s+=E(110,262,250,58,"#49ad55")+E(440,270,250,66,"#379a47")+R(0,236,W,100,LG(["#3fa34d","#256e33"]));
+  const clover=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${[0,120,240].map(a=>`<g transform="rotate(${a})">${C(0,-3.4,3.2,"#1b7a3a")}</g>`).join("")+L(0,0,2,7,"#1b7a3a",1.2)}</g>`;
+  for(let i=0;i<16;i++)s+=clover(Math.round(r()*W),246+Math.round(r()*84),.8+r()*.8);
+  // the pot of gold where the rainbow lands
+  const nb=Math.ceil((c.length+1)/2),pot=`<g transform="translate(494 322) scale(1.35)">`+E(0,-28,34,30,RG(["#ffe27a@.6","#ffe27a@0"]))+P("M-22 -28q-8 26 22 28q30 -2 22 -28z","#1c1f24",'stroke="#000" stroke-width="1"')+E(0,-28,24,6,"#2b2f36")+E(0,-30,20,4.6,"#ffd23f",'stroke="#a67c00" stroke-width=".8"')
+    +[[-10,-34],[0,-36],[10,-34],[-4,-39],[6,-39]].map(([x,y])=>E(x,y,4.4,2.4,"#ffd23f",'stroke="#a67c00" stroke-width=".7"')).join("")+seSpark(-14,-42,0,1.2)+seSpark(16,-46,.8,1)+seAn(0,-42,"a-coin",C(0,0,3.2,"#ffd23f",'stroke="#a67c00" stroke-width=".7"'))+"</g>";
+  s+=seCrowd(c,(o,i)=>{const k=i%4,hat=i<nb?seHat.top(gr[i%3],"#111","#ffd23f"):seHat.of("cap",gr[i%3]),col=gr[(i+1)%3];
+    return k===0?[{fit:"hoodie",col,pose:"point",headx:hat},seProp.mug(...seHand("point")),"a-step"]:k===1?[{fit:"jersey",col,pose:"hips",headx:hat},"","a-jump"]
+      :k===2?[{fit:"hoodie",col,pose:"up",headx:hat},""]:[{fit:"jersey",col,pose:"point",headx:hat},seProp.mug(...seHand("point"))]},"All in green for St. Patrick's Day.");
+  return s+pot+seFall(9,6,(i,rr)=>clover(0,0,.9+rr()*.6),11)}
+
+function seEasterScene(c){const {R,C,E,P,L,LG,RG,rng,CHICK}=CS.kit,W=538,r=rng(21),pas=["#ffb3c7","#9fd3f0","#ffe08a","#b5e8c3","#c9b6f2","#ffc9a3"];
+  c=seOrd(c,["charles"]);
+  let s=R(0,0,W,336,LG(["#a5dff5","#fdf4d2"]))+E(84,48,58,58,RG(["#fff3b0@.8","#fff3b0@0"]))+C(84,48,17,"#ffe27a");
+  s+=E(130,258,260,60,"#a8dd8e")+E(430,264,260,70,"#93d17c")+R(0,236,W,100,LG(["#86c96e","#5fae52"]));
+  const tulip=(x,y,col)=>L(x,y,x,y-13,"#2a8a4b",1.4)+P(`M${x-4} ${y-13}q0 -8 4 -3.4q4 -4.6 4 3.4q-4 4-8 0z`,col,'stroke="rgba(0,0,0,.25)" stroke-width=".5"');
+  for(let i=0;i<18;i++)s+=tulip(Math.round(10+r()*518),246+Math.round(r()*8)+(i%3)*30,pas[i%6]);
+  for(let i=0;i<12;i++)s+=seProp.egg(Math.round(14+r()*510),330-Math.round(r()*86),pas[i%6],pas[(i+2)%6]);
+  // a big painted egg behind everyone
+  s+=E(269,150,58,76,"#fff6d6",'stroke="#e8c574" stroke-width="2"')+[[112,"#ff8fb1"],[138,"#7be0ff"],[164,"#b5e8c3"]].map(([y,col])=>P(`M224 ${y}`+"q7.5 -8 15 0t15 0".repeat(3),"none",`stroke="${col}" stroke-width="5" stroke-linecap="round"`)).join("");
+  s+=seCrowd(c,(o,i)=>{const k=i%4,col=pas[i%6];
+    return k===0?[{fit:"hoodie",col,pose:"down",headx:seHat.ears},seProp.basket(...seHand("down"))]:k===1?[{fit:"hoodie",col,pose:"up",headx:seHat.ears},seProp.egg(seHand("up")[0],seHand("up")[1]-9,pas[(i+3)%6],"#fff"),"a-jump"]
+      :k===2?[{fit:"hoodie",col,pose:"hips",headx:seHat.ears},""]:[{fit:"hoodie",col,pose:"down",headx:seHat.ears},seProp.basket(...seHand("down")),"a-step"]},
+    o=>o==="charles"?"On the egg hunt, and Sal's Chickens came along.":"On the Easter egg hunt, ears and all.");
+  if(c.includes("charles"))s+=[[30,332,0],[250,334,1.8],[470,332,3.2]].map(([x,y,d])=>acPiv(x,y,"a-chick",CHICK(x,y,.8),d)).join("");
+  return s}
+
+function seMemorial(c){const {R,C,E,P,L,LG,RG,rng}=CS.kit,W=538;
+  let s=R(0,0,W,336,LG(["#5db8ef","#d5f0fb"]))+E(470,44,58,58,RG(["#fff3b0@.8","#fff3b0@0"]))+C(470,44,17,"#ffe27a");
+  s+=seAn(0,30,"a-drift",E(0,0,26,9,"#fff")+C(-10,-5,9,"#fff")+C(6,-8,11,"#fff"),"animation-delay:-20s")+seAn(0,62,"a-drift",E(0,0,20,7,"#fff")+C(4,-6,8,"#fff"),"animation-delay:-48s");
+  // the fence, the bunting and the flag
+  for(let x=4;x<W;x+=15)s+=P(`M${x} 236V160l5.5 -7l5.5 7V236Z`,"#fbf8f0",'stroke="#d9d4c8" stroke-width=".8"');
+  s+=R(0,176,W,5,"#efe9da")+R(0,214,W,5,"#efe9da")+seString(0,W,150,9,18,i=>P("M-9 0h18l-9 15z",["#c8102e","#f4f1ea","#1f3f8f"][i%3],'stroke="rgba(0,0,0,.2)" stroke-width=".5"'));
+  s+=R(0,236,W,100,LG(["#5cb85c","#3a8f3f"]))+seFlag(34,236,2.4);
+  // the front row closes up to the left, and the cook works the grill on the right
+  const n=c.length,nb=Math.ceil((n+1)/2),rows=seRows(n),ci=n-1;for(let i=nb;i<n;i++)rows[i][0]=62+(i-nb)*Math.min(74,300/Math.max(1,n-nb-1));
+  const gx=rows[ci][0]+84,grill=`<g transform="translate(${gx} 328) scale(1.5)">`+L(-11,-24,-17,0,"#2b2f36",2.4)+L(11,-24,17,0,"#2b2f36",2.4)+L(0,-24,0,-2,"#2b2f36",2)+P("M-25 -42h50q0 22 -25 22t-25 -22z","#1c1f24",'stroke="#000" stroke-width="1"')+R(-27,-45,54,4,"#59616b",'rx="2"')
+    +[-12,-1,10].map((x,i)=>`<g class="tw" style="animation-duration:.7s;animation-delay:-${i*.2}s">${P(`M${x-4} -45q4 -12 4 -5q4 -6 4 5z`,"#ff9f1a")}</g>`).join("")+seProp.burger(-12,-47)+seProp.dog(10,-48)
+    +[0,1,2].map(i=>seAn(-8+i*8,-56,"a-smoke",C(0,0,4,"rgba(235,235,240,.8)"),`animation-delay:-${i*.9}s;animation-duration:3s`)).join("")+"</g>";
+  s+=seCrowd(c,(o,i)=>{if(i===ci)return [{fit:"aloha",pose:"point",headx:seHat.of("chef")},seProp.spatula(...seHand("point"))];const k=i%5,col=["#c8102e","#f4f1ea","#1f3f8f"][i%3];
+    return k===0?[{fit:"jersey",col,pose:"point"},seProp.burger(...seHand("point"))]:k===1?[{fit:"aloha",pose:"shake",headx:seHat.shades},seProp.dog(...seHand("shake",-1))]
+      :k===2?[{fit:"jersey",col,pose:"drink",hat:"cap",hc:col},seProp.can(36,86,"#1f3f8f")]:k===3?[{fit:"aloha",pose:"up"},seProp.flag(seHand("up")[0],seHand("up")[1])]:[{fit:"jersey",col,pose:"hips",headx:seHat.shades},""]},
+    (o,i)=>i===ci?"On the grill for the Memorial Day cookout.":"At the Memorial Day cookout.",rows);
+  s+=grill;
+  return s}
+
+function seJuly4(c){const {R,C,E,P,L,LG,rng}=CS.kit,W=538;
+  let s=R(0,0,W,336,LG(["#080d2c","#27306b"]))+seStars(46,17,150);
+  s+=seFw(80,60,34,"#ff4d4d",0)+seFw(200,36,26,"#f4f1ea",1,3.2)+seFw(330,52,32,"#5b8cff",1.8)+seFw(458,40,28,"#ff4d4d",.5,3.4)+seFw(140,118,20,"#5b8cff",2.3,3)+seFw(396,116,22,"#f4f1ea",1.3,3.6)+seFw(269,96,24,"#ffd23f",2.6,3.1);
+  s+=seString(0,W,8,8,20,i=>P("M-9 0h18l-9 15z",["#c8102e","#f4f1ea","#1f3f8f"][i%3],'stroke="rgba(0,0,0,.25)" stroke-width=".5"'));
+  const nb=Math.ceil((c.length+1)/2);
+  s+=E(269,240,330,22,"#1d4a2a")+R(0,236,W,100,LG(["#1d4a2a","#10301a"]))+seFlag(30,238,2.2)+seFlag(510,238,2.2);
+  s+=seCrowd(c,(o,i)=>{const k=i%4,col=["#c8102e","#f4f1ea","#1f4fa3"][i%3],sam=i<nb?seHat.sam:seHat.shades;
+    return k===0?[{fit:"jersey",col,pose:"point",headx:sam},seProp.sparkler(...seHand("point"),i*.3)]:k===1?[{fit:"jersey",col,pose:"up"},seProp.flag(seHand("up")[0],seHand("up")[1])]
+      :k===2?[{fit:"jersey",col,pose:"shake",headx:sam},seProp.sparkler(...seHand("shake",-1),i*.2)]:[{fit:"jersey",col,pose:"point"},seProp.dog(...seHand("point")),"a-step"]},"Sparklers, hot dogs and fireworks for the Fourth.");
+  return s}
+
+function seLabor(c,yr){const {q,R,C,E,P,L,T,TL,LG,RG,BALL}=CS.kit,W=538,t=seToday();
+  let kick=seKick(t.getFullYear());if(seGap(t,kick)>0)kick=seKick(t.getFullYear()+1);const n=seGap(kick,t),when=n===0?"KICKOFF TONIGHT":n===1?"KICKOFF TOMORROW":n<=14?`KICKOFF IN ${n} DAYS`:"KICKOFF IN SEPTEMBER";
+  let s=R(0,0,W,336,LG(["#f6a85c","#fde6c4"]))+E(262,52,74,74,RG(["#fff3b0@.85","#fff3b0@0"]))+C(262,52,19,"#fff0a8");
+  // the goalpost going up, with scaffolding, and a crane swinging a football in
+  s+=L(236,236,236,176,"#ffd23f",5)+L(190,176,282,176,"#ffd23f",5)+L(190,176,190,116,"#ffd23f",5)+L(282,176,282,146,"#ffd23f",5)+`<g class="tw" style="animation-duration:1.4s">${L(282,142,282,116,"#ffd23f",5,'stroke-dasharray="5 5" opacity=".7"')}</g>`;
+  for(let x=304;x<=352;x+=24)s+=L(x,236,x,122,"#8a8f99",1.8);
+  [142,180,218].forEach(y=>s+=L(304,y,352,y,"#8a8f99",1.8)+R(302,y-3,52,3,"#a9773f"));
+  s+=L(304,218,352,180,"#8a8f99",1.2)+L(304,180,352,142,"#8a8f99",1.2);
+  s+=R(452,60,12,176,"#f2b705",'stroke="#8a6412" stroke-width="1"')+[76,108,140,172,204].map(y=>L(452,y,464,y+22,"#8a6412",1.2)).join("")+R(360,48,140,9,"#f2b705",'stroke="#8a6412" stroke-width="1"')+R(466,38,26,22,"#2b2f36",'rx="2"')+R(484,57,22,16,"#59616b")
+    +seAn(400,57,"a-sway",L(0,0,0,56,"#2b2f36",1.2)+P("M-4 56h8l-2 6h-4z","#2b2f36")+`<g transform="translate(0 76) scale(2.2)">${BALL(0,0,1,0)}</g>`+L(-18,70,0,60,"#2b2f36",1)+L(18,70,0,60,"#2b2f36",1),"animation-duration:5s");
+  // the sign
+  s+=L(40,236,40,90,"#6b4423",4)+L(136,236,136,90,"#6b4423",4)+R(10,22,156,72,"#f2b705",'rx="3" stroke="#191414" stroke-width="2"')+R(10,22,156,9,"#191414")+R(10,85,156,9,"#191414")
+    +[0,1,2,3,4,5,6,7].map(i=>P(`M${14+i*20} 22h9l-9 9h-9zM${14+i*20} 85h9l-9 9h-9z`,"#f2b705")).join("")+TL(88,50,[`${yr} SEASON`,"UNDER CONSTRUCTION"],12.5,"#191414",1.15,AP_FONT+' letter-spacing=".6"')+T(88,80,when,10.5,"#b3121f",AP_FONT+' letter-spacing="1"');
+  s+=R(0,236,W,100,LG(["#b98f5e","#8f6a40"]))+R(0,236,W,3,"#d9b98a");
+  const cone=(x,y)=>P(`M${x-7} ${y}h14l-4.4 -18h-5.2z`,"#f5821f",'stroke="#a3500f" stroke-width=".8"')+R(x-4.4,y-11,8.8,3.4,"#fff")+R(x-9,y-1,18,3,"#f5821f",'rx="1"');
+  s+=cone(20,250)+cone(518,250);
+  s+=seCrowd(c,(o,i)=>{const k=i%6,col=i%2?"#f5821f":"#d7e021",hat=seHat.hard(i%3?"#ffd23f":"#f4f1ea");
+    return k===0?[{fit:"jersey",col,pose:"point",headx:hat},seProp.clip(...seHand("point"))+(i===0?acSay(52,22,"LET'S GO!",10,"a-order"):"")]
+      :k===1?[{fit:"jersey",col,pose:"hips",headx:hat},seProp.shovel(88,62)]
+      :k===2?[{fit:"jersey",col,pose:"wheel",headx:hat},R(60,84,10,20,"#59616b",'rx="2"')+L(65,104,65,146,"#c9ced6",3)+L(54,88,76,88,"#2b2f36",3),"a-idle"]
+      :k===3?[{fit:"jersey",col,pose:"drink",headx:hat},seProp.cocoa(36,88)]
+      :k===4?[{fit:"jersey",col,pose:"down",headx:hat},P("M58 118h40l-5 16h-30z","#8a8f99",'stroke="#2b2f36" stroke-width="1"')+C(78,140,7,"#1c1f24")+C(78,140,2.6,"#9aa4ae")+L(60,122,44,116,"#6b4423",2.4)+BALL(72,114,.8,-20)+BALL(84,113,.8,15)]
+      :[{fit:"jersey",col,pose:"cross",headx:hat},""]},"On the crew, getting the season built in time for kickoff.");
+  return s}
+
+function seHalloween(c){const {q,R,C,E,P,L,T,LG,RG,rng,HAT}=CS.kit,W=538,r=rng(31);
+  c=seOrd(c,["ghost"]);
+  let s=R(0,0,W,336,LG(["#120826","#3d1f63"]))+seStars(30,13,120)+E(92,58,70,70,RG(["#fff3b0@.5","#fff3b0@0"]))+C(92,58,30,"#f6e7b8")+C(82,50,5,"#e4d39c")+C(100,66,3.4,"#e4d39c")+C(98,44,2.4,"#e4d39c");
+  // bats crossing the moon, a dead tree, a few headstones
+  const bat=`<g class="an a-flap">${P("M0 0q-5 -7 -12 -5q2 2 1 5q-4 -1 -6 2q6 0 8 4q3 -5 9 -4q6 -1 9 4q2 -4 8 -4q-2 -3 -6 -2q-1 -3 1 -5q-7 -2 -12 5z","#0b0514")}</g>`;
+  [[36,1,18,0],[62,.8,24,9],[24,.7,21,15],[96,1.1,27,4]].forEach(([y,k,dur,d])=>s+=seAn(0,y,"a-drift",`<g transform="scale(${k})">${bat}</g>`,`animation-duration:${dur}s;animation-delay:-${d}s`));
+  s+=P("M486 236q-4 -60 6 -104M490 170q-22 -14 -26 -40M491 150q18 -16 20 -44M474 146q-12 -4 -18 -18M502 128q10 -2 16 -14","none",'stroke="#0b0514" stroke-width="5" stroke-linecap="round"');
+  const stone=(x,txt)=>P(`M${x-13} 238v-26q0 -13 13 -13t13 13v26z`,"#5d5870",'stroke="#2a2438" stroke-width="1"')+T(x,222,txt,7,"#2a2438",AP_FONT);
+  s+=stone(40,"RIP")+stone(408,"RB1")+stone(440,"RIP");
+  s+=R(0,236,W,100,LG(["#241739","#120a1f"]));
+  [[0,246,40],[0,290,62]].forEach(([x,y,d])=>s+=seAn(x,y,"a-drift",E(0,0,90,9,"rgba(200,190,230,.16)"),`animation-duration:44s;animation-delay:-${d}s`));
+  const pumpkin=(x,y,k,d)=>`<g transform="translate(${x} ${y}) scale(${k})">${E(0,0,13,10.4,"#f5821f",'stroke="#a3500f" stroke-width="1"')+E(0,0,6,10.4,"none",'stroke="#a3500f" stroke-width=".8"')+R(-1.4,-14,3,5,"#3a6b2a")
+    +`<g class="tw" style="animation-duration:1.3s;animation-delay:-${d}s">${P("M-7 -3l3 4h-6zM7 -3l3 4h-6zM-7 4q7 5 14 0l-2.4 -1.4l-2.2 2l-2.4 -2l-2.4 2l-2.2 -2z","#ffe27a")}</g>`}</g>`;
+  s+=pumpkin(16,256,1.1,0)+pumpkin(524,262,1.2,.5)+pumpkin(504,246,.7,.9);
+  const tip="Trick or treat. Costume by the Flamingo Men.";
+  // tall headgear stands in the back row, low headgear in front
+  const cos=[
+    o=>[{fit:"toga",col:"#f4f1ea",pose:"up"},acSay(52,22,"BOO!",12,"a-order"),"a-float"],
+    o=>[{fit:"toga",col:"#5b2a86",pose:"point",headx:seHat.of("wizard","#4b2a86")},seProp.wand(...seHand("point"))],
+    o=>[{fit:"jersey",col:"#7a1d1d",pose:"point",headx:seHat.both(seHat.of("tricorn"),seHat.of("patch"))},seProp.sword(...seHand("point"))],
+    o=>[{fit:"suit",col:"#b3121f",pose:"point",headx:seHat.of("horns","#b3121f")},seProp.fork(...seHand("point"))],
+    o=>[{fit:"lab",pose:"point",headx:seHat.of("chef")},seProp.ladle(...seHand("point"))],
+    o=>[{fit:"jersey",col:"#1b6b3a",pose:"flex",headx:seHat.of("loki")},""],
+    o=>[{fit:"armor",pose:"point",headx:seHat.of("crown")},seProp.sword(...seHand("point"))],
+    o=>[{fit:"lab",pose:"shake",headx:AC_MIRROR},seProp.flask(...seHand("shake",-1))],
+    o=>[{fit:"jersey",col:"#8a5a2e",pose:"shake",headx:seHat.of("cowboy")},seProp.rope(...seHand("shake",-1))],
+    o=>[{fit:"jersey",col:"#e9edf2",pose:"hips",headx:seHat.of("fishbowl")},""],
+    o=>[{fit:"cop",pose:"cross",headx:seHat.of("cop")},""],
+    o=>[{fit:"hoodie",col:"#f4f1ea",pose:"hips",headx:seHat.of("panda")},""]];
+  s+=seCrowd(c,(o,i)=>{const [p,ex,cls]=(o==="ghost"||i?cos[o==="ghost"?0:(i%(cos.length-1))+1]:cos[1])(o),free=p.pose!=="up"&&p.pose!=="flex"&&p.pose!=="cross"&&p.pose!=="shake";
+    return [p,ex+(free?seProp.pail(...seHand(p.pose,-1)):""),cls]},o=>o==="ghost"?"Came as himself.":tip);
+  return s}
+
+function seThanks(c){const {q,R,C,E,P,L,T,LG,RG,rng,CHICK}=CS.kit,W=538,r=rng(41);
+  // by the standings when they cover everyone: the bottom five eat at the kids' table
+  const st=DASH&&(DASH.standings||[]).map(x=>x.o);if(st&&c.every(o=>st.includes(o)))c=[...c].sort((a,b)=>st.indexOf(a)-st.indexOf(b));
+  const nb=Math.ceil((c.length+1)/2),big=c.slice(0,nb),kids=c.slice(nb);
+  let s=R(0,0,W,336,LG(["#7a4a30","#4f2d1d"]))+R(0,150,W,4,"#3a2014");
+  // the game on TV, and leaves coming down past the window
+  s+=R(194,22,150,88,"#111",'rx="4" stroke="#2b2f36" stroke-width="2"')+R(200,28,138,76,"#2e7d32")+[0,1,2,3,4].map(i=>L(214+i*27,28,214+i*27,104,"rgba(255,255,255,.5)",1)).join("")+R(200,28,138,10,"rgba(0,0,0,.5)")+T(269,36,"FLAMINGO MEN FOOTBALL",5.6,"#fff",AP_FONT+' letter-spacing="1"')
+    +seToss(222,84,90,26,CS.kit.BALL(0,0,.5,-20),1.9);
+  const win=x=>R(x,30,84,84,"#f4d9a0",'stroke="#3a2014" stroke-width="4"')+R(x,30,84,84,LG(["#f7b267","#fde6c4"]))+L(x+42,30,x+42,114,"#3a2014",3)+L(x,72,x+84,72,"#3a2014",3)+R(x-3,28,90,88,"none",'stroke="#3a2014" stroke-width="4"');
+  s+=win(44)+win(410);
+  const leaf=(i,rr)=>P("M0 -5q5 2 0 9q-5 -7 0 -9z",["#d9772b","#b3472e","#e0a030"][i%3]);
+  [44,410].forEach((x,j)=>{for(let i=0;i<5;i++)s+=seAn(x+8+i*16,34,"a-rise",leaf(i+j),`animation-duration:${4+i*.7}s;animation-delay:-${i*1.1+j}s;--ry:74px`)});
+  s+=seString(0,W,6,7,22,i=>P("M0 0q6 4 0 13q-6 -9 0 -13z",["#d9772b","#b3472e","#e0a030","#8a5a2e"][i%4]));
+  s+=R(0,236,W,100,LG(["#5b3a22","#3f2716"]));
+  const eat=(o,i)=>{const per=2.8+(i%4)*.5,d=i*.6,fk=(x1,y1,x2,y2)=>L(x1,y1,x2,y2,"#c9ced6",1.6)+L(x2-1.6,y2,x2+1.6,y2,"#c9ced6",1.2);
+    return podFig(o,{fit:"jersey",pose:"dine",armTop:1,armAlt:{side:1,pose:"forkup",per,d},d})+`<g class="an a-altA"${apDur(per,d)}>${fk(68,102,66,117)}</g><g class="an a-altB"${apDur(per,d)}>${fk(65,77,57,69)+C(57,68,2.6,"#c98b4a")}</g>`};
+  const plate=(x,y,k)=>E(x,y,13,3.6,"#fff",'stroke="#c9c0a8" stroke-width=".8"')+(k%3===0?E(x,y-2,7,3,"#c98b4a")+C(x+5,y-3,2.4,"#b3121f"):k%3===1?E(x-2,y-2,6,2.6,"#f2cf63")+E(x+4,y-2.4,4,2.4,"#3fa34d"):P(`M${x-7} ${y-1}l7 -7l7 7z`,"#d9772b",'stroke="#8a4a1e" stroke-width=".6"'));
+  const table=(x1,x2,ty,cloth,people,yf,k,tip)=>{const m=people.length,stp=Math.min(72,(x2-x1-60)/Math.max(1,m-1));let t=seStack(people.map((o,i)=>[yf,apWho(o,tip(o),apAt((x1+x2)/2+(i-(m-1)/2)*stp,yf,eat(o,i+(k<1?0:7)),k))]));
+    t+=R(x1,ty,x2-x1,8,"#fbf8f0",'rx="2" stroke="rgba(0,0,0,.25)" stroke-width=".8"')+R(x1+4,ty+8,x2-x1-8,cloth,"#fbf8f0");
+    for(let i=0;i<(x2-x1-8)/8;i++)for(let j=0;j<Math.ceil(cloth/7);j++)if((i+j)%2===0)t+=R(x1+4+i*8,ty+8+j*7,8,Math.min(7,cloth-j*7),"#d9772b",'opacity=".8"');
+    people.forEach((o,i)=>t+=plate((x1+x2)/2+(i-(m-1)/2)*stp+14*k,ty,i));return t};
+  const tipB=o=>o==="charles"?"At the big table. He brought Sal's Chickens instead of a turkey.":"Thanksgiving at the big table, with the game on.";
+  s+=table(20,518,232,22,big,268,.9,tipB);
+  // the turkey, at the head of the big table where the kids' table doesn't hide it
+  s+=`<g transform="translate(-178 6) translate(269 231) scale(1.25) translate(-269 -231)">`+E(269,231,24,5,"#fff",'stroke="#c9c0a8" stroke-width=".8"')+E(269,222,17,11,"#b5651d",'stroke="#7a3d10" stroke-width="1"')+E(264,218,7,4,"rgba(255,255,255,.25)")+P("M283 222q12 -8 15 -1q-6 5 -15 5zM255 222q-12 -8 -15 -1q6 5 15 5z","#c97a2b",'stroke="#7a3d10" stroke-width=".9"')+C(299,220,2.4,"#fbf8f0")+C(239,220,2.4,"#fbf8f0")
+    +[0,1,2].map(i=>seAn(262+i*7,208,"a-smoke",C(0,0,3,"rgba(255,255,255,.7)"),`animation-delay:-${i*.9}s`)).join("")+"</g>";
+  if(kids.length){s+=table(96,442,298,30,kids,334,1,o=>"Bottom of the standings, so it's the kids' table this year.");
+    s+=R(222,312,94,16,"#fbf8f0",'rx="2" stroke="#b3472e" stroke-width="1.2"')+T(269,324,"KIDS' TABLE",10,"#b3472e",AP_FONT+' letter-spacing="1.4"')}
+  if(c.includes("charles"))s+=[[30,330,0],[490,332,2.2]].map(([x,y,d])=>acPiv(x,y,"a-chick",CHICK(x,y,.9),d)).join("");
+  return s}
+
+function seXmas(c){const {R,C,E,P,L,T,LG,RG,rng}=CS.kit,W=538;
+  c=seOrd(c,["lucas"]);
+  let s=R(0,0,W,336,LG(["#0b1838","#27406f"]))+seStars(40,23,120)+E(452,46,50,50,RG(["#f6e7b8@.4","#f6e7b8@0"]))+C(452,46,15,"#f6e7b8");
+  s+=E(110,250,240,44,"#dfe9f5")+E(440,256,250,52,"#d3e0ef")+R(0,236,W,100,LG(["#f4f8fd","#cfdcec"]));
+  s+=seString(0,W,6,9,22,i=>C(0,3,3,["#e0312b","#ffd23f","#4bd5ee","#7ad67a","#ff8fb1"][i%5],`class="tw" style="animation-delay:-${(i%5)*.5}s"`));
+  s+=apTree(269,242,168,4)+apTree(34,244,100,9)+apTree(506,246,92,12);
+  // a snowman and a pile of presents in the front corners
+  const corner=`<g transform="translate(494 334) scale(1.5) translate(-98 -237)">`+C(98,222,15,"#fff",'stroke="#c3d0e0" stroke-width="1"')+C(98,199,11,"#fff",'stroke="#c3d0e0" stroke-width="1"')+C(94,197,1.4,"#191414")+C(102,197,1.4,"#191414")+P("M98 200l9 2l-9 2z","#f5821f")+R(88,205,20,4,"#c8102e",'rx="2"')+R(90,184,16,6,"#191414")+R(86,189,24,2.6,"#191414")+L(84,214,70,204,"#6b4423",1.6)+L(112,214,126,204,"#6b4423",1.6)+C(98,218,1.3,"#191414")+C(98,225,1.3,"#191414")+"</g>"
+    +`<g transform="translate(0 0) scale(1.5)">`+seProp.gift(18,206,"#1f8fe0","#fff")+seProp.gift(36,208,"#c8102e","#ffd23f")+seProp.gift(27,196,"#2a8a4b","#ff8fb1")+"</g>";
+  const rg=["#c8102e","#1b6b3a"];
+  s+=seCrowd(c,(o,i)=>{if(i===0)return [{fit:"hoodie",col:"#c8102e",pose:"down",headx:seHat.santa},P("M64 104q24 -10 34 12q4 18 -14 22q-22 2 -24 -16z","#8a5a2e",'stroke="#5b3a1e" stroke-width="1"')+seProp.gift(86,104,"#1f8fe0","#fff")+seProp.gift(74,98,"#2a8a4b","#ffd23f")];
+    const k=i%5,col=rg[i%2],hat=i%4===2?seHat.antlers:seHat.of("santa");
+    return k===0?[{fit:"hoodie",col,pose:"lap",headx:hat},seProp.book(52,104)]:k===1?[{fit:"hoodie",col,pose:"point",headx:hat},seProp.cane(...seHand("point"))]
+      :k===2?[{fit:"hoodie",col,pose:"down",headx:hat},seProp.gift(...seHand("down"),i%2?"#ffd23f":"#1f8fe0","#fff")]:k===3?[{fit:"hoodie",col,pose:"drink",headx:hat},seProp.cocoa(36,88)]
+      :[{fit:"hoodie",col,pose:"up",headx:hat},"","a-step"]},
+    (o,i)=>i===0?(o==="lucas"?"The commissioner plays Santa. Check the sack for waiver claims.":"Santa this year."):"Merry Christmas from the Flamingo Men.");
+  return s+corner+seFall(34,2,(i,rr)=>C(0,0,1+rr()*1.6,"#fff",`opacity="${(.5+rr()*.5).toFixed(2)}"`),9)}
+
+const SE_DRAW={beach:seBeach,ldraft:seLDraft,nfldraft:seNFLDraft,newyear:seNewYear,valentine:seValentine,stpat:seStPat,easter:seEasterScene,memorial:seMemorial,july4:seJuly4,labor:seLabor,halloween:seHalloween,thanks:seThanks,xmas:seXmas};
+const SE_LAB={beach:"The off-season: the Flamingo Men at the beach, with flamingos wading in the ocean",ldraft:"The league draft room: the commissioner at the board and everyone else at the table",
+  nfldraft:"The NFL Draft: the commissioner at the podium, two first-round picks and the crowd booing",newyear:"New Year's Eve with the Flamingo Men, fireworks overhead",valentine:"Valentine's Day with the Flamingo Men, and Cupid overhead",
+  stpat:"St. Patrick's Day: the Flamingo Men in green at the end of the rainbow",easter:"Easter: the Flamingo Men on an egg hunt in bunny ears",memorial:"The Memorial Day cookout",july4:"The Fourth of July: sparklers and fireworks",
+  labor:"Labor Day: the Flamingo Men building the season before kickoff",halloween:"Halloween: the Flamingo Men in costume",thanks:"Thanksgiving dinner with the game on",xmas:"Christmas with the Flamingo Men in the snow"};
+function seScene(se,c){const {W,H}=ACRO;
+  return CS.svg(()=>SE_DRAW[se.k](c,se.y),`0 0 ${W} ${H}`).replace("<svg ",`<svg class="acro-svg" role="img" aria-label="${esc(SE_LAB[se.k])}" `).replace(' aria-hidden="true"',"")}
 // Draws the hero once the weekly dashboard has said whether the playoffs are on (or has failed to load, or 2.5 seconds have
-// passed); redraws only when the cast changes, so the two-minute live refresh never restarts the animation.
+// passed); redraws only when the cast changes, so the two-minute live refresh never restarts the animation. The calendar scenes
+// (holidays, drafts, the beach) come from the date; a holiday that lands inside the playoffs takes turns with the playoff scene.
 let acroWait=null,acroGo=false;
 function acroRender(){const box=$("#acro");if(!box)return;
   if(!DASH&&!acroGo){acroWait??=setTimeout(()=>{acroGo=true;acroRender()},2500);return}
-  let st=null;try{st=acroPO()}catch(e){}
+  let st=null,se=null;try{st=acroPO()}catch(e){}try{se=sePick()}catch(e){}
+  if(st&&se){if(se.force||(!st.force&&seTurn()))st=null;else se=null}
+  if(se){const c=seCast(),k=["se",se.k,se.y,c.join()].join("|");if(box.dataset.k===k)return;
+    try{const html=seScene(se,c);box.dataset.k=k;box.innerHTML=html;return}catch(e){console.error(e);st=null;try{st=acroPO()}catch(e2){}}}
   const k=st?st.key+"|"+st.sk:"default";if(box.dataset.k===k)return;
   let html;try{html=st?acroPOScene(st):acroScene()}catch(e){if(!st)throw e;html=acroScene();box.dataset.k="default";box.innerHTML=html;return}
   box.dataset.k=k;box.innerHTML=html;if(st&&st.r===1)apDreams()}
@@ -4530,9 +5014,9 @@ function podLaurel(o,h){const {q,E,P,HW,HOFF}=CS.kit,w=HW(o,h)*.52,hh=h*.5,cy=h*
       for(const k of [-1,1]){const g=t+k*32,r=g*Math.PI/180,lx=x+Math.cos(r)*3.3,ly=y+Math.sin(r)*3.3;s+=E(lx,ly,3.7,1.65,"#e3b23c",`stroke="#8a6412" stroke-width=".5" transform="rotate(${q(g)} ${q(lx)} ${q(ly)})"`)}}}
   return s}
 // one owner on his podium: p = {fit, pose, prop, medal, laurel, party, cloud, d (head-bob delay)}; drawn in a 104 x 150 box, feet on the bottom
-function podFig(o,p){const {q,R,C,E,P,L,T,G,F,HAT,TROPHY,BALL}=CS.kit,X=52,H=50,c=POD_COL[o]||"#5b6178",fit=p.fit||"jersey",pz=POD_POSE[p.pose]||POD_POSE.down;
+function podFig(o,p){const {q,R,C,E,P,L,T,G,F,HAT,TROPHY,BALL}=CS.kit,X=52,H=50,c=p.col||POD_COL[o]||"#5b6178",fit=p.fit||"jersey",pz=POD_POSE[p.pose]||POD_POSE.down;
   // extra outfits for the home page Acropolis (Kyle 2026-11-23): toga, lab coat, police uniform, armour
-  const sl={suit:"#262935",toga:"#f4efe2",lab:"#f7f7f5",cop:"#1d2b4a",armor:"#4d535e",rags:"#8a7458",onesie:p.oc||"#9fd3f0"}[fit]||c,dk=podShade(sl,-.38),ol='stroke="rgba(0,0,0,.22)" stroke-width=".8"';
+  const sl={suit:"#262935",toga:"#f4efe2",lab:"#f7f7f5",cop:"#1d2b4a",armor:"#4d535e",rags:"#8a7458",onesie:p.oc||"#9fd3f0",aloha:"#e6c3a0"}[fit]||c,dk=podShade(sl,-.38),ol='stroke="rgba(0,0,0,.22)" stroke-width=".8"';
   const JER=`M${X-22} 84Q${X-23} 75 ${X-12} 73H${X+12}Q${X+23} 75 ${X+22} 84L${X+16} 116H${X-16}Z`,SUIT=`M${X-19} 82Q${X-21} 75 ${X-12} 73H${X+12}Q${X+21} 75 ${X+19} 82L${X+16} 116H${X-16}Z`;
   // a sleeve with a darker edge (so arms crossed over the chest still show) ending in a cartoon glove
   const arm=(s,fore,z=pz)=>{const [e,h]=z(s),d=`${fore?"":`M${q(X+s*17)} 80L`}${fore?"M":""}${q(X+e[0])} ${q(e[1])}L${q(X+h[0])} ${q(h[1])}`,j='stroke-linecap="round" stroke-linejoin="round"';
@@ -4563,6 +5047,9 @@ function podFig(o,p){const {q,R,C,E,P,L,T,G,F,HAT,TROPHY,BALL}=CS.kit,X=52,H=50,
     +R(X-13,88,9,9,"#6d8a5a",'stroke="#2a1c0c" stroke-width=".6" stroke-dasharray="1.5 1.2"')+R(X+4,99,10,8,"#a35a4a",'stroke="#2a1c0c" stroke-width=".6" stroke-dasharray="1.5 1.2"')+P(`M${X-8} 73L${X} 82L${X+8} 73`,"none",'stroke="#5e4d38" stroke-width="2"');
   else if(fit==="onesie")body=legs(sl,sl,"#fff")+P(`M${X-20} 84Q${X-21} 75 ${X-12} 73H${X+12}Q${X+21} 75 ${X+20} 84L${X+18} 116H${X-18}Z`,sl,ol)
     +P(`M${X-10} 74Q${X-11} 91 ${X} 93Q${X+11} 91 ${X+10} 74Z`,"#fff",'stroke="rgba(0,0,0,.2)" stroke-width=".8"')+C(X,84,2.6,"#ff8fb1")+[-5,0,5].map(d=>C(X+d,112,1.1,"rgba(0,0,0,.3)")).join("");
+  // the beach (Kyle 2026-12-27): a flowered shirt in his colour, trunks, bare arms and legs, sandals
+  else if(fit==="aloha")body=legs(podShade(c,-.3),"#e6c3a0","#a9773f")+P(JER,c,ol)+P(`M${X-7} 73L${X} 90L${X+7} 73Z`,"#e6c3a0")+L(X,90,X,116,podShade(c,-.3),1)
+    +[[-13,84],[-9,100],[-15,109],[10,82],[13,97],[7,109],[-3,106]].map(([a,b],i)=>C(X+a,b,2.5,i%2?"#fff":"#ffe27a",'opacity=".85"')+C(X+a,b,.9,"#ff8fb1")).join("");
   else if(fit==="armor")body=legs("#6c7380","#555c68","#2a2d33")+P(JER,"#3b4049",ol)+P(`M${X-14} 78H${X+14}L${X+12} 104H${X-12}Z`,"#4d535e")+R(X-2,80,4,22,"#b3121f")+R(X-9,86,18,4,"#b3121f");
   else body=legs("#ecebe6",c,"#16161a")+(p.sit?"":[-1,1].map(d=>R(X+d*8.5-.9,111,1.8,15,c)).join(""))+P(`M${X-22} 84Q${X-23} 75 ${X-12} 73H${X+12}Q${X+23} 75 ${X+22} 84L${X+16} 116H${X-16}Z`,c,ol)
     +P(`M${X-9} 73Q${X} 82 ${X+9} 73`,"none",'stroke="#f4f1ea" stroke-width="2.6"')+T(X,p.sit?98:111,(short(o)||"?")[0],14,podLum(c)>.55?"#191414":"#fff",'font-weight="900" font-family="Bebas Neue,Impact,sans-serif"');
