@@ -4160,7 +4160,7 @@ function acroPOScene(st){const {W,H}=ACRO,lab={1:"Round 1 of the playoffs: the t
    The hero changes with the time of year, by the visitor's own date, with nothing to refresh. Only this season's owners appear
    in these scenes (seCast). What shows, first match wins:
      1. a holiday or the NFL Draft, from seven days before through the day after (SE_EV; the nearest one wins an overlap).
-        While a playoff round is on as well, the playoff scene and the holiday scene take turns, one per visit (seTurn).
+        While a playoff round is on as well, the playoff scene keeps the hero and the holiday shows only on the day itself.
      2. the league draft room, July 15 to August 15.
      3. the NFL season, kickoff Thursday through the Wednesday after the Week 17 final: the Acropolis, or the playoff scenes above.
      4. otherwise the off-season: the beach, with flamingos in the ocean.
@@ -4191,10 +4191,6 @@ function sePick(){const q=seQ("acro"),t=seToday();
   const ev=seEvent(t);if(ev)return ev;
   const m=t.getMonth(),d=t.getDate();if((m===6&&d>=15)||(m===7&&d<=15))return {k:"ldraft",y:t.getFullYear()};
   return seSeason(t)?null:{k:"beach",y:t.getFullYear()}}
-// a holiday inside the playoffs: the two scenes take turns, one per visit (kept in localStorage, like the Sacko row)
-let seTurnLook=null;
-function seTurn(){if(seTurnLook)return seTurnLook==="hol";let v="hol";try{if(localStorage.getItem("fm-acro-hol")==="hol")v="po";localStorage.setItem("fm-acro-hol",v)}catch(e){}
-  seTurnLook=v;return v==="hol"}
 // this season's owners, in league order
 const seCast=()=>{const ly=Math.max(...Object.values(S).flatMap(x=>Object.keys(x.seasons).map(Number)));return ORDER.filter(o=>OWNERS[o]&&S[o]?.seasons[ly])};
 // the named owners first (when they are playing this season), then everyone else
@@ -4628,7 +4624,7 @@ let acroWait=null,acroGo=false;
 function acroRender(){const box=$("#acro");if(!box)return;
   if(!DASH&&!acroGo){acroWait??=setTimeout(()=>{acroGo=true;acroRender()},2500);return}
   let st=null,se=null;try{st=acroPO()}catch(e){}try{se=sePick()}catch(e){}
-  if(st&&se){if(se.force||(!st.force&&seTurn()))st=null;else se=null}
+  if(st&&se){if(se.force||(!st.force&&se.dist===0))st=null;else se=null} // in the playoffs a holiday gets the day itself only (Kyle 2026-12-27)
   if(se){const c=seCast(),k=["se",se.k,se.y,c.join()].join("|");if(box.dataset.k===k)return;
     try{const html=seScene(se,c);box.dataset.k=k;box.innerHTML=html;return}catch(e){console.error(e);st=null;try{st=acroPO()}catch(e2){}}}
   const k=st?st.key+"|"+st.sk:"default";if(box.dataset.k===k)return;
