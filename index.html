@@ -342,6 +342,12 @@ select{font:inherit;font-family:var(--f-body);font-size:1rem;padding:8px 10px;bo
 .bw.mc .cs-title{font-family:var(--mc);font-weight:700;font-size:clamp(1.25rem,6vw,1.7rem);text-shadow:3px 3px 0 rgba(0,0,0,.45)}.bw.mc .wr-k{font-family:var(--mc);letter-spacing:.04em}
 .bw.mc .cs-art{border-radius:0;border:3px solid #111;box-shadow:0 0 0 3px #8b8b8b,0 10px 30px rgba(0,0,0,.5)}.bw.mc .cs-art text{font-family:var(--mc);font-weight:400}
 .bw.fdm .cs-title{font-family:var(--f-got);font-weight:700}.bw.fdm .cs-art{border-color:#f4efe1}
+/* the Sonning Bowl (Kyle 2026-12-29) */
+.tag.bowl.snb,.ws-tag.snb,b.bowl.snb{background:#1f4f8f;color:#fff}.bw-th.snb{background:#1f4f8f url(img/bowls/sonning-2021.jpg) 30% 32%/210% auto no-repeat}
+.bw.snb .cs-title{font-family:var(--f-got);font-weight:700}.bw.snb .cs-art{border-color:#fbf8f0}.bw-list .dilapi{border-color:#f2c230}
+.sn-ph{position:relative;margin:0;align-self:center;max-width:100%;padding:8px 8px 26px;background:#fbf8f0;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.45);rotate:-1.5deg}.sn-ph.b{rotate:1.5deg}
+.sn-ph img{display:block;max-width:100%;max-height:44vh;border-radius:2px}.sn-ph figcaption{position:absolute;left:0;right:0;bottom:5px;text-align:center;color:#2b2436;font-family:var(--f-data);font-size:.72rem}
+.ac-bowl{cursor:pointer;outline:none}.ac-bowl .ac-play rect{transition:fill .15s}.ac-bowl:hover .ac-play rect,.ac-bowl:focus-visible .ac-play rect{fill:#dc5b7c}.ac-bowl:focus-visible .ac-play rect{stroke:#fff;stroke-width:2.5}
 .bw-shake{animation:bwShake .16s steps(2) infinite}@keyframes bwShake{0%{transform:translateX(-7px)}100%{transform:translateX(7px)}}
 @media (prefers-reduced-motion:reduce){.bw-shake{animation:none}}
 .bw-list{list-style:none;margin:0;padding:0;display:grid;gap:5px;max-height:52vh;overflow-y:auto}.bw-list li{display:grid;grid-template-columns:86px 28px 1fr auto;align-items:center;gap:9px;padding:6px 10px;background:rgba(255,255,255,.1);border-left:4px solid #fff}
@@ -3276,7 +3282,7 @@ function logoFail(img){LOGO_BAD.add(img.getAttribute("src"));const t=img.closest
   if(img.dataset.ph!=null){const s=document.createElement("span");s.className=img.className+" ph";s.setAttribute("aria-hidden","true");s.textContent=img.dataset.ph;img.replaceWith(s);return}
   img.remove()}
 // named matchups (Kyle 2026-11-18): Peanut vs Squirm is always the Cuzzie Bowl; Lucas's game in the week that holds Halloween is the Hollow Night Bowl;
-// Rod vs Quincy is the Mianite Bowl and Lucas vs Dylan the Fordham Bowl (Kyle 2026-12-24, BOWLS below)
+// Rod vs Quincy is the Mianite Bowl and Lucas vs Dylan the Fordham Bowl (Kyle 2026-12-24, BOWLS below); Rod vs DiLapi is the Sonning Bowl (Kyle 2026-12-29)
 function halloweenWeek(y){const d=new Date(Date.UTC(y,8,1));while(d.getUTCDay()!==1)d.setUTCDate(d.getUTCDate()+1);return Math.floor((Date.UTC(y,9,31)-(d.getTime()+3*864e5))/(7*864e5))+1}
 function bowlName(y,w,a,b){const s=[a,b];if(s.includes("peanut")&&s.includes("squirm"))return "Cuzzie Bowl";for(const k in BOWLS)if(BOWLS[k].o.every(o=>s.includes(o)))return BOWLS[k].n;if(s.includes("lucas")&&+w===halloweenWeek(+y))return "Hollow Night Bowl";return ""}
 const bowlCls=n=>n==="Cuzzie Bowl"?"cuz":Object.values(BOWLS).find(b=>b.n===n)?.cls||"hn";
@@ -4138,7 +4144,7 @@ function apCars(st){const {q,R,P,C,E,L,T,G,LG,TROPHY,RG}=CS.kit,by=225;
     +TROPHY(269,177,2.1)+[[246,150,0],[293,160,.9],[262,122,1.7]].map(([x,y,d])=>`<g transform="translate(${x} ${y})"><path class="pf-spark" style="animation-delay:-${d}s" d="M0-6L1.4-1.4L6 0L1.4 1.4L0 6L-1.4 1.4L-6 0L-1.4-1.4Z" fill="#fff3b0"/></g>`).join("");
   return cup+car(st.fin[0],139,1,0)+car(st.fin[1],399,-1,1)}
 // ROUND 3, bottom step: the two Sacko finalists take turns shoving each other off a golden toilet
-function apThrone(st){const {R,P,E,C,G,tr,BURST}=CS.kit,[a,b]=st.skf,fy=316,tx=269,per=5,g='stroke="#a67c00" stroke-width=".8"';
+function apThrone(st){const {R,P,E,C,G,T,tr,BURST}=CS.kit,[a,b]=st.skf,fy=316,tx=269,per=5,g='stroke="#a67c00" stroke-width=".8"';
   const toilet=G(R(-11,-33,22,15,"#f2c230",'rx="2.5" '+g)+R(-9,-31,5,11,"rgba(255,255,255,.4)",'rx="2"')+R(6,-30,5,2.4,"#fff3b0",'rx="1" '+g)
     +P("M-14 -14q0 12 9 14v6h10v-6q9-2 9-14z","#f2c230",g)+P("M-11 -11q1 8 7 10","none",'stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round"')
     +E(0,-14,15.5,5.2,"#ffe27a",g)+E(0,-14,10,3,"#cfe6f5")+R(-8,6,16,2.4,"#d4a017",'rx="1"'),tr(tx,fy-10,0,3));
@@ -4147,14 +4153,19 @@ function apThrone(st){const {R,P,E,C,G,tr,BURST}=CS.kit,[a,b]=st.skf,fy=316,tx=2
   const stand=(o,side,cls,say,d)=>`<g class="an ${cls}"${apDur(per)}>${apAt(tx+side*80,fy,`<g class="an a-push" style="--px:${-side*5}px">${podFig(o,{pose:side<0?"shoveR":"shoveL",d})}</g>`+acSay(52,22,say,11,"a-rant"))}</g>`;
   const poof=d=>`<g transform="translate(${tx} ${fy-70})"><g class="an a-poof" style="animation-delay:-${d}s">${BURST(0,0,24,"#efe9dc","#d8ccb0",9)}</g></g>`;
   const tip=(o,opp)=>`One loss from the Sacko, fighting ${short(opp)} for a seat on the golden toilet.`;
-  return glow+toilet+apWho(a,tip(a,b),sit(a,"a-altA",.3)+stand(a,-1,"a-altB","MOVE!",.9))+apWho(b,tip(b,a),sit(b,"a-altB",1.4)+stand(b,1,"a-altA","MINE!",.5))+poof(0)+poof(per/2)}
+  // a pair with a named bowl opens its story from a tap anywhere on the fight (Kyle 2026-12-29)
+  const bk=bowlPair(a,b),wrap=x=>{if(!bk)return x;const t=`▶ The ${BOWLS[bk].n}`,w=t.length*7.4+18;
+    return `<g class="ac-bowl" data-bowl="${bk}" tabindex="0" role="button" aria-label="Play the ${BOWLS[bk].n} story">${R(tx-130,fy-140,260,150,"transparent")}${x}<g class="ac-play">${R(tx-w/2,fy-9,w,21,"#141a2e",'rx="10.5" stroke="#f2c230" stroke-width="1.2"')}${T(tx,fy+6,t,12.5,"#fff",'font-weight="700"')}</g></g>`};
+  return wrap(glow+toilet+apWho(a,tip(a,b),sit(a,"a-altA",.3)+stand(a,-1,"a-altB","MOVE!",.9))+apWho(b,tip(b,a),sit(b,"a-altB",1.4)+stand(b,1,"a-altA","MINE!",.5))+poof(0)+poof(per/2))}
 function acroPOScene(st){const {W,H}=ACRO,lab={1:"Round 1 of the playoffs: the two bye teams eat spaghetti on the top step while the matchups bang heads below, and the Sacko bracket sits on the bottom step",
     2:"The playoff semifinals: the four teams left box in a ring, and the Sacko bracket sits on the bottom step",3:"The championship: the two finalists in sports cars, and the Sacko finalists fighting over a golden toilet"}[st.r];
   return CS.svg(()=>{let s=acroBg();
     if(apXmas())s+=apTree(21,ACRO.rows.b+1,104,3)+apTree(517,ACRO.rows.b+1,104,8)+(st.r===1?apTree(56,ACRO.rows.b+1,66,5)+apTree(482,ACRO.rows.b+1,66,11):"");
     s+=st.r===1?apFeast(st)+apRam(st):st.r===2?apBox(st):apCars(st);
     s+=st.r===3&&st.skf?apThrone(st):apSacko(st);
-    return s},`0 0 ${W} ${H}`).replace("<svg ",`<svg class="acro-svg" role="img" aria-label="${esc(lab)}" `).replace(' aria-hidden="true"',"")}
+    return s},`0 0 ${W} ${H}`).replace("<svg ",`<svg class="acro-svg" role="${st.skf&&bowlPair(...st.skf)?"group":"img"}" aria-label="${esc(lab)}" `).replace(' aria-hidden="true"',"")}
+document.addEventListener("click",e=>{const g=e.target.closest?.("#acro [data-bowl]");if(g)openBowl(g.dataset.bowl)});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest?.("#acro [data-bowl]");if(g){e.preventDefault();openBowl(g.dataset.bowl)}});
 /* ---------- HERO CALENDAR (Kyle 2026-12-27) ----------
    The hero changes with the time of year, by the visitor's own date, with nothing to refresh. Only this season's owners appear
    in these scenes (seCast). What shows, first match wins:
@@ -5306,7 +5317,7 @@ function renderTeams(){
     const lack=y0-(document.documentElement.scrollHeight-innerHeight);if(lack>0)d.style.minHeight=d.offsetHeight+lack+"px";if(scrollY!==y0)scrollTo(0,y0)});
   $("#profile").querySelector("[data-career]")?.addEventListener("click",e=>openCareer(e.currentTarget.dataset.career));
   $("#profile").querySelector("[data-cuz]")?.addEventListener("click",openCuzzie);
-  $("#profile").querySelector("[data-bowl]")?.addEventListener("click",e=>openBowl(e.currentTarget.dataset.bowl));
+  $("#profile").querySelectorAll("[data-bowl]").forEach(b=>b.addEventListener("click",()=>openBowl(b.dataset.bowl)));
 }
 let teamView="schedule";
 /* Stats by season (Kyle 2026-12-20): one line per season, newest first, from the owner's first season to the last one.
@@ -6409,24 +6420,30 @@ function openCuzzie(){const sl=(col,html)=>({c:"cs-sc",st:`--c:${col}`,html});
    Dianite (img/bowls/mianite.webp and img/bowls/dianite.webp are the skins Kyle sent). Lucas vs Dylan is the Fordham Bowl. Each has a story on both
    team pages. BOWLG (build.py, from data/weeks) holds every finished game as [year, week, kind, first owner's points, second owner's],
    so the series lines keep up with each weekly refresh; a scored Sacko semifinal on the site's own bracket is added from dashboard.json. */
-const BOWLG={"mianite":[[2022,5,"reg",114.06,134.46],[2022,9,"reg",129.3,132.44],[2023,2,"reg",126.66,100.7],[2023,10,"reg",121.08,116.82],[2024,5,"reg",150.32,124.68],[2026,2,"reg",102.8,70.22]],"fordham":[[2023,7,"reg",147.08,105.06],[2024,3,"reg",131.22,102.74],[2025,8,"reg",137.28,128.86],[2026,7,"reg",101.78,144.58],[2026,13,"reg",124.8,109.34],[2026,15,"po",91.66,94.48]]};
+const BOWLG={"mianite":[[2022,5,"reg",114.06,134.46],[2022,9,"reg",129.3,132.44],[2023,2,"reg",126.66,100.7],[2023,10,"reg",121.08,116.82],[2024,5,"reg",150.32,124.68],[2026,2,"reg",102.8,70.22]],"fordham":[[2023,7,"reg",147.08,105.06],[2024,3,"reg",131.22,102.74],[2025,8,"reg",137.28,128.86],[2026,7,"reg",101.78,144.58],[2026,13,"reg",124.8,109.34],[2026,15,"po",91.66,94.48]],"sonning":[[2022,10,"reg",101.72,93.5],[2022,16,"sacko",174.28,264.5],[2023,5,"reg",162.26,117.48],[2023,13,"reg",122.96,153.76],[2024,1,"reg",107.42,119.46],[2024,10,"reg",140.4,137.62],[2024,16,"third",243.1,227.16],[2026,5,"reg",84.36,120.54],[2026,15,"sacko",95.82,146.2]]};
 const BOWLS={
   mianite:{n:"Mianite Bowl",o:["rod","quincy"],cls:"mia",sub:"Rod vs. Quincy, since the Minecraft days"},
-  fordham:{n:"Fordham Bowl",o:["dylan","lucas"],cls:"fdm",sub:"Lucas vs. Dylan, the roommates"}};
-const bowlOf=o=>Object.keys(BOWLS).find(k=>BOWLS[k].o.includes(o));
+  fordham:{n:"Fordham Bowl",o:["dylan","lucas"],cls:"fdm",sub:"Lucas vs. Dylan, the roommates"},
+  sonning:{n:"Sonning Bowl",o:["rod","dilapi"],cls:"snb",sub:"Rod vs. Chris, and who's whose dad"}};
+const bowlsOf=o=>Object.keys(BOWLS).filter(k=>BOWLS[k].o.includes(o));
+const bowlPair=(a,b)=>Object.keys(BOWLS).find(k=>BOWLS[k].o.includes(a)&&BOWLS[k].o.includes(b));
 function bowlGames(k){const [a,b]=BOWLS[k].o,G=(BOWLG[k]||[]).slice();
   const s=DASH?.bracket&&DASH.standings?sackoSemis().find(g=>[g.a,g.b].includes(a)&&[g.a,g.b].includes(b)):null;let next=null;
   if(s&&!G.some(g=>g[0]===DASH.year&&g[1]===+s.w)){if(s.pa!=null&&s.pb!=null)G.push([DASH.year,+s.w,"sacko",s.a===a?s.pa:s.pb,s.a===a?s.pb:s.pa]);else next={y:DASH.year,w:+s.w}}
+  // the Sacko game itself, between the two semifinal losers (ESPN's consolation ladder doesn't pair them)
+  const L=DASH?.bracket&&DASH.standings?sackoSemis().map(g=>g.lose):[],fw=DASH?.bracket?.weeks?.[2];
+  if(L.includes(a)&&L.includes(b)&&!G.some(g=>g[0]===DASH.year&&g[1]===+fw)){const X=DASH.week>fw?DASH.lineups?.[fw]:null;
+    if(X?.[a]&&X[b])G.push([DASH.year,+fw,"skfinal",X[a].p,X[b].p]);else next={y:DASH.year,w:+fw,fin:1}}
   return {G,next}}
 // the last slide: the series score, every game newest first, and the next one when the bracket already has it
 function bowlSeries(k){const [a,b]=BOWLS[k].o,{G,next}=bowlGames(k),w=G.filter(g=>g[3]>g[4]).length,l=G.filter(g=>g[4]>g[3]).length;
   let run=0;const last=G.length&&G[G.length-1][3]>G[G.length-1][4];for(let i=G.length-1;i>=0&&(G[i][3]>G[i][4])===last;i--)run++;
   const lead=w===l?`Tied ${w}-${l}`:`${esc(short(w>l?a:b))} leads ${Math.max(w,l)}-${Math.min(w,l)}`;
   return {w,l,lead,run,hot:last?a:b,next,html:`<ol class="bw-list">${G.slice().reverse().map(g=>{const A=g[3]>g[4],o=A?a:b;
-    return `<li class="${o}"><span class="y">${g[0]}<small>${g[2]==="reg"?`Week ${g[1]}`:g[2]==="sacko"?"Sacko bracket":g[2]==="final"?"Championship":"Playoffs"}</small></span>${av(o)}<b>${esc(short(o))}</b><span class="sc">${fmt(A?g[3]:g[4])} - ${fmt(A?g[4]:g[3])}</span></li>`}).join("")}</ol>`}}
-const bowlThumb=(k,o)=>k==="mianite"?`<span class="bw-th ${o}" aria-hidden="true"></span>`:`<span class="bw-th fdm" aria-hidden="true">F</span>`;
-function bowlBtn(o){const k=bowlOf(o);if(!k)return "";return `<button type="button" class="cuz-btn bw-btn" data-bowl="${k}">${bowlThumb(k,o)}<span><b>The ${BOWLS[k].n}</b><small>${esc(BOWLS[k].sub)}</small></span></button>`}
-function openBowl(k){const go=()=>openCareer(null,k==="mianite"?mianiteStory():fordhamStory());needDash().then(go,go)}
+    return `<li class="${o}"><span class="y">${g[0]}<small>${g[2]==="reg"?`Week ${g[1]}`:g[2]==="sacko"?"Sacko bracket":g[2]==="skfinal"?"Sacko game":g[2]==="third"?"3rd-place game":g[2]==="final"?"Championship":"Playoffs"}</small></span>${av(o)}<b>${esc(short(o))}</b><span class="sc">${fmt(A?g[3]:g[4])} - ${fmt(A?g[4]:g[3])}</span></li>`}).join("")}</ol>`}}
+const bowlThumb=(k,o)=>k==="mianite"?`<span class="bw-th ${o}" aria-hidden="true"></span>`:k==="sonning"?`<span class="bw-th snb" aria-hidden="true"></span>`:`<span class="bw-th fdm" aria-hidden="true">F</span>`;
+function bowlBtn(o){return bowlsOf(o).map(k=>`<button type="button" class="cuz-btn bw-btn" data-bowl="${k}">${bowlThumb(k,o)}<span><b>The ${BOWLS[k].n}</b><small>${esc(BOWLS[k].sub)}</small></span></button>`).join("")}
+function openBowl(k){const go=()=>openCareer(null,{mianite:mianiteStory,fordham:fordhamStory,sonning:sonningStory}[k]());needDash().then(go,go)}
 const bowlSlide=(cls,col,kick,title,art,text)=>({c:`cs-sc bw ${cls}`,st:`--c:${col}`,html:`<div class="wr-k">${esc(kick)}</div>${art?`<div class="cs-art">${CS.art(art)}</div>`:""}<div class="cs-title">${esc(title)}</div>${text?`<p class="wr-t">${esc(text).replace(/\b\d+-\d+\b/g,'<span style="white-space:nowrap">$&</span>')}</p>`:""}`});
 
 function mianiteStory(){const {q,R,C,E,P,L,T,TL,G,tr,rng,F,SKY,RAYS,STARS,TOILET,CLIP}=CS.kit;
@@ -6504,6 +6521,30 @@ function fordhamStory(){const {q,R,C,E,P,L,T,TL,G,tr,F,HW,BD,CH,SKY,FLOOR,RAYS,S
       +CARD(84,174,72,34,["LUCAS","94.48"],-4,11)+CARD(216,174,72,34,["DYLAN","91.66"],4,11)+CARD(150,132,84,16,["BENCH: MENDOZA 28.0"],0,7),
      "Dylan takes Week 13, 124.8 to 109.34. Two weeks later they meet in the playoffs for the first time and Lucas survives 94.48 to 91.66. Dylan started Cam Ward for 18.8 and left Fernando Mendoza's 28.0 on the bench. That's the game."),
    {c:"cs-sc bw fdm",st:"--c:#6a0a30",html:`<div class="wr-k">The Fordham Bowl · Official transcript</div><div class="cs-title">${s.lead}</div>${s.html}<p class="wr-t">Dylan won the first three. Lucas won the first one in the playoffs. Nobody has done the dishes since.</p>`}]}
+// The Sonning Bowl, Rod vs Chris (Kyle 2026-12-29, with his photos from 2020, 2021 and 2024). It opens from their fight over the golden
+// toilet in the home scene and from both team pages. The photo captions don't say who is the dad: that's what the bowl decides.
+function sonningStory(){const {q,R,C,E,P,L,T,TL,G,tr,F,CH,SKY,FLOOR,RAYS,STARS,CLIP,CARD,SIGN,BUB,STAMP}=CS.kit,s=bowlSeries("sonning");
+  const n=(...a)=>bowlSlide("snb",...a),RC="#7a1f2b",DC="#d9a514",J=(t,x)=>({txt:t,trim:"#fff",...x});
+  const media=(col,kick,m,title,text)=>({...n(col,kick,title,null,text),html:n(col,kick,title,null,text).html.replace('<div class="cs-title">',()=>m+'<div class="cs-title">')});
+  const photo=(src,cap,alt,b)=>`<figure class="sn-ph${b?" b":""}"><img src="${src}" alt="${esc(alt)}"><figcaption>${esc(cap)}</figcaption></figure>`;
+  const WALL=(a,b)=>SKY(a,b)+R(-20,146,340,5,"#fbf8f0")+FLOOR(150,"#8a5f3c","#6b4629");
+  return [
+   media("#1d3f6e","Rod vs. Chris",photo("img/bowls/sonning-2020.jpg","2020","Two of the guys on a couch in 2020, one asleep on the other's lap getting his hair petted"),"The Sonning Bowl","Sonning: beating somebody so badly he becomes your son. Rod and Chris have been passing the title of dad back and forth for years."),
+   media("#24507f","2021 · Before the scores",photo("img/bowls/sonning-2021.jpg","2021","Two of the guys on a couch in 2021, one with a Coors Light in one hand and the other guy's head in the other",1),"Quality Time","Rod isn't in the league this year. Chris goes 11-2, the best season he's ever had. Enjoy the couch. The scores start in 2022."),
+   n("#6b3a1f","2022 · Week 10, then the Sacko bracket","The Growth Chart",()=>WALL("#d8c7a0","#eadcbd")+R(136,8,30,142,"#f7efdc",'stroke="#b89a6a" stroke-width="2"')+[0,1,2,3,4,5,6].map(i=>L(136,24+i*18,i%2?144:150,24+i*18,"#8a6a3a",1.5)).join("")
+      +CH("dilapi",222,72,58,DC,"jersey",J("D",{arms:[[-.95,.2],[.8,1.3]]}))+CH("rod",76,122,34,RC,"jersey",J("R",{arms:[[-.7,1.2],[.7,1.2]]}))+CARD(222,176,96,26,["264.5"],2,16)+CARD(76,184,80,20,["174.28"],-3,12),
+     "Rod takes the first one, 101.72 to 93.5. Then they meet in the Sacko bracket and Chris wins the two weeks 264.5 to 174.28. In the second week Rod scores 18.5, because the Bills-Bengals game got called off with half his lineup in it."),
+   n("#2f5a3a","2023 · Weeks 5 and 13","Joint Custody",()=>CLIP(-20,-20,170,240,WALL("#8fb8d8","#d5e6f2"))+CLIP(150,-20,170,240,WALL("#e8b48a","#f6dfc4"))+R(148,-20,4,240,"#fff")
+      +CH("rod",50,82,44,RC,"jersey",J("R",{arms:[[-.7,1.2],[1.1,.7]]}))+CH("dilapi",116,130,26,DC,"jersey",J("D"))+CH("dilapi",250,82,44,DC,"jersey",J("D",{arms:[[-1.1,.7],[.7,1.2]]}))+CH("rod",184,130,26,RC,"jersey",J("R"))
+      +CARD(72,20,112,22,["WK 5: ROD'S"],0,11)+CARD(228,20,116,22,["WK 13: CHRIS'S"],0,11),
+     "Rod wins Week 5 by 44.78, 162.26 to 117.48. Chris gets him back in Week 13, 153.76 to 122.96, behind 34.1 from Nico Collins. They split the year, so they split the holidays."),
+   media("#5a2f6b","2024 · Three games",photo("img/bowls/sonning-2024.jpg","2024","Two of the guys in a basement in 2024, each with a hand on the other's head"),"Mutual Sonning","Chris wins Week 1, 119.46 to 107.42. Rod wins Week 10, 140.4 to 137.62. Both make the playoffs, both lose in the semis, and Rod takes the third-place game 243.1 to 227.16 behind 40.1 from Tee Higgins."),
+   {...media("#3a2a4a","2024 · Meanwhile",`<div class="fl-vid sn-vid"><video src="img/squirm-tackle-2024-full.mp4" poster="img/squirm-tackle-2024-poster.jpg" controls playsinline preload="auto" aria-label="Squirm tackling Chris"></video><span class="got-cap">Squirm tackling Chris · 2024</span></div>`,"Sonned by a Third Party","Squirm isn't even in this bowl. He also put Chris on the ground in the 2024 semis, 330.02 to 268.1.")},
+   n("#7a4a10","2026 · Weeks 5 and 15","Bring Your Son to Work Day",()=>SKY("#2c4a7a","#e7a36b")+RAYS(196,70,"#fff3b0",16,.2)+FLOOR(150,"#5e9a45","#3e7430")+CH("dilapi",196,74,56,DC,"jersey",J("D",{arms:[[-1.15,.75],[.9,-.3]]}))+CH("rod",98,122,32,RC,"jersey",J("R",{arms:[[-.6,1.2],[.9,.5]]}))
+      +BUB(66,62,84,26,["ARE WE THERE YET?"],92,100,7.6)+CARD(60,184,92,22,["WK 5: BY 36.18"],-2,9.5)+CARD(236,184,96,22,["WK 15: BY 50.38"],2,9.5),
+     "Chris wins both, 120.54 to 84.36 and then 146.2 to 95.82 in the first round of the Sacko bracket, with 30.5 from Bryce Young. That's the worst one-week beating in Sonning Bowl history."),
+   media("#5a2340","Chris · Sacko 2019 and 2020",photo("img/draft-2021-wonder-woman1.jpg","The 2021 draft","Chris dressed as Wonder Woman at the 2021 draft, his punishment for the 2020 Sacko",1),"Will He Win a Third?","Chris won the Sacko in 2019 and again in 2020, and the second one got him this costume. Now he's one loss from another. Nobody in the league has ever won three."),
+   {c:"cs-sc bw snb",st:"--c:#1d3f6e",html:`<div class="wr-k">The Sonning Bowl · Custody record</div><div class="cs-title">${s.lead}</div>${s.html}<p class="wr-t">${s.next?`Next one: Week ${s.next.w}, ${s.next.fin?"the Sacko game. Loser takes the toilet.":"in the Sacko bracket."}`:s.run>1?`${esc(short(s.hot))} has won ${s.run} straight. That's the dad for now.`:`${esc(short(s.hot))} is the dad for now.`}</p>`}]}
 function careerPicker(){const box=$("#csPick");if(!box||box.dataset.ready)return;box.dataset.ready=1;
   const os=ORDER.filter(o=>CS.CAREER[o]&&OWNERS[o]);
   const f=$("#csFaces");if(f)f.innerHTML=["kyle","charles","fluff","squirm","lucas"].map(o=>av(o)).join("");
