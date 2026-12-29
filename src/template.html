@@ -3339,9 +3339,8 @@ function tradeHTML(t,extra=""){if(TRI_OF[t.id])return triHTML(TRI_OF[t.id],extra
 
 /* ---------- HOME ---------- */
 // Storylines for the coming week, written by hand each week (Kyle's style). a/b are owners. Each question shows under its game on the home scoreboard.
-const STORYLINES={week:16,games:[
-  {"a": "fluff", "b": "lucas", "motw": true, "q": "Floof is 13-1 and has won 12 straight. The one loss was to Sal, 115.48 to 70.96 back in Week 2. Before that Floof had won five in a row over him, and he leads their regular-season series 9-2. Their only playoff meeting was the 2018 semis, which Floof won on the way to his only ring. Sal survived Dylan 94.48 to 91.66 and is one win from a second straight final. Is Sal the only one who can beat him?"},
-  {"a": "jordan", "b": "jerry", "q": "Jerry, the 6 seed at 7-7, knocked out Kyle, the defending champ, 127.24 to 124.34 behind 32.54 from Josh Allen. Now he gets Jordan, who is about to play the first playoff game of his career after a week off. They're 2-2 in the regular season, and Jordan won the last one big, 145.66 to 73.96 in Week 11. Jerry lost the 2023 final and Jordan has never been this far, so somebody gets a shot at his first ring. Who wants it more?"}
+const STORYLINES={week:17,games:[
+  {"a": "fluff", "b": "jerry", "motw": true, "q": "Floof is one win from ring number two, eight years after his first in 2018. He went 13-1, has won 13 straight, and just beat Sal 139.74 to 76.68, the only guy who beat him all year. Now he gets Jerry, the 6 seed at 7-7, who took out Kyle and then Jordan, 119.34 to 109.5. Floof won when they met in Week 1, 116.8 to 94.66, and leads their regular-season series 3-2. But in the 2023 semis Floof was the 1 seed and Jerry knocked him out, 239.38 to 224.76 over two weeks, before losing the final to Kyle. Does Floof get his revenge, or does Jerry get his first ring?"}
 ]};
 /* ---------- DASHBOARD (home) ---------- */
 // data/dashboard.json comes from src/dashboard.py (ESPN, completed weeks only for odds, awards and storylines)
@@ -3654,7 +3653,7 @@ function openBracketGame(a,b,w){const d=DASH,i=w===d.week?(d.live||[]).findIndex
     pts:r=>done?r[3]:r[4],psub:null,note:done?"Final scores. ":`${projSrc(w)} projected points (half PPR) for today's rosters. `})}
 let ssAll=false;
 function renderSeason(){const L_=DASH.stories,n=ssAll?L_.length:Math.min(6,L_.length);
-  $("#seasonSub").textContent=`Through week ${DASH.last}`;
+  $("#seasonSub").textContent=`Through week ${DASH.week>DASH.reg?DASH.week-1:DASH.last}`;
   $("#seasonList").innerHTML=L_.slice(0,n).map(s=>`<li><div class="ss-faces">${s.o.slice(0,2).map(o=>av(o)).join("")}</div><p><span class="tag">${esc(s.tag)}</span>${esc(s.t)}</p></li>`).join("")
     +(L_.length>6?`<li style="border:0;display:block"><button class="ss-more" id="ssMore">${ssAll?"Show fewer":`Show ${L_.length-6} more`}</button></li>`:"");
   const b=$("#ssMore");if(b)b.onclick=()=>{ssAll=!ssAll;renderSeason()}}

@@ -267,6 +267,22 @@ stories=[]
 def story(tag,os_,t,pri):stories.append(dict(tag=tag,o=os_,t=t,p=pri))
 od=odds.get(last,{});left_w=REG-last;post=left_w<=0  # post: the regular season is over, so no odds talk (Kyle 2026-12-14)
 rec=lambda o:f"{R[o]['w']}-{R[o]['l']}"
+# finished playoff rounds, so the season stories keep up with the bracket (2026-12-29)
+g2=lambda x:f"{x:.2f}".rstrip('0').rstrip('.')
+RDN={REG+1:'Round 1',REG+2:'the semis',REG+3:'the final'}
+KO={};POW=collections.Counter()   # KO: loser -> (week, winner, winner's points, loser's points)
+for m in SCHED:
+    if m.get('playoffTierType')!='WINNERS_BRACKET' or 'away' not in m or m['matchupPeriodId']>=CUR or m.get('winner') not in('HOME','AWAY'): continue
+    w_,l_=('home','away') if m['winner']=='HOME' else ('away','home')
+    POW[OW[m[w_]['teamId']]]+=1;KO[OW[m[l_]['teamId']]]=(m['matchupPeriodId'],OW[m[w_]['teamId']],score(m,w_) or 0,score(m,l_) or 0)
+FIN=[o for o in OWN if CUR==REG+3 and o not in KO and POW[o]]   # the two finalists, while the final is being played
+FIN=FIN if len(FIN)==2 else []
+# Sacko finalists: 12 v 9 and 11 v 10, loser advances (same rule as sackoSemis() in template.html, not ESPN's pairs)
+SKF=[]
+if post and CUR>REG+2:
+    so=sorted(T.values(),key=lambda v:v['seed']);n_=len(so);b_=blu.get(str(REG+2),{});q_=lambda k:so[k-1]['o']
+    for x_,y_ in ((q_(n_),q_(n_-3)),(q_(n_-1),q_(n_-2))):
+        if x_ in b_ and y_ in b_ and b_[x_]['p']!=b_[y_]['p']: SKF.append(min((x_,y_),key=lambda o:b_[o]['p']))
 if last:
     # best/worst starts through this many weeks since 2018 (regular season only)
     hist=[]
@@ -285,17 +301,20 @@ if last:
     else:
         who=[h for h in hist if h[0]==hb]
         same=', '.join(f"his own {y} start" if o==top else f"{nk(o)} in {y}" for _,y,o in who[:3])
-        if post and R[top]['w']>=hb: story('Top seed',[top],f"{nk(top)} finished {rec(top)}, the best regular season since the league moved to ESPN in 2018"+(f" (matching {same})" if R[top]['w']==hb else "")+". He has the 1 seed and a bye. "+("Is this the year Floof finally gets ring number two?" if top=='fluff' else "Can anyone stop him now?"),95)
+        if post and R[top]['w']>=hb: story('Top seed',[top],f"{nk(top)} finished {rec(top)}, the best regular season since the league moved to ESPN in 2018"+(f" (matching {same})" if R[top]['w']==hb else "")+(f". Now he's in the final against {nk(next(o for o in FIN if o!=top))}. " if top in FIN else f". {nk(KO[top][1])} knocked him out in {RDN[KO[top][0]]}." if top in KO else ". He has the 1 seed and a bye. ")+("" if top in KO else "Is this the year Floof finally gets ring number two?" if top=='fluff' else "Can anyone stop him now?"),95)
         elif R[top]['w']>=hb: story('Hot start',[top],f"{nk(top)} is {rec(top)}, the best start through {last} weeks since the league moved to ESPN in 2018"+(f" (matching {same})" if R[top]['w']==hb else "")+". "+("Is this the year Floof finally gets ring number two?" if top=='fluff' else "Can anyone catch him?"),95)
         else: story('Top seed',[top],f"{nk(top)} "+("finished first" if post else "leads the league")+f" at {rec(top)}.",60)
     bot=min(OWN,key=lambda o:(R[o]['w'],R[o]['pf']))
     if R[bot]['w']==0: story('Winless watch',[bot],f"{nk(bot)} is {rec(bot)}. Is the first winless season in league history on the table?",98)
+    elif len(SKF)==2: story('Sacko watch',SKF,f"{nk(SKF[0])} ({rec(SKF[0])}) and {nk(SKF[1])} ({rec(SKF[1])}) lost their Sacko semis, so they play for the Sacko in Week {REG+3}. Who gets the toilet?",90)
     elif post: story('Sacko watch',[bot],f"{nk(bot)} finished last at {rec(bot)}, so he's the 12 seed in the Sacko bracket, where the loser moves on. "+("Can Quincy dodge back-to-back Sackos?" if bot=='quincy' else "Can he win two games to dodge the Sacko?"),70)
     else: story('Sacko watch',[bot],f"{nk(bot)} sits in last at {rec(bot)}"+(f", with {od.get(bot,0):.0f}% playoff odds" if od else "")+". "+("Can Quincy dodge back-to-back Sackos?" if bot=='quincy' else "Can he climb out before the Sacko comes for him?"),70)
     # streaks of three or more
     for o in OWN:
         s=R[o]['res'];c=len(s)-len(s.rstrip(s[-1])) if s else 0
-        if c>=4: story('Hot streak' if s[-1]=='W' else 'Cold streak',[o],f"{nk(o)} has {'won' if s[-1]=='W' else 'lost'} {c} straight. "+("Who stops him?" if s[-1]=='W' else ("Can he snap it in the Sacko bracket?" if post else "Does he snap it this week?")),55+c)
+        if post and CUR>REG+1:   # playoff rounds are in: the winner's streak carries on, everyone else's is settled
+            if c>=4 and s[-1]=='W' and o not in KO: story('Hot streak',[o],f"{nk(o)} has won {c+POW[o]} straight, playoffs included. "+(f"Can {nk(next(x for x in FIN if x!=o))} stop him?" if o in FIN else "Who stops him?"),55+c)
+        elif c>=4: story('Hot streak' if s[-1]=='W' else 'Cold streak',[o],f"{nk(o)} has {'won' if s[-1]=='W' else 'lost'} {c} straight. "+("Who stops him?" if s[-1]=='W' else ("Can he snap it in the Sacko bracket?" if post else "Does he snap it this week?")),55+c)
     # points: unlucky (top-4 points, outside the playoff spots) and the points leader
     pf=sorted(OWN,key=lambda o:-R[o]['pf'])
     lead=pf[0];story('Points leader',[lead],f"{nk(lead)} leads the league with {R[lead]['pf']:,.1f} points"+(f" but is only {rec(lead)}" if lead!=top else "")+".",50)
@@ -305,7 +324,7 @@ if last:
     if bub: story('On the bubble',bub[:4],"Still sweating: "+", ".join(f"{nk(o)} {od[o]:.0f}%" for o in bub[:4])+f" to make the playoffs with {left_w} weeks left.",80)
     for o in OWN:
         p=PLO.get(o)
-        if post and p and p['cur']>=2 and od.get(o,0)>=99.5: story('Drought over',[o],(f"{nk(o)} is in the playoffs for the first time in his career, in his {p['seasons']+1}{'th' if 10<=(p['seasons']+1)%100<=20 else {1:'st',2:'nd',3:'rd'}.get((p['seasons']+1)%10,'th')} season" if not p['years'] else f"{nk(o)} is back in the playoffs after missing {p['cur']} straight seasons")+(f", and he won the {DIVS.get(next(v['div'] for v in T.values() if v['o']==o),'division')} for a bye." if next(v['seed'] for v in T.values() if v['o']==o)<=2 else "."),75+p['cur'])
+        if post and p and p['cur']>=2 and od.get(o,0)>=99.5: story('Drought over',[o],(f"{nk(o)} is in the playoffs for the first time in his career, in his {p['seasons']+1}{'th' if 10<=(p['seasons']+1)%100<=20 else {1:'st',2:'nd',3:'rd'}.get((p['seasons']+1)%10,'th')} season" if not p['years'] else f"{nk(o)} is back in the playoffs after missing {p['cur']} straight seasons").replace(' is in ',' made ' if o in KO else ' is in ')+(f", and he won the {DIVS.get(next(v['div'] for v in T.values() if v['o']==o),'division')} for a bye." if next(v['seed'] for v in T.values() if v['o']==o)<=2 else ".")+(f" {nk(KO[o][1])} ended the run in {RDN[KO[o][0]]}, {g2(KO[o][2])} to {g2(KO[o][3])}." if o in KO else ""),75+p['cur'])
         elif not post and p and p['cur']>=2 and od.get(o,0)>=40: story('Drought',[o],f"{nk(o)} hasn't made the playoffs in {p['cur']} straight seasons. At {od[o]:.0f}%, is this the year it ends?",75+p['cur'])
         if p and p['last']==Y-1 and p['cur']==0 and od.get(o,100)<=25:
             run=0
@@ -314,7 +333,8 @@ if last:
                 else: break
             if run>=3: story('Streak over' if post else 'Streak in danger',[o],f"{nk(o)}'s run of {run} straight playoffs is over." if post else f"{nk(o)} has made {run} straight playoffs. At {od[o]:.0f}%, that run is in trouble.",74)
     champ='kyle'
-    if post and od.get(champ,0)>=99.5: story('Repeat?',[champ],f"Kyle is the defending champ and made it back in at {rec(champ)}, the {next(v['seed'] for v in T.values() if v['o']==champ)} seed. Nobody but Charles (2019, 2020) has ever gone back-to-back.",65)
+    if post and champ in KO: story('No repeat',[champ],f"Kyle's title defense ended in {RDN[KO[champ][0]]}, {g2(KO[champ][2])} to {g2(KO[champ][3])} against {nk(KO[champ][1])}. Nobody but Charles (2019, 2020) has ever gone back-to-back.",65)
+    elif post and od.get(champ,0)>=99.5: story('Repeat?',[champ],f"Kyle is the defending champ and made it back in at {rec(champ)}, the {next(v['seed'] for v in T.values() if v['o']==champ)} seed. Nobody but Charles (2019, 2020) has ever gone back-to-back.",65)
     elif not post and od.get(champ,0)>=50: story('Repeat?',[champ],f"Kyle is the defending champ at {rec(champ)} with {od[champ]:.0f}% odds. Nobody but Charles (2019, 2020) has ever gone back-to-back.",65)
     # all-time wins chase
     tot={o:CW.get(o,0)+R[o]['w'] for o in OWN}

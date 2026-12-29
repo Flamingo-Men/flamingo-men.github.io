@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-22T12:42:44Z",
+ "saved": "2026-12-29T17:56:55Z",
  "note": "Raw ESPN fantasy API responses for the Flamingo Men, gzipped. See README.md.",
  "leagues": {
   "92604": "The Flamingo Men, 2018 on",
@@ -63,8 +63,8 @@
   },
   "92604/2026": {
    "files": 65,
-   "bytes": 76411629,
-   "gz": 9803480
+   "bytes": 79647431,
+   "gz": 10176668
   },
   "nfl/2018": {
    "files": 4,
@@ -108,8 +108,8 @@
   },
   "nfl/2026": {
    "files": 4,
-   "bytes": 307477,
-   "gz": 27456
+   "bytes": 313053,
+   "gz": 28063
   }
  },
  "files": {
@@ -4202,344 +4202,344 @@
   },
   "92604/2026/activity_ACTIVITY_TRANSACTIONS.json.gz": {
    "what": "Activity feed: ACTIVITY_TRANSACTIONS",
-   "bytes": 2160249,
-   "gz": 217777,
-   "topics": 1621
+   "bytes": 2257743,
+   "gz": 227450,
+   "topics": 1700
   },
   "92604/2026/league_kona_game_state.json.gz": {
    "what": "League view kona_game_state",
    "bytes": 2330,
-   "gz": 702,
+   "gz": 703,
    "teams": 12,
    "members": 14
   },
   "92604/2026/league_mDraftDetail.json.gz": {
    "what": "League view mDraftDetail",
-   "bytes": 46654,
-   "gz": 4044,
+   "bytes": 46722,
+   "gz": 4069,
    "picks": 192
   },
   "92604/2026/league_mLiveScoring.json.gz": {
    "what": "League view mLiveScoring",
-   "bytes": 4259,
-   "gz": 893,
-   "schedule": 97
+   "bytes": 4465,
+   "gz": 915,
+   "schedule": 103
   },
   "92604/2026/league_mMatchup.json.gz": {
    "what": "League view mMatchup",
-   "bytes": 5962201,
-   "gz": 219392,
+   "bytes": 6303968,
+   "gz": 229436,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/league_mMatchupScore.json.gz": {
    "what": "League view mMatchupScore",
-   "bytes": 287349,
-   "gz": 72004,
-   "schedule": 97
+   "bytes": 287603,
+   "gz": 71636,
+   "schedule": 103
   },
   "92604/2026/league_mMembers.json.gz": {
    "what": "League view mMembers",
    "bytes": 1526,
-   "gz": 456,
+   "gz": 457,
    "teams": 12,
    "members": 14
   },
   "92604/2026/league_mNav.json.gz": {
    "what": "League view mNav",
-   "bytes": 6944,
-   "gz": 2119,
+   "bytes": 7012,
+   "gz": 2140,
    "teams": 12,
    "members": 14
   },
   "92604/2026/league_mPositionalRatings.json.gz": {
    "what": "League view mPositionalRatings",
-   "bytes": 10920,
-   "gz": 2436
+   "bytes": 10608,
+   "gz": 2407
   },
   "92604/2026/league_mPositionalRatingsStats.json.gz": {
    "what": "League view mPositionalRatingsStats",
-   "bytes": 1772038,
-   "gz": 203713
+   "bytes": 1846114,
+   "gz": 211045
   },
   "92604/2026/league_mRoster.json.gz": {
    "what": "League view mRoster",
-   "bytes": 5996935,
-   "gz": 1026246,
+   "bytes": 6269468,
+   "gz": 1076237,
    "teams": 12
   },
   "92604/2026/league_mSchedule.json.gz": {
    "what": "League view mSchedule",
-   "bytes": 2069,
-   "gz": 819
+   "bytes": 2137,
+   "gz": 837
   },
   "92604/2026/league_mScoreboard.json.gz": {
    "what": "League view mScoreboard",
-   "bytes": 915762,
-   "gz": 92537,
+   "bytes": 948828,
+   "gz": 92347,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/league_mSettings.json.gz": {
    "what": "League view mSettings",
-   "bytes": 9547,
-   "gz": 2250
+   "bytes": 9615,
+   "gz": 2271
   },
   "92604/2026/league_mStandings.json.gz": {
    "what": "League view mStandings",
-   "bytes": 19682,
-   "gz": 2631,
+   "bytes": 20571,
+   "gz": 2727,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/league_mStatus.json.gz": {
    "what": "League view mStatus",
-   "bytes": 2179,
-   "gz": 885
+   "bytes": 2247,
+   "gz": 904
   },
   "92604/2026/league_mTeam.json.gz": {
    "what": "League view mTeam",
-   "bytes": 28246,
-   "gz": 5012,
+   "bytes": 28370,
+   "gz": 5062,
    "teams": 12,
    "members": 14
   },
   "92604/2026/league_mTopPerformers.json.gz": {
    "what": "League view mTopPerformers",
-   "bytes": 2596,
-   "gz": 121,
-   "schedule": 97
+   "bytes": 2728,
+   "gz": 122,
+   "schedule": 103
   },
   "92604/2026/league_modular.json.gz": {
    "what": "League view modular",
-   "bytes": 2069,
-   "gz": 819
+   "bytes": 2137,
+   "gz": 837
   },
   "92604/2026/league_players_wl.json.gz": {
    "what": "League view players_wl",
-   "bytes": 13668,
-   "gz": 2155,
+   "bytes": 13666,
+   "gz": 2144,
    "players": 50
   },
   "92604/2026/players.json.gz": {
    "what": "Every player in the league pool: weekly stats and projections in league scoring, ownership, ranks, who rosters him",
-   "bytes": 16669352,
-   "gz": 2218097,
-   "players": 1069
+   "bytes": 17392185,
+   "gz": 2304358,
+   "players": 1072
   },
   "92604/2026/week_00_roster.json.gz": {
    "what": "Week 0 rosters for every team (a week when not every team had a game)",
-   "bytes": 4682629,
-   "gz": 787416,
+   "bytes": 4899114,
+   "gz": 826394,
    "teams": 12
   },
   "92604/2026/week_00_transactions.json.gz": {
    "what": "Week 0 transactions: adds, drops, waiver claims, trades",
-   "bytes": 2196,
-   "gz": 892,
-   "transactions": 0
+   "bytes": 7841,
+   "gz": 1642,
+   "transactions": 10
   },
   "92604/2026/week_01_boxscore.json.gz": {
    "what": "Week 1 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1112082,
-   "gz": 116393,
+   "bytes": 1150436,
+   "gz": 117152,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_01_transactions.json.gz": {
    "what": "Week 1 transactions: adds, drops, waiver claims, trades",
-   "bytes": 110539,
-   "gz": 10058,
+   "bytes": 110607,
+   "gz": 10082,
    "transactions": 145
   },
   "92604/2026/week_02_boxscore.json.gz": {
    "what": "Week 2 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1111626,
-   "gz": 115773,
+   "bytes": 1149980,
+   "gz": 116543,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_02_transactions.json.gz": {
    "what": "Week 2 transactions: adds, drops, waiver claims, trades",
-   "bytes": 79448,
-   "gz": 8328,
+   "bytes": 79516,
+   "gz": 8351,
    "transactions": 126
   },
   "92604/2026/week_03_boxscore.json.gz": {
    "what": "Week 3 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1107927,
-   "gz": 115042,
+   "bytes": 1146281,
+   "gz": 115841,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_03_transactions.json.gz": {
    "what": "Week 3 transactions: adds, drops, waiver claims, trades",
-   "bytes": 99354,
-   "gz": 10379,
+   "bytes": 99422,
+   "gz": 10402,
    "transactions": 156
   },
   "92604/2026/week_04_boxscore.json.gz": {
    "what": "Week 4 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1100530,
-   "gz": 112394,
+   "bytes": 1138885,
+   "gz": 113120,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_04_transactions.json.gz": {
    "what": "Week 4 transactions: adds, drops, waiver claims, trades",
-   "bytes": 90336,
-   "gz": 9640,
+   "bytes": 90404,
+   "gz": 9663,
    "transactions": 142
   },
   "92604/2026/week_05_boxscore.json.gz": {
    "what": "Week 5 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1090070,
-   "gz": 108255,
+   "bytes": 1128424,
+   "gz": 109012,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_05_transactions.json.gz": {
    "what": "Week 5 transactions: adds, drops, waiver claims, trades",
-   "bytes": 96559,
-   "gz": 9601,
+   "bytes": 96627,
+   "gz": 9625,
    "transactions": 148
   },
   "92604/2026/week_06_boxscore.json.gz": {
    "what": "Week 6 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1076474,
-   "gz": 104723,
+   "bytes": 1114828,
+   "gz": 105471,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_06_transactions.json.gz": {
    "what": "Week 6 transactions: adds, drops, waiver claims, trades",
-   "bytes": 116966,
-   "gz": 11845,
+   "bytes": 117034,
+   "gz": 11867,
    "transactions": 184
   },
   "92604/2026/week_07_boxscore.json.gz": {
    "what": "Week 7 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1083746,
-   "gz": 106785,
+   "bytes": 1122100,
+   "gz": 107548,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_07_transactions.json.gz": {
    "what": "Week 7 transactions: adds, drops, waiver claims, trades",
-   "bytes": 110591,
-   "gz": 11031,
+   "bytes": 110659,
+   "gz": 11055,
    "transactions": 171
   },
   "92604/2026/week_08_boxscore.json.gz": {
    "what": "Week 8 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1077593,
-   "gz": 104841,
+   "bytes": 1115947,
+   "gz": 105605,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_08_transactions.json.gz": {
    "what": "Week 8 transactions: adds, drops, waiver claims, trades",
-   "bytes": 85486,
-   "gz": 9015,
+   "bytes": 85554,
+   "gz": 9036,
    "transactions": 134
   },
   "92604/2026/week_09_boxscore.json.gz": {
    "what": "Week 9 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1092475,
-   "gz": 110023,
+   "bytes": 1130829,
+   "gz": 110798,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_09_transactions.json.gz": {
    "what": "Week 9 transactions: adds, drops, waiver claims, trades",
-   "bytes": 82154,
-   "gz": 8450,
+   "bytes": 82222,
+   "gz": 8472,
    "transactions": 134
   },
   "92604/2026/week_10_boxscore.json.gz": {
    "what": "Week 10 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1081879,
-   "gz": 106353,
+   "bytes": 1120233,
+   "gz": 107127,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_10_transactions.json.gz": {
    "what": "Week 10 transactions: adds, drops, waiver claims, trades",
-   "bytes": 90472,
-   "gz": 9379,
+   "bytes": 90540,
+   "gz": 9403,
    "transactions": 142
   },
   "92604/2026/week_11_boxscore.json.gz": {
    "what": "Week 11 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1072948,
-   "gz": 103428,
+   "bytes": 1111302,
+   "gz": 104204,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_11_transactions.json.gz": {
    "what": "Week 11 transactions: adds, drops, waiver claims, trades",
-   "bytes": 93121,
-   "gz": 9888,
+   "bytes": 93189,
+   "gz": 9911,
    "transactions": 152
   },
   "92604/2026/week_12_boxscore.json.gz": {
    "what": "Week 12 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1108912,
-   "gz": 114603,
+   "bytes": 1147266,
+   "gz": 115379,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_12_transactions.json.gz": {
    "what": "Week 12 transactions: adds, drops, waiver claims, trades",
-   "bytes": 70702,
-   "gz": 7212,
+   "bytes": 70770,
+   "gz": 7236,
    "transactions": 114
   },
   "92604/2026/week_13_boxscore.json.gz": {
    "what": "Week 13 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1087209,
-   "gz": 108638,
+   "bytes": 1125563,
+   "gz": 109437,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_13_transactions.json.gz": {
    "what": "Week 13 transactions: adds, drops, waiver claims, trades",
-   "bytes": 79716,
-   "gz": 8471,
+   "bytes": 79784,
+   "gz": 8494,
    "transactions": 128
   },
   "92604/2026/week_14_boxscore.json.gz": {
    "what": "Week 14 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1109862,
-   "gz": 114699,
+   "bytes": 1148216,
+   "gz": 115499,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_14_transactions.json.gz": {
    "what": "Week 14 transactions: adds, drops, waiver claims, trades",
-   "bytes": 91509,
-   "gz": 9401,
+   "bytes": 91577,
+   "gz": 9423,
    "transactions": 146
   },
   "92604/2026/week_15_boxscore.json.gz": {
    "what": "Week 15 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 1109301,
-   "gz": 114732,
+   "bytes": 1147655,
+   "gz": 115630,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_15_transactions.json.gz": {
    "what": "Week 15 transactions: adds, drops, waiver claims, trades",
-   "bytes": 53215,
-   "gz": 5830,
+   "bytes": 53283,
+   "gz": 5853,
    "transactions": 86
   },
   "92604/2026/week_16_boxscore.json.gz": {
    "what": "Week 16 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 944048,
-   "gz": 94121,
+   "bytes": 1148167,
+   "gz": 115001,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_16_roster.json.gz": {
    "what": "Week 16 rosters for every team (a week when not every team had a game)",
@@ -4549,16 +4549,16 @@
   },
   "92604/2026/week_16_transactions.json.gz": {
    "what": "Week 16 transactions: adds, drops, waiver claims, trades",
-   "bytes": 2197,
-   "gz": 892,
-   "transactions": 0
+   "bytes": 45288,
+   "gz": 5248,
+   "transactions": 72
   },
   "92604/2026/week_17_boxscore.json.gz": {
    "what": "Week 17 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 655698,
-   "gz": 13972,
+   "bytes": 979000,
+   "gz": 94073,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_17_roster.json.gz": {
    "what": "Week 17 rosters for every team (a week when not every team had a game)",
@@ -4568,28 +4568,28 @@
   },
   "92604/2026/week_17_transactions.json.gz": {
    "what": "Week 17 transactions: adds, drops, waiver claims, trades",
-   "bytes": 2197,
-   "gz": 894,
-   "transactions": 0
+   "bytes": 7842,
+   "gz": 1641,
+   "transactions": 10
   },
   "92604/2026/week_18_boxscore.json.gz": {
    "what": "Week 18 box scores: every matchup, both lineups, each player's stats and projection",
-   "bytes": 655698,
-   "gz": 13970,
+   "bytes": 695096,
+   "gz": 14739,
    "teams": 12,
-   "schedule": 97
+   "schedule": 103
   },
   "92604/2026/week_18_roster.json.gz": {
    "what": "Week 18 rosters for every team (a week when not every team had a game)",
-   "bytes": 5915767,
-   "gz": 1001031,
+   "bytes": 6188440,
+   "gz": 1051864,
    "teams": 12
   },
   "92604/2026/week_18_transactions.json.gz": {
    "what": "Week 18 transactions: adds, drops, waiver claims, trades",
-   "bytes": 2197,
-   "gz": 894,
-   "transactions": 0
+   "bytes": 7842,
+   "gz": 1643,
+   "transactions": 10
   },
   "nfl/2018/pro_team_schedules.json.gz": {
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
@@ -4769,25 +4769,25 @@
   },
   "nfl/2026/pro_team_schedules.json.gz": {
    "what": "NFL teams and their schedules that season: opponents, dates, bye weeks",
-   "bytes": 108802,
-   "gz": 9915
+   "bytes": 108770,
+   "gz": 9897
   },
   "nfl/2026/results.json.gz": {
    "what": "NFL results: every regular-season game with its final score (from ESPN's public scoreboard)",
-   "bytes": 11292,
-   "gz": 2195,
+   "bytes": 11240,
+   "gz": 2223,
    "games": 272
   },
   "nfl/2026/season.json.gz": {
    "what": "ESPN's season record: dates and current scoring period",
    "bytes": 202,
-   "gz": 169
+   "gz": 168
   },
   "nfl/2026/stat_corrections.json.gz": {
    "what": "Stat corrections for every week: each stat ESPN changed after the games, with the value it replaced",
-   "bytes": 187181,
-   "gz": 15177,
-   "corrections": 610
+   "bytes": 192841,
+   "gz": 15775,
+   "corrections": 620
   }
  }
 }
